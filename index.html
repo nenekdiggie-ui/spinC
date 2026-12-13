@@ -21,7 +21,7 @@
             'surface-tint': '#F2F9FF',
             'success': '#0F766E',
             'on-success': '#FFFFFF',
-            'warning': '#B4530 u9',
+            'warning': '#B45309',
             'on-warning': '#FFFFFF',
             'error': '#BA1A1A',
             'on-error': '#FFFFFF',
@@ -35,14 +35,14 @@
             'light-secondary-container': '#EBF5FF',
             'light-on-secondary-container': '#0F172A',
             'light-surface': '#FFFFFF',
-            'light-on-surface': '#0F172A',
-            'light-surface-container-low': '#F2F9FF',
-            'light-surface-container': '#EBF5FF',
-            'light-surface-container-high': '#D8F0FF',
-            'light-on-surface-variant': '#475569',
+            'light-on-surface': '#0B1A38',
+            'light-surface-container-low': '#F0F7FF',
+            'light-surface-container': '#E1F0FF',
+            'light-surface-container-high': '#CDE6FF',
+            'light-on-surface-variant': '#42587A',
             'light-outline': '#6CB4EE',
-            'light-outline-variant': '#CBD5E1',
-            'light-inverse-surface': '#0A43B8',
+            'light-outline-variant': '#C5D9F1',
+            'light-inverse-surface': '#05163F',
             'light-inverse-on-surface': '#FFFFFF'
           },
           fontFamily: {
@@ -58,19 +58,453 @@
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
   <style>
+    :root {
+      --blue-950: #041236;
+      --blue-900: #072262;
+      --blue-800: #0A389E;
+      --blue-700: #0E4FD0;
+      --blue-500: #2E7CF6;
+      --blue-300: #7CC2FA;
+      --cyan-400: #38E4FF;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
     [hidden] { display: none !important; }
-    html, body { margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; color: #0F172A; background: #FFFFFF; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0B1A38;
+      background: #EDF5FF;
+    }
+
+    /* =====================================================================
+       ATMOSFER GRADASI BIRU & MOTION GRAPHIC NEON BERGERAK
+       ===================================================================== */
+    .desktop-topbar {
+      background: linear-gradient(180deg, rgba(6, 23, 66, 0.90) 0%, rgba(8, 30, 86, 0.84) 100%);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border-bottom: 1px solid rgba(124, 194, 250, 0.24);
+      box-shadow: 0 8px 28px -12px rgba(2, 10, 32, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .workspace-stage {
+      background: linear-gradient(
+        180deg,
+        #041338 0%,
+        #08266E 18%,
+        #0D40B2 39%,
+        #1F63DC 58%,
+        #69ABF4 76%,
+        #C7E3FF 90%,
+        #EDF5FF 100%
+      );
+    }
+
     .hero-grid-pattern {
       background-image:
-        linear-gradient(to right, rgba(108, 180, 238, 0.16) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(108, 180, 238, 0.16) 1px, transparent 1px);
-      background-size: 36px 36px;
+        linear-gradient(to right, rgba(165, 224, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(165, 224, 255, 0.14) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.48) 58%, transparent 96%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.48) 58%, transparent 96%);
     }
-    .dot-matrix-accent {
-      background-image: radial-gradient(rgba(30, 98, 208, 0.26) 1.5px, transparent 1.5px);
-      background-size: 14px 14px;
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(68px);
+      pointer-events: none;
+      will-change: transform, opacity;
+      mix-blend-mode: screen;
     }
+    .aurora-orb-1 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(56, 228, 255, 0.52) 0%, rgba(30, 98, 208, 0.24) 48%, transparent 72%);
+      animation: auroraDriftA 18s ease-in-out infinite alternate;
+    }
+    .aurora-orb-2 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: 40px;
+      right: -130px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.52) 0%, rgba(79, 70, 229, 0.28) 46%, transparent 72%);
+      animation: auroraDriftB 22s ease-in-out infinite alternate;
+    }
+    .aurora-orb-3 {
+      width: 52vw;
+      height: 36vw;
+      max-width: 680px;
+      max-height: 440px;
+      top: 34%;
+      left: 26%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.34) 0%, rgba(14, 116, 244, 0.20) 52%, transparent 74%);
+      animation: auroraDriftC 25s ease-in-out infinite alternate;
+    }
+
+    .neon-beam {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .neon-beam-h1 {
+      top: 160px;
+      left: -25%;
+      width: 340px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 228, 255, 0.9), rgba(255, 255, 255, 0.95), transparent);
+      box-shadow: 0 0 18px 2px rgba(56, 228, 255, 0.65);
+      animation: beamSweepX 11s linear infinite;
+    }
+    .neon-beam-h2 {
+      top: 360px;
+      right: -25%;
+      width: 280px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.92), rgba(56, 228, 255, 0.85), transparent);
+      box-shadow: 0 0 16px 2px rgba(96, 165, 250, 0.6);
+      animation: beamSweepXRev 14s linear infinite;
+      animation-delay: -5s;
+    }
+    .neon-beam-diag {
+      top: -10%;
+      left: 18%;
+      width: 2px;
+      height: 300px;
+      transform: rotate(28deg);
+      background: linear-gradient(180deg, transparent, rgba(56, 228, 255, 0.72), transparent);
+      box-shadow: 0 0 14px 2px rgba(56, 228, 255, 0.5);
+      animation: beamFallDiag 13s linear infinite;
+      animation-delay: -3s;
+    }
+
+    @keyframes auroraDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate3d(90px, 55px, 0) scale(1.12); opacity: 0.95; }
+      100% { transform: translate3d(35px, 115px, 0) scale(0.96); opacity: 0.78; }
+    }
+    @keyframes auroraDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1.04); opacity: 0.72; }
+      50% { transform: translate3d(-85px, 75px, 0) scale(0.94); opacity: 0.92; }
+      100% { transform: translate3d(-45px, -30px, 0) scale(1.14); opacity: 0.76; }
+    }
+    @keyframes auroraDriftC {
+      0% { transform: translate3d(-60px, 10px, 0) rotate(-4deg) scale(1); opacity: 0.58; }
+      50% { transform: translate3d(65px, -45px, 0) rotate(5deg) scale(1.14); opacity: 0.82; }
+      100% { transform: translate3d(15px, 55px, 0) rotate(-2deg) scale(0.95); opacity: 0.62; }
+    }
+    @keyframes beamSweepX {
+      0% { transform: translateX(0); opacity: 0; }
+      10% { opacity: 0.9; }
+      85% { opacity: 0.75; }
+      100% { transform: translateX(160vw); opacity: 0; }
+    }
+    @keyframes beamSweepXRev {
+      0% { transform: translateX(0); opacity: 0; }
+      12% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% { transform: translateX(-160vw); opacity: 0; }
+    }
+    @keyframes beamFallDiag {
+      0% { transform: translate3d(0, -120px, 0) rotate(26deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      80% { opacity: 0.55; }
+      100% { transform: translate3d(-260px, 760px, 0) rotate(26deg); opacity: 0; }
+    }
+    @keyframes orbitFloat {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(12px, -10px, 0) rotate(2.2deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+    @keyframes progressSheen {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(240%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .neon-beam, .footer-orbit-anim, .progress-sheen { animation: none !important; }
+    }
+
+    /* =====================================================================
+       PERMUKAAN PANEL MENYATU DENGAN GRADASI BIRU (DESKTOP CHROME)
+       ===================================================================== */
+    .telemetry-dock {
+      background: linear-gradient(158deg, rgba(13, 47, 128, 0.76) 0%, rgba(7, 25, 72, 0.86) 58%, rgba(4, 16, 48, 0.92) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(147, 210, 255, 0.30);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(56, 228, 255, 0.14),
+        0 24px 48px -20px rgba(2, 10, 32, 0.72);
+    }
+
+    .telemetry-rail {
+      background: linear-gradient(180deg, rgba(3, 13, 39, 0.50) 0%, rgba(6, 23, 66, 0.38) 100%);
+      border: 1px solid rgba(147, 210, 255, 0.18);
+      box-shadow: inset 0 2px 6px rgba(2, 9, 28, 0.48), 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-chrome {
+      background: linear-gradient(
+        166deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(241, 248, 255, 0.90) 52%,
+        rgba(221, 239, 255, 0.86) 100%
+      );
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 0 0 1px rgba(10, 56, 158, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(124, 194, 250, 0.38),
+        0 22px 46px -22px rgba(4, 19, 58, 0.38),
+        0 4px 12px -4px rgba(10, 56, 158, 0.12);
+    }
+
+    .panel-toolbar {
+      background: linear-gradient(180deg, rgba(212, 234, 255, 0.68) 0%, rgba(238, 247, 255, 0.32) 100%);
+      border-bottom: 1px solid rgba(30, 98, 208, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .recessed-well {
+      background: linear-gradient(180deg, rgba(196, 224, 255, 0.42) 0%, rgba(235, 245, 255, 0.72) 100%);
+      border: 1px solid rgba(14, 79, 208, 0.17);
+      box-shadow: inset 0 1.5px 3px rgba(7, 34, 98, 0.08), 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .rekap-section-bg {
+      background: linear-gradient(180deg, #EDF5FF 0%, #F7FBFF 44%, #E3F0FF 100%);
+    }
+
+    .workflow-section-bg {
+      background: linear-gradient(180deg, #E3F0FF 0%, #C6E1FF 100%);
+    }
+
+    .group-result-card {
+      background: linear-gradient(168deg, #FFFFFF 0%, #F4F9FF 64%, #E5F1FF 100%);
+      border: 1px solid rgba(14, 79, 208, 0.17);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 10px 26px -16px rgba(7, 34, 98, 0.28),
+        0 1px 3px rgba(7, 34, 98, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .group-result-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 79, 208, 0.32);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 16px 32px -16px rgba(7, 34, 98, 0.34);
+    }
+
+    /* =====================================================================
+       TOMBOL & SEGMENTED CONTROL TAKTIL REALISTIS (ALA DESKTOP / iOS PRO)
+       ===================================================================== */
+    .btn-chrome-dark {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(165, 216, 255, 0.28);
+      color: #F1F7FF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(2, 10, 32, 0.35),
+        0 2px 8px -2px rgba(2, 10, 32, 0.45);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+    .btn-chrome-dark:hover:not(:disabled) {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.10) 100%);
+      border-color: rgba(165, 228, 255, 0.48);
+    }
+    .btn-chrome-dark:active:not(:disabled) {
+      transform: translateY(1px);
+      background: linear-gradient(180deg, rgba(4, 16, 48, 0.45) 0%, rgba(10, 35, 96, 0.35) 100%);
+      box-shadow: inset 0 1.5px 3px rgba(2, 10, 32, 0.55);
+    }
+
+    .btn-tactile-primary {
+      background: linear-gradient(180deg, #2B77F5 0%, #0E4FD0 52%, #08389E 100%);
+      border: 1px solid #072E84;
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -2px 0 rgba(3, 18, 58, 0.42),
+        0 1px 2px rgba(4, 18, 54, 0.28),
+        0 10px 22px -8px rgba(10, 56, 158, 0.62);
+      transition: filter 0.14s ease, transform 0.09s ease, box-shadow 0.14s ease;
+    }
+    .btn-tactile-primary:hover:not(:disabled) {
+      filter: brightness(1.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.44),
+        inset 0 -2px 0 rgba(3, 18, 58, 0.42),
+        0 2px 4px rgba(4, 18, 54, 0.26),
+        0 14px 26px -8px rgba(14, 79, 208, 0.72);
+    }
+    .btn-tactile-primary:active:not(:disabled) {
+      transform: translateY(1.5px);
+      filter: brightness(0.96);
+      box-shadow:
+        inset 0 2px 4px rgba(3, 16, 52, 0.48),
+        0 2px 6px -2px rgba(10, 56, 158, 0.45);
+    }
+
+    .btn-tactile-secondary {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 62%, #DFEEFF 100%);
+      border: 1px solid rgba(14, 79, 208, 0.24);
+      color: #0B2559;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1.5px 0 rgba(10, 56, 158, 0.12),
+        0 1px 2px rgba(7, 34, 98, 0.10),
+        0 4px 10px -6px rgba(7, 34, 98, 0.22);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.09s ease, box-shadow 0.14s ease, color 0.14s ease;
+    }
+    .btn-tactile-secondary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9F3FF 62%, #D4E8FF 100%);
+      border-color: rgba(14, 79, 208, 0.42);
+      color: #08389E;
+    }
+    .btn-tactile-secondary:active:not(:disabled) {
+      transform: translateY(1px);
+      background: linear-gradient(180deg, #DCEBFF 0%, #EAF4FF 100%);
+      box-shadow: inset 0 1.5px 3px rgba(7, 34, 98, 0.18);
+    }
+
+    .btn-tactile-success {
+      background: linear-gradient(180deg, #17A295 0%, #0F766E 60%, #0A5953 100%);
+      border: 1px solid #084B46;
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1.5px 0 rgba(4, 38, 35, 0.38),
+        0 1px 2px rgba(4, 38, 35, 0.20),
+        0 8px 18px -8px rgba(15, 118, 110, 0.56);
+      transition: filter 0.14s ease, transform 0.09s ease, box-shadow 0.14s ease;
+    }
+    .btn-tactile-success:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn-tactile-success:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 4px rgba(4, 38, 35, 0.45);
+    }
+
+    .btn-tactile-danger {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F5 62%, #FFE5E5 100%);
+      border: 1px solid rgba(186, 26, 26, 0.24);
+      color: #9F1239;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(159, 18, 57, 0.12),
+        0 1px 2px rgba(15, 23, 42, 0.08);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.09s ease;
+    }
+    .btn-tactile-danger:hover:not(:disabled) {
+      background: linear-gradient(180deg, #FFF7F7 0%, #FFE4E6 100%);
+      border-color: rgba(186, 26, 26, 0.45);
+    }
+    .btn-tactile-danger:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: inset 0 1.5px 3px rgba(159, 18, 57, 0.18);
+    }
+
+    .hub-spin-btn {
+      background: radial-gradient(circle at 32% 24%, #4DA1FF 0%, #0E4FD0 52%, #06256E 100%);
+      border: 4px solid #F8FBFF;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.46),
+        inset 0 -3px 6px rgba(2, 12, 42, 0.56),
+        0 8px 20px rgba(4, 19, 58, 0.48),
+        0 0 0 2px rgba(14, 79, 208, 0.35);
+      transition: transform 0.1s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .hub-spin-btn:hover:not(:disabled) { filter: brightness(1.08); transform: scale(1.03); }
+    .hub-spin-btn:active:not(:disabled) { transform: scale(0.95); filter: brightness(0.95); }
+
+    .segmented-track {
+      background: linear-gradient(180deg, rgba(10, 44, 120, 0.13) 0%, rgba(14, 79, 208, 0.07) 100%);
+      border: 1px solid rgba(10, 56, 158, 0.15);
+      box-shadow: inset 0 1.5px 3px rgba(6, 27, 78, 0.15), 0 1px 0 rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .segmented-thumb-active {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 100%);
+      color: #08389E;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 1px 2px rgba(6, 27, 78, 0.18),
+        0 3px 8px -3px rgba(10, 56, 158, 0.26);
+    }
+    .segmented-thumb-idle {
+      color: #3D5478;
+    }
+    .segmented-thumb-idle:hover {
+      color: #08389E;
+    }
+
+    .keypad-tile {
+      position: relative;
+      border-radius: 12px;
+      transition: transform 0.09s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .keypad-tile-idle {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2F8FF 58%, #E1EFFF 100%);
+      border: 1px solid rgba(14, 79, 208, 0.20);
+      color: #0B1F48;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -2px 0 rgba(10, 56, 158, 0.12),
+        0 2px 5px -2px rgba(7, 34, 98, 0.15);
+    }
+    .keypad-tile-idle:hover:not(:disabled) {
+      border-color: rgba(14, 79, 208, 0.48);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9F3FF 58%, #D4E8FF 100%);
+    }
+    .keypad-tile-active {
+      background: linear-gradient(180deg, #2774F4 0%, #0D4BC9 56%, #073291 100%);
+      border: 1px solid #062875;
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -2px 0 rgba(2, 14, 46, 0.45),
+        0 8px 16px -6px rgba(10, 56, 158, 0.62);
+    }
+    .keypad-tile:active:not(:disabled) {
+      transform: translateY(1.5px);
+    }
+
+    /* Footer abstrak editorial */
+    .footer-canvas {
+      background: linear-gradient(132deg, #030D29 0%, #061E59 36%, #0A3AA3 72%, #1358D1 100%);
+    }
+    .footer-orbit-anim {
+      animation: orbitFloat 17s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Bar input desktop yang rapi */
+    .field-tactile {
+      background: linear-gradient(180deg, #F6FAFF 0%, #FFFFFF 36%);
+      border: 1px solid rgba(14, 79, 208, 0.22);
+      box-shadow: inset 0 1.5px 3px rgba(7, 34, 98, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .field-tactile:focus {
+      background: #FFFFFF;
+      border-color: #0E4FD0;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28), inset 0 1px 2px rgba(7, 34, 98, 0.04);
+      outline: none;
+    }
+
     @keyframes modalPop {
       from { opacity: 0; transform: translateY(10px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
@@ -83,88 +517,150 @@
     }
     .toast-in { animation: toastIn 0.2s ease-out; }
 
-    /* Gaya dokumen resmi A4 (Times New Roman 12 pt, murni hitam-putih) */
+    /* =====================================================================
+       DOKUMEN RESMI A4 (MICROSOFT TIMES NEW ROMAN 12 PT, MURNI HITAM-PUTIH)
+       ===================================================================== */
     .formal-a4-sheet {
+      --pdf-font-pt: 12pt;
+      --pdf-pad-y: 11mm;
+      --pdf-pad-x: 14mm;
+      --pdf-line-h: 4.35mm;
+      --pdf-row-pad-y: 0.45mm;
+      --pdf-head-h: 5.5mm;
+      --pdf-heading-h: 4.8mm;
+      --pdf-group-gap: 2.1mm;
+      --pdf-title-gap: 2.2mm;
+      --pdf-meta-gap: 2.5mm;
+      --pdf-col-no: 13mm;
+      --pdf-col-name: 117mm;
+      --pdf-col-npm: 52mm;
       width: 210mm;
       min-height: 297mm;
       background: #FFFFFF !important;
       color: #000000 !important;
-      padding: 20mm 25mm;
+      padding: var(--pdf-pad-y) var(--pdf-pad-x);
       font-family: "Times New Roman", Times, Georgia, serif !important;
-      font-size: 12pt !important;
-      line-height: 1.38 !important;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.18);
+      font-size: var(--pdf-font-pt) !important;
+      line-height: var(--pdf-line-h) !important;
+      box-shadow: 0 18px 46px rgba(2, 10, 32, 0.42);
       text-align: left;
+      position: relative;
+    }
+    .formal-a4-sheet.is-single-page {
+      height: 297mm;
+      overflow: hidden;
+    }
+    .formal-a4-inner {
+      width: 100%;
+      transform-origin: top center;
     }
     .formal-a4-sheet *, .print-formal-root * {
       font-family: "Times New Roman", Times, Georgia, serif !important;
-      font-size: 12pt !important;
+      font-size: var(--pdf-font-pt) !important;
       color: #000000 !important;
       background: transparent !important;
       box-shadow: none !important;
     }
     .formal-doc-title {
-      text-align: center;
-      font-weight: 700;
+      text-align: center !important;
+      font-weight: 700 !important;
       text-transform: uppercase;
-      margin: 0 0 8pt 0;
-      padding-bottom: 6pt;
-      border-bottom: 2px solid #000000;
-      letter-spacing: 0.2px;
+      line-height: 1.15 !important;
+      margin: 0 0 var(--pdf-title-gap) 0;
+      padding-bottom: 1.5mm;
+      border-bottom: 1.8pt double #000000;
+      letter-spacing: 0.25px;
     }
-    .formal-meta-table {
+    .formal-meta-grid {
       width: 100%;
       border-collapse: collapse;
-      margin: 10pt 0 14pt 0;
+      margin: 0 0 var(--pdf-meta-gap) 0;
+      table-layout: fixed;
     }
-    .formal-meta-table td {
+    .formal-meta-grid td {
       border: none !important;
-      padding: 2pt 2pt 2pt 0;
+      padding: 0.35mm 0;
       vertical-align: top;
+      line-height: 1.14 !important;
     }
-    .formal-meta-label { width: 39mm; white-space: nowrap; }
-    .formal-meta-colon { width: 5mm; text-align: center; }
+    .formal-meta-label-l { width: 29mm; white-space: nowrap; }
+    .formal-meta-colon { width: 4mm; text-align: center !important; }
+    .formal-meta-val-l { width: 84mm; padding-right: 4mm !important; }
+    .formal-meta-label-r { width: 34mm; white-space: nowrap; }
+    .formal-meta-val-r { width: 27mm; white-space: nowrap; }
+
     .formal-group-block {
-      margin-bottom: 14pt;
+      margin-bottom: var(--pdf-group-gap);
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .formal-group-heading {
-      font-weight: 700;
-      margin: 0 0 4pt 0;
+    .formal-group-block:last-child {
+      margin-bottom: 0;
     }
-    .formal-data-table {
+    .formal-group-heading {
+      font-weight: 700 !important;
+      line-height: 1.08 !important;
+      min-height: var(--pdf-heading-h);
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 0.5mm;
+      margin: 0;
+    }
+    table.formal-data-table {
       width: 100%;
       table-layout: fixed;
       border-collapse: collapse;
+      margin: 0;
     }
-    .formal-data-table th,
-    .formal-data-table td {
-      border: 1px solid #000000 !important;
-      padding: 4pt 6pt;
-      vertical-align: top;
+    table.formal-data-table th,
+    table.formal-data-table td {
+      border: 0.75pt solid #000000 !important;
       word-wrap: break-word;
       overflow-wrap: anywhere;
     }
-    .formal-data-table th {
-      font-weight: 700;
-      text-align: center;
+    table.formal-data-table thead th {
+      font-weight: 700 !important;
+      text-align: center !important;
+      vertical-align: middle !important;
+      height: var(--pdf-head-h);
+      padding: 0.25mm 2mm !important;
+      line-height: 1.05 !important;
     }
-    .formal-col-no { width: 14mm; text-align: center; }
-    .formal-col-name { width: 98mm; text-align: left; }
-    .formal-col-npm { width: 48mm; text-align: center; }
+    table.formal-data-table tbody td {
+      padding: var(--pdf-row-pad-y) 2.2mm !important;
+      vertical-align: middle !important;
+      line-height: var(--pdf-line-h) !important;
+    }
+    table.formal-data-table .formal-col-no {
+      width: var(--pdf-col-no);
+      text-align: center !important;
+    }
+    table.formal-data-table tbody td.formal-col-name {
+      width: var(--pdf-col-name);
+      text-align: left !important;
+    }
+    table.formal-data-table thead th.formal-col-name {
+      width: var(--pdf-col-name);
+      text-align: center !important;
+    }
+    table.formal-data-table .formal-col-npm {
+      width: var(--pdf-col-npm);
+      text-align: center !important;
+    }
 
     #printArea { display: none; }
 
     @media print {
       @page {
         size: A4 portrait;
-        margin: 20mm 25mm;
+        margin: 0;
       }
       html, body {
         background: #FFFFFF !important;
-        width: auto !important;
+        width: 210mm !important;
         height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
         overflow: visible !important;
       }
       body > *:not(#printArea) {
@@ -172,34 +668,40 @@
       }
       #printArea {
         display: block !important;
-        width: 100% !important;
+        width: 210mm !important;
         background: #FFFFFF !important;
         color: #000000 !important;
         padding: 0 !important;
         margin: 0 !important;
       }
       .formal-a4-sheet {
-        width: 100% !important;
-        min-height: auto !important;
-        padding: 0 !important;
+        width: 210mm !important;
         margin: 0 !important;
         box-shadow: none !important;
+        page-break-after: auto;
       }
-      .formal-data-table thead { display: table-header-group; }
-      .formal-data-table tr { break-inside: avoid; page-break-inside: avoid; }
+      .formal-a4-sheet.is-single-page {
+        height: 296.5mm !important;
+        max-height: 296.5mm !important;
+        overflow: hidden !important;
+        page-break-after: avoid !important;
+        break-after: avoid-page !important;
+      }
+      table.formal-data-table thead { display: table-header-group; }
+      table.formal-data-table tr { break-inside: avoid; page-break-inside: avoid; }
     }
   </style>
 </head>
-<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-ice-blue selection:text-light-primary">
+<body class="text-light-on-surface font-body antialiased selection:bg-light-ice-blue selection:text-light-primary">
   <canvas id="confettiCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-[60] hidden" aria-hidden="true"></canvas>
 
   <div class="min-h-screen flex flex-col overflow-x-clip">
-    <!-- Header / Navigasi Desktop -->
-    <header class="sticky top-0 z-40 bg-light-surface/95 backdrop-blur-md border-b border-light-outline-variant/80">
+    <!-- Header / Bilah Navigasi Desktop -->
+    <header class="desktop-topbar sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
         <!-- Brand -->
-        <a href="#workspace" class="flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-mid-sky-blue rounded-lg">
-          <div class="w-9 h-9 rounded-lg bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm shrink-0">
+        <a href="#workspace" class="flex items-center gap-2.5 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-glow-cyan rounded-lg">
+          <div class="w-9 h-9 rounded-xl btn-tactile-primary flex items-center justify-center shrink-0">
             <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9"></circle>
               <line x1="12" y1="3" x2="12" y2="21"></line>
@@ -210,34 +712,34 @@
             </svg>
           </div>
           <div class="min-w-0">
-            <span class="block font-title text-[18px] leading-tight font-bold text-light-on-surface tracking-tight truncate">SpinRekap</span>
-            <span id="headerModeSubtitle" class="block text-[11px] leading-tight text-light-on-surface-variant truncate">1 Roda &bull; 1 klik = 1 kelompok</span>
+            <span class="block font-title text-[18px] leading-tight font-extrabold text-white tracking-tight truncate">SpinRekap</span>
+            <span id="headerModeSubtitle" class="block text-[11px] leading-tight text-sky-200/85 truncate">1 Roda &bull; 1 klik = 1 kelompok</span>
           </div>
         </a>
 
-        <!-- Navigasi Desktop -->
-        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-7">
-          <a href="#workspace" class="font-label text-[14px] font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors">Workspace Spin</a>
-          <a href="#rekap-data" class="font-label text-[14px] font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors">Rekap Kelompok</a>
-          <a href="#alur-kerja" class="font-label text-[14px] font-semibold text-light-on-surface-variant hover:text-light-primary transition-colors">Alur Kerja</a>
+        <!-- Navigasi Desktop Terpadu -->
+        <nav aria-label="Navigasi utama" class="hidden lg:flex items-center gap-1 px-1.5 py-1 rounded-xl bg-white/[0.06] border border-sky-200/15">
+          <a href="#workspace" class="px-3.5 py-1.5 rounded-lg font-label text-[13px] font-semibold text-white/90 hover:text-white hover:bg-white/10 transition-colors">Workspace Spin</a>
+          <a href="#rekap-data" class="px-3.5 py-1.5 rounded-lg font-label text-[13px] font-semibold text-sky-100/80 hover:text-white hover:bg-white/10 transition-colors">Rekap Kelompok</a>
+          <a href="#alur-kerja" class="px-3.5 py-1.5 rounded-lg font-label text-[13px] font-semibold text-sky-100/80 hover:text-white hover:bg-white/10 transition-colors">Alur Kerja</a>
         </nav>
 
-        <!-- Aksi Cepat + Menu Garis Tiga (Pojok Kanan Atas) -->
+        <!-- Aksi Utility Bar + Menu Garis Tiga (Pojok Kanan Atas) -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
           <button id="openProjectsBtn" type="button"
-            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-lg text-[13px] font-label font-semibold border border-mid-sky-blue/80 bg-light-surface-container-low hover:bg-light-surface-container text-light-primary transition-colors cursor-pointer"
+            class="btn-chrome-dark inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-[13px] font-label font-semibold cursor-pointer disabled:opacity-40"
             title="Simpan atau buka project kelas / kegiatan">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 text-sky-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
             </svg>
             <span class="hidden sm:inline">Project</span>
-            <span id="projectCountPill" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-light-primary text-light-on-primary text-[10px] font-bold inline-flex items-center justify-center tabular-nums">0</span>
+            <span id="projectCountPill" class="hidden min-w-[18px] h-[18px] px-1 rounded-full bg-accent-glow-cyan text-slate-950 text-[10px] font-extrabold inline-flex items-center justify-center tabular-nums">0</span>
           </button>
 
           <button id="soundToggleBtn" type="button"
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-label font-semibold border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low hover:border-mid-sky-blue text-light-on-surface-variant hover:text-light-primary transition-colors cursor-pointer"
+            class="btn-chrome-dark hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-label font-semibold cursor-pointer"
             title="Aktifkan atau matikan efek suara">
-            <svg id="soundOnIcon" class="w-4 h-4 text-success shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg id="soundOnIcon" class="w-4 h-4 text-emerald-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
               <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -251,9 +753,9 @@
           </button>
 
           <button id="headerResetBtn" type="button"
-            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-[13px] font-label font-semibold border border-light-outline-variant bg-light-surface hover:bg-red-50 hover:text-error hover:border-error/40 text-light-on-surface-variant transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+            class="btn-chrome-dark hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-[13px] font-label font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
             title="Reset semua hasil spin">
-            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="w-4 h-4 text-sky-200 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
               <path d="M3 3v5h5"></path>
             </svg>
@@ -262,27 +764,27 @@
 
           <!-- Tombol Hamburger Mode Spin -->
           <button id="modeMenuBtn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="modeMenuDropdown"
-            class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-[13px] font-semibold shadow-sm transition-colors cursor-pointer"
+            class="btn-tactile-primary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label text-[13px] font-semibold cursor-pointer disabled:opacity-45"
             title="Pilih mode putaran roda">
             <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
               <line x1="3" y1="6" x2="21" y2="6"></line>
               <line x1="3" y1="12" x2="21" y2="12"></line>
               <line x1="3" y1="18" x2="21" y2="18"></line>
             </svg>
-            <span id="modeMiniBadge" class="hidden xs:inline sm:inline">1 Roda</span>
+            <span id="modeMiniBadge" class="hidden sm:inline">1 Roda</span>
           </button>
 
           <!-- Dropdown Menu Pilihan Mode -->
           <div id="modeMenuDropdown" hidden
-            class="absolute right-0 top-[calc(100%+8px)] w-80 max-w-[calc(100vw-2rem)] bg-light-surface border border-mid-sky-blue/70 rounded-xl shadow-xl p-2 z-50">
-            <div class="px-3 py-2 border-b border-light-outline-variant/70 mb-1">
-              <p class="font-label text-[11px] font-bold uppercase tracking-wider text-light-primary">Pilih Mode Spin Wheel</p>
-              <p class="text-[11px] text-light-on-surface-variant mt-0.5">Sesuaikan gaya pengacakan dengan kebutuhan kelas.</p>
+            class="modal-pop absolute right-0 top-[calc(100%+10px)] w-80 max-w-[calc(100vw-2rem)] panel-chrome rounded-2xl p-2 z-50">
+            <div class="px-3 py-2 border-b border-blue-900/10 mb-1.5">
+              <p class="font-label text-[11px] font-bold uppercase tracking-wider text-light-primary">Mode Spin Wheel</p>
+              <p class="text-[11px] text-light-on-surface-variant mt-0.5">Pilih gaya pengacakan sesuai kebutuhan sesi.</p>
             </div>
-            <div class="space-y-1">
+            <div class="space-y-1.5">
               <button id="selectSingleModeBtn" type="button"
-                class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-lg border transition-colors cursor-pointer">
-                <div class="w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl border transition-colors cursor-pointer">
+                <div class="w-8 h-8 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="12" cy="12" r="9"></circle>
                     <path d="M12 3v18M3 12h18"></path>
@@ -291,7 +793,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-label text-[13px] font-bold text-light-on-surface">1 Roda (Per Kelompok)</span>
-                    <span id="singleModeCheck" class="text-[10px] font-label font-bold px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary">Aktif</span>
+                    <span id="singleModeCheck" class="text-[10px] font-label font-bold px-2 py-0.5 rounded-md bg-light-primary text-light-on-primary">Aktif</span>
                   </div>
                   <p class="text-[12px] text-light-on-surface-variant mt-0.5 leading-snug">
                     Sekali klik spin langsung membentuk 1 kelompok penuh secara seimbang tanpa duplikasi.
@@ -300,8 +802,8 @@
               </button>
 
               <button id="selectMultiModeBtn" type="button"
-                class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-lg border transition-colors cursor-pointer">
-                <div class="w-8 h-8 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
+                class="w-full text-left flex items-start gap-2.5 p-2.5 rounded-xl border transition-colors cursor-pointer">
+                <div class="w-8 h-8 rounded-lg bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0 mt-0.5">
                   <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                     <circle cx="7" cy="8" r="4"></circle>
                     <circle cx="17" cy="8" r="4"></circle>
@@ -311,7 +813,7 @@
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center justify-between gap-2">
                     <span class="font-label text-[13px] font-bold text-light-on-surface">Multi-Roda Serentak</span>
-                    <span id="multiModeCheck" class="hidden text-[10px] font-label font-bold px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary">Aktif</span>
+                    <span id="multiModeCheck" class="hidden text-[10px] font-label font-bold px-2 py-0.5 rounded-md bg-light-primary text-light-on-primary">Aktif</span>
                   </div>
                   <p class="text-[12px] text-light-on-surface-variant mt-0.5 leading-snug">
                     Membuat roda sesuai jumlah kelompok. Semua berputar barengan &amp; menghasilkan nama berbeda tiap babak.
@@ -321,11 +823,11 @@
             </div>
 
             <!-- Kontrol cepat mobile -->
-            <div class="md:hidden pt-2 mt-1.5 border-t border-light-outline-variant/70 space-y-1">
+            <div class="md:hidden pt-2 mt-1.5 border-t border-blue-900/10 space-y-1">
               <button id="mobileSoundToggleBtn" type="button"
-                class="w-full flex items-center justify-between px-3 py-2 rounded-lg font-label text-[12px] font-semibold text-light-on-surface hover:bg-light-surface-container-low transition-colors cursor-pointer">
+                class="w-full flex items-center justify-between px-3 py-2 rounded-lg font-label text-[12px] font-semibold text-light-on-surface hover:bg-blue-900/5 transition-colors cursor-pointer">
                 <span>Efek Suara Putaran</span>
-                <span id="mobileSoundBadge" class="px-2 py-0.5 rounded-full bg-success text-on-success text-[11px] font-semibold">Aktif</span>
+                <span id="mobileSoundBadge" class="px-2 py-0.5 rounded-md bg-success text-on-success text-[11px] font-semibold">Aktif</span>
               </button>
               <button id="mobileResetBtn" type="button"
                 class="sm:hidden w-full flex items-center justify-between px-3 py-2 rounded-lg font-label text-[12px] font-semibold text-error hover:bg-red-50 transition-colors cursor-pointer disabled:opacity-40">
@@ -339,78 +841,98 @@
     </header>
 
     <main class="flex-1">
-      <!-- Bagian 1: Hero + Workspace Spin (Tema RekapKu) -->
-      <section id="workspace" class="relative overflow-hidden bg-gradient-to-b from-light-surface via-light-surface-container-low to-light-surface-container-high border-b border-light-outline-variant/70">
-        <div class="absolute inset-0 hero-grid-pattern pointer-events-none" aria-hidden="true"></div>
-        <div class="absolute top-8 right-10 w-28 h-20 dot-matrix-accent pointer-events-none hidden lg:block" aria-hidden="true"></div>
-        <div class="absolute bottom-28 left-8 w-24 h-20 dot-matrix-accent pointer-events-none hidden lg:block" aria-hidden="true"></div>
+      <!-- Bagian 1: Hero + Workspace Spin (Gradasi Biru Gelap ke Terang + Motion Graphic Neon) -->
+      <section id="workspace" class="workspace-stage relative overflow-hidden">
+        <!-- Latar Motion Graphic Neon Bergerak -->
+        <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+          <div class="aurora-orb aurora-orb-1"></div>
+          <div class="aurora-orb aurora-orb-2"></div>
+          <div class="aurora-orb aurora-orb-3"></div>
+          <div class="absolute inset-0 hero-grid-pattern"></div>
+          <div class="neon-beam neon-beam-h1"></div>
+          <div class="neon-beam neon-beam-h2"></div>
+          <div class="neon-beam neon-beam-diag"></div>
+          <!-- Ornamen kurva abstrak arsitektural -->
+          <svg class="absolute -top-12 -right-24 w-[620px] h-[460px] text-sky-200/20 hidden md:block" viewBox="0 0 620 460" fill="none">
+            <circle cx="430" cy="170" r="240" stroke="currentColor" stroke-width="1"></circle>
+            <circle cx="430" cy="170" r="182" stroke="currentColor" stroke-width="1" stroke-dasharray="6 8"></circle>
+            <path d="M120 420C210 290 365 245 615 265" stroke="url(#heroArcGrad)" stroke-width="1.6"></path>
+            <path d="M40 360C185 180 390 120 620 148" stroke="url(#heroArcGrad)" stroke-width="1" opacity="0.65"></path>
+            <defs>
+              <linearGradient id="heroArcGrad" x1="40" y1="360" x2="620" y2="148" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38E4FF" stop-opacity="0"></stop>
+                <stop offset="0.52" stop-color="#38E4FF" stop-opacity="0.85"></stop>
+                <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.1"></stop>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
 
-        <!-- Gelombang biru lembut SVG di dasar hero -->
-        <svg class="absolute inset-x-0 bottom-0 w-full h-36 sm:h-48 pointer-events-none text-mid-sky-blue/20" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="currentColor" d="M0,128L80,144C160,160,320,192,480,181.3C640,171,800,117,960,106.7C1120,96,1280,128,1360,144L1440,160L1440,220L0,220Z"></path>
-          <path fill="currentColor" opacity="0.55" d="M0,176L96,160C192,144,384,112,576,122.7C768,133,960,187,1152,186.7C1344,187,1440,133,1440,133L1440,220L0,220Z"></path>
-        </svg>
-
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-7 pb-12 sm:pt-9 sm:pb-14 space-y-6">
-          <!-- Baris Intro + Kartu Ringkasan KPI -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-center">
-            <div class="lg:col-span-6 space-y-3">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-light-surface/95 border border-mid-sky-blue/60 shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-light-secondary" aria-hidden="true"></span>
-                <span class="font-label text-[12px] font-semibold text-light-primary">Pembagi Kelompok Adil &amp; Rekap Resmi A4</span>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-12 sm:pt-10 sm:pb-16 space-y-7">
+          <!-- Baris Intro + Bilah Telemetri Ringkasan Sesi -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-end">
+            <div class="lg:col-span-6 space-y-3 pb-1">
+              <div class="flex items-center gap-3">
+                <span class="h-[2px] w-7 bg-gradient-to-r from-accent-glow-cyan to-sky-300/40 rounded-full" aria-hidden="true"></span>
+                <span class="font-label text-[11px] font-bold uppercase tracking-[0.16em] text-sky-200">Workspace Pembagi Kelompok</span>
               </div>
-              <h1 class="font-display text-[28px] sm:text-[36px] leading-[1.18] tracking-tight font-bold text-light-on-surface text-balance">
-                Acak kelompok lebih cepat, adil, dan langsung rapi
+              <h1 class="font-display text-[29px] sm:text-[38px] leading-[1.14] tracking-tight font-extrabold text-white text-balance">
+                Acak kelompok cepat, adil, dan <span class="bg-gradient-to-r from-sky-100 via-cyan-200 to-sky-300 bg-clip-text text-transparent">siap cetak 1 halaman</span>
               </h1>
-              <p class="font-body text-[14px] sm:text-[15px] leading-relaxed text-light-on-surface-variant max-w-xl">
-                Masukkan daftar Nama &amp; NPM, pilih 1&ndash;8 kelompok otomatis, putar dalam mode <strong>1 Roda</strong> atau <strong>Multi-Roda Serentak</strong>, lalu salin ke WhatsApp atau unduh PDF A4 berformat <em>Times New Roman</em> 12 pt hitam-putih.
+              <p class="font-body text-[14px] sm:text-[15px] leading-relaxed text-sky-100/88 max-w-xl">
+                Masukkan daftar Nama &amp; NPM, atur 1&ndash;8 kelompok otomatis, putar dengan mode <strong class="text-white font-semibold">1 Roda</strong> atau <strong class="text-white font-semibold">Multi-Roda Serentak</strong>, lalu salin ke WhatsApp atau ekspor ke PDF A4 <em>Times New Roman</em> 12 pt hitam-putih.
               </p>
             </div>
 
-            <!-- Kartu Ringkasan Sesi Spin -->
+            <!-- Dock Ringkasan Sesi Spin (Satu Bilah Telemetri Terpadu, Bukan Kotak Kaku) -->
             <div class="lg:col-span-6">
-              <div class="bg-light-surface/95 backdrop-blur-md border border-mid-sky-blue/60 rounded-2xl p-4 sm:p-5 shadow-md">
-                <div class="flex items-center justify-between gap-3 pb-3 mb-3 border-b border-light-outline-variant/70">
-                  <div>
-                    <h2 class="font-title text-[15px] sm:text-[16px] font-bold text-light-on-surface">Ringkasan Sesi Spin</h2>
-                    <p class="text-[12px] text-light-on-surface-variant">Pembaruan otomatis secara <em>real-time</em></p>
+              <div class="telemetry-dock rounded-2xl p-4 sm:p-5 text-white space-y-3.5">
+                <div class="flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <h2 class="font-title text-[14px] sm:text-[15px] font-bold text-white tracking-tight">Ringkasan Sesi Spin</h2>
+                    <p id="activeProjectNameLabel" class="text-[12px] text-sky-200/85 truncate mt-0.5">Sesi Draf (Belum disimpan)</p>
                   </div>
-                  <span id="kpiModeBadge" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-[11px] font-semibold shrink-0">
-                    Mode 1 Roda
-                  </span>
-                </div>
-
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
-                  <div class="bg-light-surface-container-low border border-light-outline-variant/60 rounded-xl p-2.5 sm:p-3 flex flex-col gap-0.5">
-                    <span class="font-label text-[11px] sm:text-[12px] font-medium text-light-on-surface-variant">Total Peserta</span>
-                    <span id="kpiTotalCount" class="font-headline text-[21px] sm:text-[24px] leading-tight font-bold text-light-on-surface tabular-nums">39</span>
-                    <span id="kpiNpmSub" class="font-label text-[10px] sm:text-[11px] font-medium text-success truncate tabular-nums">39 NPM terdeteksi</span>
-                  </div>
-                  <div class="bg-light-surface-container-low border border-light-outline-variant/60 rounded-xl p-2.5 sm:p-3 flex flex-col gap-0.5">
-                    <span class="font-label text-[11px] sm:text-[12px] font-medium text-light-on-surface-variant">Kelompok</span>
-                    <span id="kpiGroupCount" class="font-headline text-[21px] sm:text-[24px] leading-tight font-bold text-light-on-surface tabular-nums">5</span>
-                    <span id="kpiPerGroupSub" class="font-label text-[10px] sm:text-[11px] font-medium text-light-on-surface-variant truncate tabular-nums">7&ndash;8 org/klp</span>
-                  </div>
-                  <div class="bg-light-surface-container-low border border-light-outline-variant/60 rounded-xl p-2.5 sm:p-3 flex flex-col gap-0.5">
-                    <span class="font-label text-[11px] sm:text-[12px] font-medium text-light-on-surface-variant">Terbagi</span>
-                    <span id="kpiProgressPct" class="font-headline text-[21px] sm:text-[24px] leading-tight font-bold text-light-primary tabular-nums">0%</span>
-                    <span id="kpiRemainSub" class="font-label text-[10px] sm:text-[11px] font-medium text-light-on-surface-variant truncate tabular-nums">39 tersisa</span>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <span id="kpiModeBadge" class="font-label text-[11px] font-semibold tracking-wide text-cyan-200 border-r border-sky-200/20 pr-2.5">
+                      Mode 1 Roda
+                    </span>
+                    <button id="kpiManageProjectBtn" type="button"
+                      class="btn-chrome-dark px-3 py-1.5 rounded-lg font-label text-[11.5px] font-semibold cursor-pointer">
+                      Simpan / Buka
+                    </button>
                   </div>
                 </div>
 
-                <!-- Bar Status Project & Autosave -->
-                <div class="mt-3 pt-3 border-t border-light-outline-variant/60 flex items-center justify-between gap-2">
-                  <div class="min-w-0 flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-success shrink-0" aria-hidden="true"></span>
-                    <div class="min-w-0">
-                      <span id="activeProjectNameLabel" class="block font-label text-[12px] font-semibold text-light-on-surface truncate">Sesi Draf (Belum disimpan)</span>
-                      <span id="autosaveStatusLabel" class="block text-[11px] text-light-on-surface-variant truncate">Simpan otomatis aktif di browser ini</span>
+                <!-- Unified Segmented Metric Rail -->
+                <div class="telemetry-rail rounded-xl grid grid-cols-3 divide-x divide-sky-200/15">
+                  <div class="px-3 sm:px-4 py-3">
+                    <span class="block font-label text-[11px] font-medium text-sky-200/75">Peserta</span>
+                    <span id="kpiTotalCount" class="block font-headline text-[22px] sm:text-[26px] leading-tight font-extrabold text-white tabular-nums mt-0.5">39</span>
+                    <span id="kpiNpmSub" class="block font-label text-[10.5px] font-medium text-emerald-300 truncate tabular-nums mt-0.5">39 NPM terdeteksi</span>
+                  </div>
+                  <div class="px-3 sm:px-4 py-3">
+                    <span class="block font-label text-[11px] font-medium text-sky-200/75">Kelompok</span>
+                    <span id="kpiGroupCount" class="block font-headline text-[22px] sm:text-[26px] leading-tight font-extrabold text-white tabular-nums mt-0.5">5</span>
+                    <span id="kpiPerGroupSub" class="block font-label text-[10.5px] font-medium text-sky-200/80 truncate tabular-nums mt-0.5">7&ndash;8 org/klp</span>
+                  </div>
+                  <div class="px-3 sm:px-4 py-3">
+                    <span class="block font-label text-[11px] font-medium text-sky-200/75">Terbagi</span>
+                    <span id="kpiProgressPct" class="block font-headline text-[22px] sm:text-[26px] leading-tight font-extrabold text-accent-glow-cyan tabular-nums mt-0.5">0%</span>
+                    <span id="kpiRemainSub" class="block font-label text-[10.5px] font-medium text-sky-200/80 truncate tabular-nums mt-0.5">39 tersisa</span>
+                  </div>
+                </div>
+
+                <!-- Bar Progres Linear + Status Autosave -->
+                <div class="space-y-1.5">
+                  <div class="h-2 w-full rounded-full bg-slate-950/55 border border-sky-200/15 overflow-hidden p-[1px]">
+                    <div id="kpiProgressFill" class="relative h-full w-0 rounded-full bg-gradient-to-r from-blue-400 via-sky-300 to-cyan-300 transition-all duration-500 ease-out overflow-hidden">
+                      <span class="progress-sheen absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/65 to-transparent" aria-hidden="true"></span>
                     </div>
                   </div>
-                  <button id="kpiManageProjectBtn" type="button"
-                    class="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md bg-light-surface-container-low hover:bg-light-surface-container border border-mid-sky-blue/70 font-label text-[11px] font-semibold text-light-primary transition-colors cursor-pointer">
-                    Simpan / Buka
-                  </button>
+                  <div class="flex items-center justify-between gap-2 text-[11px] text-sky-200/75">
+                    <span id="autosaveStatusLabel" class="truncate">Simpan otomatis aktif di browser ini</span>
+                    <span class="shrink-0 font-label font-medium text-sky-200/90">Lokal &bull; Privat</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -419,107 +941,121 @@
           <!-- Grid Utama: Area Roda + Panel Pengaturan -->
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
             <!-- Panel Roda Spinner -->
-            <div id="wheelSection" class="lg:col-span-7 bg-light-surface/95 backdrop-blur-md rounded-2xl border border-mid-sky-blue/60 shadow-md p-4 sm:p-6 flex flex-col items-center">
-              <!-- Bar Atas: Durasi Putaran -->
-              <div class="w-full flex flex-wrap items-center justify-between gap-2 pb-4 mb-4 border-b border-light-outline-variant/70">
-                <div class="flex items-center gap-2">
-                  <span id="stageModeTag" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-[11px] font-bold">
+            <div id="wheelSection" class="lg:col-span-7 panel-chrome rounded-2xl overflow-hidden flex flex-col items-center">
+              <!-- Bar Atas Chrome: Status & Segmented Durasi Putaran -->
+              <div class="panel-toolbar w-full px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span id="stageModeTag" class="font-label text-[12px] font-extrabold text-light-primary tracking-tight">
                     1 Roda
                   </span>
+                  <span class="h-3.5 w-px bg-blue-900/20" aria-hidden="true"></span>
                   <span id="stageRemainTag" class="font-label text-[12px] font-semibold text-light-on-surface-variant tabular-nums">
                     39 nama di roda
                   </span>
                 </div>
                 <div class="flex items-center gap-2">
-                  <span class="font-label text-[11px] font-semibold text-light-on-surface-variant hidden sm:inline">Durasi:</span>
-                  <div class="inline-flex p-0.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
-                    <button type="button" data-duration="2200" class="duration-btn px-2.5 py-1 rounded-md font-label text-[11px] sm:text-[12px] font-semibold text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer">Cepat</button>
-                    <button type="button" data-duration="4000" class="duration-btn px-2.5 py-1 rounded-md font-label text-[11px] sm:text-[12px] font-semibold bg-light-primary text-light-on-primary transition-colors cursor-pointer">Normal</button>
-                    <button type="button" data-duration="6000" class="duration-btn px-2.5 py-1 rounded-md font-label text-[11px] sm:text-[12px] font-semibold text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer">Tegang</button>
+                  <span class="font-label text-[11px] font-semibold text-light-on-surface-variant hidden sm:inline">Kecepatan:</span>
+                  <div class="segmented-track inline-flex items-center gap-0.5">
+                    <button type="button" data-duration="2200" class="duration-btn segmented-thumb-idle px-3 py-1 rounded-[7px] font-label text-[11.5px] font-semibold transition-all cursor-pointer">Cepat</button>
+                    <button type="button" data-duration="4000" class="duration-btn segmented-thumb-active px-3 py-1 rounded-[7px] font-label text-[11.5px] font-semibold transition-all cursor-pointer">Normal</button>
+                    <button type="button" data-duration="6000" class="duration-btn segmented-thumb-idle px-3 py-1 rounded-[7px] font-label text-[11.5px] font-semibold transition-all cursor-pointer">Tegang</button>
                   </div>
                 </div>
               </div>
 
-              <!-- MODE A: 1 Roda (Sekali klik = 1 kelompok) -->
-              <div id="singleWheelContainer" class="w-full flex flex-col items-center">
-                <div id="singleWheelBox" class="relative w-full max-w-[430px] aspect-square flex items-center justify-center my-1">
-                  <!-- Jarum Penunjuk Atas -->
-                  <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-20 pointer-events-none drop-shadow-md" aria-hidden="true">
-                    <svg width="38" height="44" viewBox="0 0 38 44">
-                      <path d="M19 42L4 12C2.2 8.2 4.9 3 9.2 3H28.8C33.1 3 35.8 8.2 34 12L19 42Z" fill="#0A43B8" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
-                      <circle cx="19" cy="12" r="4" fill="#5CE1FF"/>
-                    </svg>
-                  </div>
-                  <canvas id="singleWheelCanvas" class="w-full h-full block"></canvas>
-                  <button id="centerSpinBtn" type="button" aria-label="Putar roda untuk membentuk kelompok"
-                    class="absolute z-10 w-[72px] h-[72px] sm:w-[82px] sm:h-[82px] rounded-full bg-light-primary hover:bg-light-primary-hover active:scale-95 text-light-on-primary border-4 border-white shadow-lg font-display text-[14px] sm:text-[15px] font-extrabold tracking-wide transition-all disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
-                    SPIN
-                  </button>
-                </div>
-
-                <!-- Ticker Nama Aktif -->
-                <div class="w-full max-w-md mt-4 px-4 py-2.5 rounded-xl bg-light-surface-container-low border border-mid-sky-blue/50 text-center">
-                  <span id="liveTickerName" class="block font-label text-[13px] sm:text-[14px] font-semibold text-light-primary truncate">
-                    Klik tombol SPIN untuk mengacak satu kelompok
-                  </span>
-                </div>
-
-                <!-- Tombol Aksi 1 Roda -->
-                <div class="w-full max-w-md mt-4 space-y-2.5">
-                  <button id="spinBtn" type="button"
-                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-light-primary hover:bg-light-primary-hover active:scale-[0.99] text-light-on-primary font-display text-[15px] sm:text-[16px] font-bold shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon>
-                    </svg>
-                    <span id="spinBtnText">SPIN KELOMPOK 1 (8 Orang)</span>
-                  </button>
-                  <div class="grid grid-cols-3 gap-2">
-                    <button id="shuffleBtn" type="button"
-                      class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low hover:border-mid-sky-blue font-label text-[12px] sm:text-[13px] font-semibold text-light-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                      <span>Acak Roda</span>
-                    </button>
-                    <button id="undoBtn" type="button"
-                      class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low hover:border-mid-sky-blue font-label text-[12px] sm:text-[13px] font-semibold text-light-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                      <span>Undo</span>
-                    </button>
-                    <button id="resetBtn" type="button"
-                      class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-red-50 hover:text-error hover:border-error/40 font-label text-[12px] sm:text-[13px] font-semibold text-light-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                      <span>Reset</span>
+              <div class="w-full p-4 sm:p-6 flex flex-col items-center">
+                <!-- MODE A: 1 Roda (Sekali klik = 1 kelompok) + Canvas Efek Asap Berwarna -->
+                <div id="singleWheelContainer" class="w-full flex flex-col items-center">
+                  <div id="singleWheelBox" class="relative w-full max-w-[430px] aspect-square flex items-center justify-center my-2 sm:my-3">
+                    <!-- Efek kepulan asap berwarna saat roda diputar -->
+                    <canvas id="singleSmokeCanvas" class="absolute -inset-10 sm:-inset-14 w-[calc(100%+5rem)] h-[calc(100%+5rem)] sm:w-[calc(100%+7rem)] sm:h-[calc(100%+7rem)] pointer-events-none z-[5]" aria-hidden="true"></canvas>
+                    <!-- Jarum Penunjuk Atas -->
+                    <div class="absolute -top-2.5 left-1/2 -translate-x-1/2 z-30 pointer-events-none drop-shadow-[0_6px_10px_rgba(4,19,58,0.45)]" aria-hidden="true">
+                      <svg width="38" height="44" viewBox="0 0 38 44">
+                        <defs>
+                          <linearGradient id="pointerGrad" x1="19" y1="3" x2="19" y2="42" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#2B77F5"></stop>
+                            <stop offset="1" stop-color="#062468"></stop>
+                          </linearGradient>
+                        </defs>
+                        <path d="M19 42L4 12C2.2 8.2 4.9 3 9.2 3H28.8C33.1 3 35.8 8.2 34 12L19 42Z" fill="url(#pointerGrad)" stroke="#FFFFFF" stroke-width="3" stroke-linejoin="round"/>
+                        <circle cx="19" cy="12" r="4" fill="#5CE1FF"/>
+                      </svg>
+                    </div>
+                    <canvas id="singleWheelCanvas" class="relative z-10 w-full h-full block"></canvas>
+                    <button id="centerSpinBtn" type="button" aria-label="Putar roda untuk membentuk kelompok"
+                      class="hub-spin-btn absolute z-20 w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] rounded-full text-white font-display text-[14px] sm:text-[15px] font-extrabold tracking-wider disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer">
+                      SPIN
                     </button>
                   </div>
+
+                  <!-- Ticker Nama Aktif -->
+                  <div class="recessed-well relative z-10 w-full max-w-md mt-4 px-4 py-2.5 rounded-xl text-center">
+                    <span id="liveTickerName" class="block font-label text-[13px] sm:text-[14px] font-bold text-light-primary truncate">
+                      Klik tombol SPIN untuk mengacak satu kelompok
+                    </span>
+                  </div>
+
+                  <!-- Bilah Tombol Aksi 1 Roda -->
+                  <div class="relative z-10 w-full max-w-md mt-4 space-y-2.5">
+                    <button id="spinBtn" type="button"
+                      class="btn-tactile-primary w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-display text-[15px] sm:text-[16px] font-extrabold tracking-tight disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="5 3 20 12 5 21 5 3"></polygon>
+                      </svg>
+                      <span id="spinBtnText">SPIN KELOMPOK 1 (8 Orang)</span>
+                    </button>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button id="shuffleBtn" type="button"
+                        class="btn-tactile-secondary inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-label text-[12px] sm:text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        <span>Acak Roda</span>
+                      </button>
+                      <button id="undoBtn" type="button"
+                        class="btn-tactile-secondary inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-label text-[12px] sm:text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        <span>Undo</span>
+                      </button>
+                      <button id="resetBtn" type="button"
+                        class="btn-tactile-danger inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl font-label text-[12px] sm:text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        <span>Reset</span>
+                      </button>
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <!-- MODE B: Multi-Roda Serentak (Anti-duplikasi per babak) -->
-              <div id="multiWheelContainer" class="w-full hidden flex-col items-center">
-                <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-4 px-3.5 py-2.5 rounded-xl bg-light-surface-container-low border border-mid-sky-blue/50">
-                  <span id="multiRoundBadge" class="font-label text-[12px] sm:text-[13px] font-bold text-light-primary tabular-nums">Babak 1 dari 8</span>
-                  <span id="multiHintText" class="text-[12px] text-light-on-surface-variant">Semua roda berisi daftar nama sama &amp; berhenti pada nama berbeda.</span>
-                </div>
+                <!-- MODE B: Multi-Roda Serentak (Anti-duplikasi per babak) -->
+                <div id="multiWheelContainer" class="w-full hidden flex-col items-center">
+                  <div class="recessed-well w-full flex flex-wrap items-center justify-between gap-2 mb-4 px-4 py-2.5 rounded-xl">
+                    <span id="multiRoundBadge" class="font-label text-[12px] sm:text-[13px] font-extrabold text-light-primary tabular-nums">Babak 1 dari 8</span>
+                    <span id="multiHintText" class="text-[12px] text-light-on-surface-variant">Semua roda berisi daftar nama sama &amp; berhenti pada nama berbeda.</span>
+                  </div>
 
-                <div id="multiWheelsGrid" class="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                  <div id="multiWheelsStage" class="relative w-full">
+                    <canvas id="multiSmokeCanvas" class="absolute -inset-4 sm:-inset-6 w-[calc(100%+2rem)] h-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] sm:h-[calc(100%+3rem)] pointer-events-none z-20" aria-hidden="true"></canvas>
+                    <div id="multiWheelsGrid" class="relative z-10 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+                  </div>
 
-                <div class="w-full max-w-lg mt-5 space-y-2.5">
-                  <button id="multiSpinBtn" type="button"
-                    class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-light-primary hover:bg-light-primary-hover active:scale-[0.99] text-light-on-primary font-display text-[15px] sm:text-[16px] font-bold shadow-md transition-all disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
-                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <polygon points="5 3 19 12 5 21 5 3" fill="currentColor"></polygon>
-                    </svg>
-                    <span id="multiSpinBtnText">PUTAR SEMUA RODA (BABAK 1)</span>
-                  </button>
-                  <div class="grid grid-cols-3 gap-2">
-                    <button id="multiShuffleBtn" type="button"
-                      class="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-[12px] sm:text-[13px] font-semibold text-light-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                      Acak Roda
+                  <div class="w-full max-w-lg mt-5 space-y-2.5">
+                    <button id="multiSpinBtn" type="button"
+                      class="btn-tactile-primary w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl font-display text-[15px] sm:text-[16px] font-extrabold tracking-tight disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <polygon points="5 3 20 12 5 21 5 3"></polygon>
+                      </svg>
+                      <span id="multiSpinBtnText">PUTAR SEMUA RODA (BABAK 1)</span>
                     </button>
-                    <button id="multiUndoBtn" type="button"
-                      class="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-[12px] sm:text-[13px] font-semibold text-light-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                      Undo Babak
-                    </button>
-                    <button id="multiResetBtn" type="button"
-                      class="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-red-50 hover:text-error hover:border-error/40 font-label text-[12px] sm:text-[13px] font-semibold text-light-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                      Reset
-                    </button>
+                    <div class="grid grid-cols-3 gap-2">
+                      <button id="multiShuffleBtn" type="button"
+                        class="btn-tactile-secondary inline-flex items-center justify-center px-3 py-2.5 rounded-xl font-label text-[12px] sm:text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        Acak Roda
+                      </button>
+                      <button id="multiUndoBtn" type="button"
+                        class="btn-tactile-secondary inline-flex items-center justify-center px-3 py-2.5 rounded-xl font-label text-[12px] sm:text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        Undo Babak
+                      </button>
+                      <button id="multiResetBtn" type="button"
+                        class="btn-tactile-danger inline-flex items-center justify-center px-3 py-2.5 rounded-xl font-label text-[12px] sm:text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                        Reset
+                      </button>
+                    </div>
                   </div>
                 </div>
               </div>
@@ -527,77 +1063,82 @@
 
             <!-- Panel Samping: Jumlah Kelompok & Daftar Nama -->
             <aside id="sidebarSection" class="lg:col-span-5 grid grid-cols-1 gap-5">
-              <!-- Kartu 1: Pilihan Jumlah Kelompok (1-8 Cepat + Custom) -->
-              <div class="bg-light-surface/95 backdrop-blur-md rounded-2xl border border-mid-sky-blue/60 shadow-md p-4 sm:p-5 space-y-3.5">
-                <div class="flex items-start justify-between gap-2">
+              <!-- Kartu 1: Pilihan Jumlah Kelompok (1-8 Taktil + Custom) -->
+              <div class="panel-chrome rounded-2xl overflow-hidden">
+                <div class="panel-toolbar px-4 sm:px-5 py-3 flex items-center justify-between gap-2">
                   <div>
-                    <h2 class="font-title text-[16px] font-bold text-light-on-surface">Jumlah Kelompok</h2>
-                    <p id="groupModeHint" class="text-[12px] text-light-on-surface-variant">1 kali klik spin = 1 kelompok penuh</p>
+                    <h2 class="font-title text-[15px] font-bold text-light-on-surface leading-tight">Jumlah Kelompok</h2>
+                    <p id="groupModeHint" class="text-[11.5px] text-light-on-surface-variant">1 kali klik spin = 1 kelompok penuh</p>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
                     <label for="groupCountInput" class="font-label text-[11px] font-semibold text-light-on-surface-variant">Custom:</label>
                     <input id="groupCountInput" type="number" min="1" max="50" value="5"
-                      class="w-16 px-2 py-1 rounded-md border border-light-outline-variant bg-light-surface text-center font-label text-[13px] font-bold text-light-on-surface tabular-nums focus:outline-none focus:ring-2 focus:ring-mid-sky-blue focus:border-light-primary">
+                      class="field-tactile w-16 px-2 py-1 rounded-lg text-center font-label text-[13px] font-bold text-light-on-surface tabular-nums">
                   </div>
                 </div>
 
-                <!-- Grid Tombol Cepat 1 - 8 -->
-                <div id="quickGroupGrid" class="grid grid-cols-4 gap-2"></div>
+                <div class="p-4 sm:p-5 space-y-3.5">
+                  <!-- Grid Keypad Cepat 1 - 8 -->
+                  <div id="quickGroupGrid" class="grid grid-cols-4 gap-2"></div>
 
-                <!-- Ringkasan Kuota Tiap Kelompok -->
-                <div id="groupDistributionBar" class="p-2.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant/70 text-[11.5px] font-medium text-light-on-surface-variant flex flex-wrap gap-1.5"></div>
+                  <!-- Ringkasan Kuota Tiap Kelompok -->
+                  <div id="groupDistributionBar" class="recessed-well p-2.5 rounded-xl text-[11.5px] font-medium text-light-on-surface-variant flex flex-wrap gap-1.5"></div>
 
-                <!-- Notifikasi terkunci saat spin sedang berjalan -->
-                <div id="configLockNotice" hidden class="p-2.5 rounded-lg bg-light-primary-container/80 border border-mid-sky-blue/60 flex items-center justify-between gap-2 text-[12px] text-light-on-primary-container">
-                  <span>Daftar &amp; jumlah kelompok dikunci selama sesi spin berjalan.</span>
-                  <button id="unlockResetBtn" type="button" class="shrink-0 underline font-semibold hover:opacity-80 cursor-pointer">Reset</button>
+                  <!-- Notifikasi terkunci saat spin sedang berjalan -->
+                  <div id="configLockNotice" hidden class="p-2.5 rounded-xl bg-blue-100/80 border border-blue-400/45 flex items-center justify-between gap-2 text-[12px] text-blue-950 font-medium">
+                    <span>Daftar &amp; jumlah kelompok dikunci selama sesi spin berjalan.</span>
+                    <button id="unlockResetBtn" type="button" class="shrink-0 underline font-bold hover:opacity-80 cursor-pointer">Reset</button>
+                  </div>
+
+                  <!-- Notifikasi validasi error -->
+                  <div id="configErrorBox" hidden class="p-2.5 rounded-xl bg-red-50 border border-error/40 text-[12px] text-error font-medium"></div>
                 </div>
-
-                <!-- Notifikasi validasi error -->
-                <div id="configErrorBox" hidden class="p-2.5 rounded-lg bg-red-50 border border-error/40 text-[12px] text-error font-medium"></div>
               </div>
 
               <!-- Kartu 2: Input / Unggah Daftar Nama & NPM -->
-              <div id="namesDropZone" class="bg-light-surface/95 backdrop-blur-md rounded-2xl border border-mid-sky-blue/60 shadow-md p-4 sm:p-5 space-y-3 transition-colors">
-                <div class="flex flex-wrap items-start justify-between gap-2">
+              <div id="namesDropZone" class="panel-chrome rounded-2xl overflow-hidden transition-shadow">
+                <div class="panel-toolbar px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
                   <div>
-                    <h2 class="font-title text-[16px] font-bold text-light-on-surface">Daftar Peserta (Nama &amp; NPM)</h2>
-                    <p class="text-[12px] text-light-on-surface-variant">Tempel dari Excel/Sheets/WA atau unggah <code>.txt</code> / <code>.csv</code>.</p>
+                    <h2 class="font-title text-[15px] font-bold text-light-on-surface leading-tight">Daftar Peserta (Nama &amp; NPM)</h2>
+                    <p class="text-[11.5px] text-light-on-surface-variant">Tempel dari Excel/Sheets/WA atau unggah <code>.txt</code> / <code>.csv</code>.</p>
                   </div>
-                  <div class="flex flex-wrap items-center gap-1.5">
-                    <span id="participantCountBadge" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-[11px] font-bold tabular-nums">39 Peserta</span>
-                    <span id="npmDetectedBadge" class="px-2.5 py-0.5 rounded-full bg-emerald-50 text-success border border-success/20 font-label text-[11px] font-semibold tabular-nums">39 NPM</span>
+                  <div class="flex items-center gap-2 font-label text-[11px] font-bold tabular-nums">
+                    <span id="participantCountBadge" class="text-light-primary">39 Peserta</span>
+                    <span class="h-3 w-px bg-blue-900/20" aria-hidden="true"></span>
+                    <span id="npmDetectedBadge" class="text-success">39 NPM</span>
                   </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-1.5">
-                  <label for="fileUploadInput"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-light-surface-container-low hover:bg-light-surface-container border border-mid-sky-blue/70 font-label text-[12px] font-semibold text-light-primary transition-colors cursor-pointer">
-                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                      <polyline points="17 8 12 3 7 8"></polyline>
-                      <line x1="12" y1="3" x2="12" y2="15"></line>
-                    </svg>
-                    <span>Unggah File</span>
-                    <input id="fileUploadInput" type="file" accept=".txt,.csv,text/plain,text/csv" class="hidden">
-                  </label>
-                  <button id="loadSampleBtn" type="button"
-                    class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-[12px] font-semibold text-light-on-surface-variant hover:text-light-on-surface transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                    39 Contoh
-                  </button>
-                  <button id="clearNamesBtn" type="button"
-                    class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-red-50 font-label text-[12px] font-semibold text-light-on-surface-variant hover:text-error hover:border-error/40 transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                    Kosongkan
-                  </button>
+                <div class="p-4 sm:p-5 space-y-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label for="fileUploadInput"
+                      class="btn-tactile-secondary inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-[12px] font-semibold cursor-pointer">
+                      <svg class="w-3.5 h-3.5 text-light-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                      </svg>
+                      <span>Unggah File</span>
+                      <input id="fileUploadInput" type="file" accept=".txt,.csv,text/plain,text/csv" class="hidden">
+                    </label>
+                    <button id="loadSampleBtn" type="button"
+                      class="btn-tactile-secondary px-3 py-1.5 rounded-lg font-label text-[12px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                      39 Contoh
+                    </button>
+                    <button id="clearNamesBtn" type="button"
+                      class="btn-tactile-danger px-3 py-1.5 rounded-lg font-label text-[12px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                      Kosongkan
+                    </button>
+                  </div>
+
+                  <textarea id="namesTextarea" rows="10" spellcheck="false"
+                    placeholder="Satu peserta per baris. Contoh:&#10;Aditya Pratama - 2310631170001&#10;Bunga Citra Lestari : 2310631170002&#10;atau langsung tempel 2 kolom dari Excel"
+                    class="field-tactile w-full rounded-xl px-3.5 py-2.5 text-[13px] leading-relaxed font-body text-light-on-surface placeholder:text-slate-400 resize-y disabled:opacity-65 disabled:cursor-not-allowed"></textarea>
+
+                  <p class="text-[11px] text-light-on-surface-variant">
+                    Pemisah otomatis dikenali: <strong>Tab (Excel)</strong>, koma <code>,</code>, titik koma <code>;</code>, titik dua <code>:</code>, strip <code>-</code>, atau spasi sebelum angka NPM.
+                  </p>
                 </div>
-
-                <textarea id="namesTextarea" rows="10" spellcheck="false"
-                  placeholder="Satu peserta per baris. Contoh:&#10;Aditya Pratama - 2310631170001&#10;Bunga Citra Lestari : 2310631170002&#10;atau langsung tempel 2 kolom dari Excel"
-                  class="w-full rounded-xl border border-light-outline-variant bg-light-surface-container-low/40 focus:bg-light-surface px-3.5 py-2.5 text-[13px] leading-relaxed font-body text-light-on-surface placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-mid-sky-blue focus:border-light-primary resize-y disabled:opacity-65 disabled:cursor-not-allowed"></textarea>
-
-                <p class="text-[11px] text-light-on-surface-variant">
-                  Pemisah otomatis dikenali: <strong>Tab (Excel)</strong>, koma <code>,</code>, titik koma <code>;</code>, titik dua <code>:</code>, strip <code>-</code>, atau spasi sebelum angka NPM.
-                </p>
               </div>
             </aside>
           </div>
@@ -605,36 +1146,36 @@
       </section>
 
       <!-- Bagian 2: Rekapitulasi Hasil Kelompok & Ekspor PDF A4 -->
-      <section id="rekap-data" class="py-12 sm:py-16 bg-light-surface">
+      <section id="rekap-data" class="rekap-section-bg py-12 sm:py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
           <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div class="space-y-1">
-              <h2 class="font-headline text-[24px] sm:text-[32px] leading-tight font-bold text-light-on-surface">Daftar Rekap Kelompok</h2>
+              <h2 class="font-headline text-[24px] sm:text-[32px] leading-tight font-extrabold text-light-on-surface tracking-tight">Daftar Rekap Kelompok</h2>
               <p id="rekapSummaryText" class="text-[14px] text-light-on-surface-variant">Belum ada kelompok terbentuk. Putar roda di atas untuk memulai pembagian.</p>
             </div>
 
             <!-- Toolbar Aksi Rekap -->
             <div class="flex flex-wrap items-center gap-2">
-              <div role="tablist" aria-label="Tampilan rekap" class="inline-flex p-1 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div role="tablist" aria-label="Tampilan rekap" class="segmented-track inline-flex items-center gap-0.5">
                 <button type="button" role="tab" aria-selected="true" data-rekap-view="cards"
-                  class="view-tab-btn px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-[12px] font-semibold transition-colors cursor-pointer">
+                  class="view-tab-btn segmented-thumb-active px-3.5 py-1.5 rounded-[7px] font-label text-[12px] font-semibold transition-all cursor-pointer">
                   Kartu
                 </button>
                 <button type="button" role="tab" aria-selected="false" data-rekap-view="table"
-                  class="view-tab-btn px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-[12px] font-semibold transition-colors cursor-pointer">
+                  class="view-tab-btn segmented-thumb-idle px-3.5 py-1.5 rounded-[7px] font-label text-[12px] font-semibold transition-all cursor-pointer">
                   Tabel
                 </button>
               </div>
 
               <div id="tableFilterWrap" class="hidden">
                 <select id="tableGroupFilter" aria-label="Saring kelompok"
-                  class="px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface font-label text-[12px] font-semibold text-light-on-surface focus:outline-none focus:ring-2 focus:ring-mid-sky-blue">
+                  class="field-tactile px-3 py-2 rounded-xl font-label text-[12px] font-semibold text-light-on-surface">
                   <option value="all">Semua Kelompok</option>
                 </select>
               </div>
 
               <button id="copyAllWaBtn" type="button" disabled
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-success/50 bg-emerald-50/70 hover:bg-emerald-50 text-success font-label text-[13px] font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                class="btn-tactile-success inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                   <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
@@ -643,8 +1184,8 @@
               </button>
 
               <button id="previewPdfBtn" type="button" disabled
-                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-light-primary bg-light-surface hover:bg-light-surface-container-low text-light-primary font-label text-[13px] font-semibold transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
-                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                class="btn-tactile-secondary inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                <svg class="w-4 h-4 shrink-0 text-light-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
                   <circle cx="12" cy="12" r="3"></circle>
                 </svg>
@@ -652,7 +1193,7 @@
               </button>
 
               <button id="downloadPdfBtn" type="button" disabled
-                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-[13px] font-semibold shadow-sm transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+                class="btn-tactile-primary inline-flex items-center gap-1.5 px-4 py-2 rounded-xl font-label text-[13px] font-semibold disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
                 <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                   <polyline points="7 10 12 15 17 10"></polyline>
@@ -663,34 +1204,34 @@
             </div>
           </div>
 
-          <!-- Pengaturan Identitas Dokumen PDF Resmi (Umum untuk Semua Kelas/Kegiatan) -->
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-xl bg-light-surface-container-low border border-light-outline-variant">
+          <!-- Pengaturan Identitas Dokumen PDF Resmi -->
+          <div class="panel-chrome grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 sm:p-5 rounded-2xl">
             <div>
               <label for="pdfTitleInput" class="block font-label text-[12px] font-semibold text-light-on-surface mb-1">
                 Judul Dokumen PDF
               </label>
               <input id="pdfTitleInput" type="text" value="Data Kelompok" placeholder="Contoh: Data Kelompok Kelas C"
-                class="w-full px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface text-[14px] text-light-on-surface focus:outline-none focus:ring-2 focus:ring-mid-sky-blue focus:border-light-primary">
+                class="field-tactile w-full px-3.5 py-2 rounded-xl text-[14px] text-light-on-surface">
             </div>
             <div>
               <label for="pdfClassInput" class="block font-label text-[12px] font-semibold text-light-on-surface mb-1">
                 Kelas / Divisi <span class="font-normal text-light-on-surface-variant">(opsional)</span>
               </label>
               <input id="pdfClassInput" type="text" value="" placeholder="Contoh: Kelas C, XII IPA 1..."
-                class="w-full px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface text-[14px] text-light-on-surface focus:outline-none focus:ring-2 focus:ring-mid-sky-blue focus:border-light-primary">
+                class="field-tactile w-full px-3.5 py-2 rounded-xl text-[14px] text-light-on-surface">
             </div>
             <div>
               <label for="pdfCourseInput" class="block font-label text-[12px] font-semibold text-light-on-surface mb-1">
                 Mata Kuliah / Kegiatan <span class="font-normal text-light-on-surface-variant">(opsional)</span>
               </label>
               <input id="pdfCourseInput" type="text" value="" placeholder="Dikosongkan dulu..."
-                class="w-full px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface text-[14px] text-light-on-surface focus:outline-none focus:ring-2 focus:ring-mid-sky-blue focus:border-light-primary">
+                class="field-tactile w-full px-3.5 py-2 rounded-xl text-[14px] text-light-on-surface">
             </div>
           </div>
 
           <!-- Empty State -->
-          <div id="groupsEmptyState" class="rounded-2xl border border-dashed border-mid-sky-blue bg-light-surface-container-low/60 px-6 py-12 text-center space-y-2">
-            <div class="w-12 h-12 rounded-xl bg-light-primary-container text-light-on-primary-container mx-auto flex items-center justify-center">
+          <div id="groupsEmptyState" class="panel-chrome rounded-2xl px-6 py-12 text-center space-y-2">
+            <div class="w-12 h-12 rounded-xl recessed-well text-light-primary mx-auto flex items-center justify-center">
               <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                 <circle cx="9" cy="7" r="4"></circle>
@@ -700,70 +1241,159 @@
             </div>
             <h3 class="font-title text-[16px] font-bold text-light-on-surface">Hasil kelompok akan muncul di sini</h3>
             <p class="text-[13px] text-light-on-surface-variant max-w-md mx-auto">
-              Setiap kelompok ditampilkan lengkap dengan nomor urut, nama peserta, dan NPM yang terpisah rapi. Siap disalin ke WhatsApp maupun dicetak ke PDF A4 resmi.
+              Setiap kelompok tersusun dalam tabel masing-masing dengan kolom <strong>No.</strong>, <strong>Nama</strong>, dan <strong>NPM</strong> yang rapi dan otomatis pas dalam <strong>1 halaman A4</strong>.
             </p>
           </div>
 
           <!-- Tampilan A: Grid Kartu Kelompok -->
           <div id="groupsGrid" class="hidden grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"></div>
 
-          <!-- Tampilan B: Tabel Standar RekapKu -->
-          <div id="groupsTableWrap" class="hidden w-full overflow-x-auto bg-light-surface border border-light-outline-variant rounded-xl shadow-sm">
+          <!-- Tampilan B: Tabel Standar (Semua Judul Kolom Rata Tengah) -->
+          <div id="groupsTableWrap" class="hidden w-full overflow-x-auto panel-chrome rounded-2xl">
             <table class="w-full text-left border-collapse min-w-[600px]">
-              <thead class="bg-light-surface-container-low border-b border-light-outline-variant">
+              <thead class="panel-toolbar">
                 <tr>
-                  <th scope="col" class="px-4 py-3 font-label text-[12px] font-semibold text-light-on-surface-variant w-16 text-center">No.</th>
-                  <th scope="col" class="px-4 py-3 font-label text-[12px] font-semibold text-light-on-surface-variant w-36">Kelompok</th>
-                  <th scope="col" class="px-4 py-3 font-label text-[12px] font-semibold text-light-on-surface-variant">Nama Peserta</th>
-                  <th scope="col" class="px-4 py-3 font-label text-[12px] font-semibold text-light-on-surface-variant w-48">NPM</th>
-                  <th scope="col" class="px-4 py-3 font-label text-[12px] font-semibold text-light-on-surface-variant w-28">Status</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-[12px] font-bold text-light-on-surface w-16 text-center">No.</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-[12px] font-bold text-light-on-surface w-36 text-center">Kelompok</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-[12px] font-bold text-light-on-surface text-center">Nama</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-[12px] font-bold text-light-on-surface w-48 text-center">NPM</th>
+                  <th scope="col" class="px-4 py-3.5 font-label text-[12px] font-bold text-light-on-surface w-28 text-center">Status</th>
                 </tr>
               </thead>
-              <tbody id="groupsTableBody" class="divide-y divide-light-outline-variant/70 text-[13px]"></tbody>
+              <tbody id="groupsTableBody" class="divide-y divide-blue-900/10 text-[13px] bg-white/75"></tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- Bagian 3: Alur Kerja Ringkas -->
-      <section id="alur-kerja" class="py-12 sm:py-14 bg-light-surface-container-low border-t border-light-outline-variant/70">
+      <!-- Bagian 3: Alur Kerja Editorial -->
+      <section id="alur-kerja" class="workflow-section-bg py-12 sm:py-16 border-t border-blue-900/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-6">
-          <div class="max-w-2xl space-y-1">
-            <h2 class="font-headline text-[22px] sm:text-[26px] font-bold text-light-on-surface">Cara Pakai &amp; Standar Dokumen</h2>
-            <p class="text-[14px] text-light-on-surface-variant">Seluruh proses pengacakan dan penyimpanan project berjalan lokal dan privat langsung di browser perangkat kamu.</p>
-          </div>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="bg-light-surface border border-light-outline-variant rounded-xl p-5 space-y-2 shadow-sm">
-              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-[14px] font-bold flex items-center justify-center">1</div>
-              <h3 class="font-title text-[15px] font-bold text-light-on-surface">Siapkan &amp; Simpan Project</h3>
-              <p class="text-[13px] text-light-on-surface-variant leading-relaxed">Tempel daftar Nama &amp; NPM dari Excel atau unggah <code>.csv</code>/<code>.txt</code>. Gunakan menu <strong>Project</strong> untuk menyimpan daftar tiap kelas agar tak perlu mengetik ulang.</p>
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-3">
+            <div class="space-y-1">
+              <span class="font-label text-[11px] font-bold uppercase tracking-[0.14em] text-light-primary">Alur Singkat</span>
+              <h2 class="font-headline text-[22px] sm:text-[26px] font-extrabold text-light-on-surface tracking-tight">Cara Pakai &amp; Standar Dokumen</h2>
             </div>
-            <div class="bg-light-surface border border-light-outline-variant rounded-xl p-5 space-y-2 shadow-sm">
-              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-[14px] font-bold flex items-center justify-center">2</div>
-              <h3 class="font-title text-[15px] font-bold text-light-on-surface">Pilih Mode Spin via Menu &#9776;</h3>
+            <p class="text-[13.5px] text-light-on-surface-variant max-w-md">Seluruh pengacakan dan penyimpanan project berjalan lokal di browser perangkat kamu.</p>
+          </div>
+          <div class="panel-chrome rounded-2xl grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-blue-900/10 overflow-hidden">
+            <div class="p-6 space-y-2">
+              <span class="font-display text-[26px] leading-none font-extrabold bg-gradient-to-b from-blue-600 to-blue-950 bg-clip-text text-transparent tabular-nums">01</span>
+              <h3 class="font-title text-[15px] font-bold text-light-on-surface pt-1">Siapkan &amp; Simpan Project</h3>
+              <p class="text-[13px] text-light-on-surface-variant leading-relaxed">Tempel daftar Nama &amp; NPM dari Excel atau unggah <code>.csv</code>/<code>.txt</code>. Buka menu <strong>Project</strong> untuk menyimpan daftar tiap kelas agar siap dipakai kapan saja.</p>
+            </div>
+            <div class="p-6 space-y-2">
+              <span class="font-display text-[26px] leading-none font-extrabold bg-gradient-to-b from-blue-600 to-blue-950 bg-clip-text text-transparent tabular-nums">02</span>
+              <h3 class="font-title text-[15px] font-bold text-light-on-surface pt-1">Pilih Mode Spin di Menu &#9776;</h3>
               <p class="text-[13px] text-light-on-surface-variant leading-relaxed">Gunakan <strong>1 Roda</strong> untuk langsung membentuk 1 kelompok per klik, atau <strong>Multi-Roda Serentak</strong> agar semua roda berputar barengan dengan jaminan anti-nama kembar.</p>
             </div>
-            <div class="bg-light-surface border border-light-outline-variant rounded-xl p-5 space-y-2 shadow-sm">
-              <div class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-[14px] font-bold flex items-center justify-center">3</div>
-              <h3 class="font-title text-[15px] font-bold text-light-on-surface">Salin WA &amp; Ekspor PDF A4</h3>
-              <p class="text-[13px] text-light-on-surface-variant leading-relaxed">Hasil otomatis siap ditempel ke WhatsApp (<em>*bold*</em> &amp; <code>Nama : NPM</code>) atau diekspor menjadi PDF kertas A4 berformat <em>Times New Roman</em> 12 pt murni hitam-putih.</p>
+            <div class="p-6 space-y-2">
+              <span class="font-display text-[26px] leading-none font-extrabold bg-gradient-to-b from-blue-600 to-blue-950 bg-clip-text text-transparent tabular-nums">03</span>
+              <h3 class="font-title text-[15px] font-bold text-light-on-surface pt-1">Salin WA &amp; PDF 1 Halaman A4</h3>
+              <p class="text-[13px] text-light-on-surface-variant leading-relaxed">Salin langsung ke WhatsApp (<em>*bold*</em> &amp; <code>Nama : NPM</code>) atau ekspor ke PDF kertas A4 berformat <em>Times New Roman</em> 12 pt hitam-putih dalam satu lembar utuh.</p>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Footer Biru Tua Khas RekapKu -->
-    <footer class="relative overflow-hidden bg-light-inverse-surface text-light-inverse-on-surface">
-      <svg class="absolute inset-x-0 bottom-0 w-full h-24 pointer-events-none text-accent-glow-cyan/10" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
-        <path fill="currentColor" d="M0,96L120,106.7C240,117,480,139,720,128C960,117,1200,75,1320,53.3L1440,32L1440,160L0,160Z"></path>
-      </svg>
-      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-        <div>
-          <span class="block font-title text-[16px] font-bold text-light-inverse-on-surface">SpinRekap &mdash; Pembagi Kelompok Otomatis</span>
-          <span class="block text-[12px] text-light-ice-blue">Acak Fisher-Yates &bull; Simpan Project Lokal &bull; PDF A4 Times New Roman 12 pt</span>
+    <!-- Footer Biru Mendalam dengan Komposisi Ornamen Abstrak Editorial -->
+    <footer class="footer-canvas relative overflow-hidden text-white">
+      <!-- Komposisi bentuk abstrak struktural + pendar neon lembut -->
+      <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+        <div class="aurora-orb" style="width:420px;height:420px;right:-110px;top:-150px;background:radial-gradient(circle, rgba(56,228,255,0.34) 0%, rgba(30,98,208,0.16) 52%, transparent 74%);animation:auroraDriftB 20s ease-in-out infinite alternate;"></div>
+        <div class="aurora-orb" style="width:360px;height:360px;left:-100px;bottom:-170px;background:radial-gradient(circle, rgba(96,165,250,0.28) 0%, rgba(10,67,184,0.12) 55%, transparent 74%);animation:auroraDriftA 24s ease-in-out infinite alternate;"></div>
+
+        <svg class="absolute inset-0 w-full h-full" viewBox="0 0 1440 340" preserveAspectRatio="xMidYMid slice" fill="none">
+          <defs>
+            <linearGradient id="ftrRibbonA" x1="180" y1="340" x2="1320" y2="-40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38E4FF" stop-opacity="0.22"></stop>
+              <stop offset="0.48" stop-color="#3B82F6" stop-opacity="0.14"></stop>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.02"></stop>
+            </linearGradient>
+            <linearGradient id="ftrRibbonB" x1="860" y1="-20" x2="1440" y2="320" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#7CC2FA" stop-opacity="0.26"></stop>
+              <stop offset="1" stop-color="#061E59" stop-opacity="0"></stop>
+            </linearGradient>
+            <linearGradient id="ftrStroke" x1="0" y1="220" x2="1440" y2="40" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#38E4FF" stop-opacity="0"></stop>
+              <stop offset="0.38" stop-color="#38E4FF" stop-opacity="0.45"></stop>
+              <stop offset="0.72" stop-color="#BAE6FD" stop-opacity="0.32"></stop>
+              <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"></stop>
+            </linearGradient>
+          </defs>
+          <!-- Bidang geometris diagonal menyatu -->
+          <polygon points="820,0 1440,0 1440,340 620,340" fill="url(#ftrRibbonB)"></polygon>
+          <!-- Pita abstrak melengkung asimetris -->
+          <path d="M-80 315C195 255 375 110 705 135C995 156 1185 45 1500 -25L1500 105C1215 178 1005 268 690 245C385 222 195 318 -80 365Z" fill="url(#ftrRibbonA)"></path>
+          <!-- Garis kontur topografi abstrak -->
+          <path d="M-40 265C260 198 480 62 820 96C1090 123 1275 42 1480 -10" stroke="url(#ftrStroke)" stroke-width="1.3"></path>
+          <path d="M-40 296C280 228 505 102 840 134C1110 160 1290 88 1480 42" stroke="url(#ftrStroke)" stroke-width="0.9" opacity="0.65"></path>
+          <!-- Cincin orbit presisi di kanan -->
+          <g class="footer-orbit-anim">
+            <circle cx="1215" cy="175" r="190" stroke="rgba(186, 230, 253, 0.16)" stroke-width="1.1"></circle>
+            <circle cx="1215" cy="175" r="134" stroke="rgba(56, 228, 255, 0.24)" stroke-width="1.1" stroke-dasharray="10 10"></circle>
+            <path d="M1110 88A140 140 0 0 1 1348 160" stroke="#38E4FF" stroke-width="2" stroke-linecap="round" opacity="0.65"></path>
+            <rect x="1080" y="218" width="12" height="12" rx="3" transform="rotate(24 1080 218)" fill="rgba(124, 194, 250, 0.32)"></rect>
+          </g>
+          <!-- Aksen sudut kiri atas -->
+          <path d="M0 0H290L195 140H0V0Z" fill="rgba(255,255,255,0.03)"></path>
+        </svg>
+
+        <!-- Watermark tipografi editorial -->
+        <div class="absolute -bottom-6 left-4 sm:left-8 font-display font-extrabold text-[84px] sm:text-[138px] leading-none tracking-[-0.04em] text-white/[0.045] select-none">
+          SPINREKAP
         </div>
-        <span class="font-label text-[12px] text-light-ice-blue">100% diproses privat di browser kamu</span>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-12 pb-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-sky-200/15">
+          <div class="md:col-span-6 space-y-3">
+            <div class="flex items-center gap-2.5">
+              <div class="w-9 h-9 rounded-xl bg-white/12 border border-sky-200/30 flex items-center justify-center backdrop-blur-sm">
+                <svg class="w-5 h-5 text-cyan-200" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <line x1="12" y1="3" x2="12" y2="21"></line>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                  <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+                </svg>
+              </div>
+              <div>
+                <span class="block font-title text-[18px] leading-tight font-extrabold tracking-tight text-white">SpinRekap</span>
+                <span class="block font-label text-[11px] uppercase tracking-[0.12em] text-cyan-200/85">Pembagi Kelompok Otomatis</span>
+              </div>
+            </div>
+            <p class="text-[13.5px] leading-relaxed text-sky-100/82 max-w-md">
+              Dirancang untuk pembagian kelompok kelas, praktikum, dan kepanitiaan secara objektif menggunakan pengacakan <em>crypto Fisher-Yates</em> dengan keluaran laporan resmi A4 satu halaman.
+            </p>
+          </div>
+
+          <div class="md:col-span-3 space-y-2.5">
+            <h3 class="font-label text-[11px] font-bold uppercase tracking-[0.14em] text-sky-200/75">Navigasi</h3>
+            <ul class="space-y-1.5 text-[13px] text-sky-100/88">
+              <li><a href="#workspace" class="hover:text-white transition-colors">Workspace Spin</a></li>
+              <li><a href="#rekap-data" class="hover:text-white transition-colors">Daftar Rekap Kelompok</a></li>
+              <li><a href="#alur-kerja" class="hover:text-white transition-colors">Cara Pakai &amp; Standar PDF</a></li>
+            </ul>
+          </div>
+
+          <div class="md:col-span-3 space-y-2.5">
+            <h3 class="font-label text-[11px] font-bold uppercase tracking-[0.14em] text-sky-200/75">Spesifikasi</h3>
+            <ul class="space-y-1.5 text-[12.5px] text-sky-100/82">
+              <li>Acak Fisher-Yates tanpa duplikasi</li>
+              <li>Simpan otomatis &amp; backup <code>.json</code></li>
+              <li>PDF A4 Times New Roman 12 pt</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pt-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <span class="font-label text-[12px] text-sky-200/80">100% diproses lokal &amp; privat langsung di browser perangkat kamu.</span>
+          <a href="#workspace" class="btn-chrome-dark inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-label text-[11.5px] font-semibold">
+            <span>Kembali ke atas</span>
+            <span aria-hidden="true">&uarr;</span>
+          </a>
+        </div>
       </div>
     </footer>
   </div>
@@ -788,11 +1418,11 @@
       <div id="resultModalBody" class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-2 bg-light-surface-container-low/40"></div>
       <div class="px-5 py-3.5 border-t border-light-outline-variant bg-light-surface flex flex-wrap items-center justify-end gap-2">
         <button id="resultCopyBtn" type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-success/50 bg-emerald-50/70 hover:bg-emerald-50 text-success font-label text-[13px] font-semibold transition-colors cursor-pointer">
+          class="btn-tactile-success inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-label text-[13px] font-semibold cursor-pointer">
           Salin WA
         </button>
         <button id="resultPrimaryBtn" type="button"
-          class="px-5 py-2 rounded-lg bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-[13px] font-semibold shadow-sm transition-colors cursor-pointer">
+          class="btn-tactile-primary px-5 py-2 rounded-xl font-label text-[13px] font-semibold cursor-pointer">
           Lanjutkan
         </button>
       </div>
@@ -800,31 +1430,36 @@
   </div>
 
   <!-- MODAL 2: Pratinjau Dokumen A4 Resmi -->
-  <div id="previewModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-900/75 backdrop-blur-sm">
-    <div class="px-4 py-3 bg-light-surface border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2 shadow-sm shrink-0">
+  <div id="previewModal" class="fixed inset-0 z-50 hidden flex-col bg-slate-950/80 backdrop-blur-sm">
+    <div class="panel-chrome px-4 py-3 border-b border-blue-900/15 flex flex-wrap items-center justify-between gap-2 shrink-0">
       <div class="min-w-0">
         <h3 class="font-title text-[15px] sm:text-[16px] font-bold text-light-on-surface truncate">Pratinjau Dokumen A4 Resmi</h3>
-        <p id="previewPageInfo" class="text-[11px] sm:text-[12px] text-light-on-surface-variant">Times New Roman 12 pt &bull; Hitam-Putih &bull; Kertas A4</p>
+        <p id="previewPageInfo" class="text-[11px] sm:text-[12px] text-light-on-surface-variant">1 Halaman A4 &bull; Times New Roman 12 pt &bull; Hitam-Putih</p>
       </div>
       <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <button id="toggleSinglePageBtn" type="button"
+          class="btn-tactile-secondary px-3 py-1.5 rounded-lg font-label text-[12px] font-semibold cursor-pointer"
+          title="Alihkan antara paksa muat 1 halaman A4 atau multi-halaman">
+          1 Halaman: Aktif
+        </button>
         <button id="togglePreviewZoomBtn" type="button"
-          class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-[12px] font-semibold text-light-on-surface transition-colors cursor-pointer">
+          class="btn-tactile-secondary px-3 py-1.5 rounded-lg font-label text-[12px] font-semibold cursor-pointer">
           Zoom 100%
         </button>
         <button id="openPdfTabBtn" type="button"
-          class="px-3 py-1.5 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-[12px] font-semibold text-light-on-surface transition-colors cursor-pointer">
+          class="btn-tactile-secondary px-3 py-1.5 rounded-lg font-label text-[12px] font-semibold cursor-pointer">
           Buka PDF
         </button>
         <button id="printPdfBtn" type="button"
-          class="px-3 py-1.5 rounded-lg border border-light-primary bg-light-surface hover:bg-light-surface-container-low font-label text-[12px] font-semibold text-light-primary transition-colors cursor-pointer">
+          class="btn-tactile-secondary px-3 py-1.5 rounded-lg font-label text-[12px] font-semibold text-light-primary cursor-pointer">
           Cetak / Save PDF
         </button>
         <button id="previewDownloadPdfBtn" type="button"
-          class="px-3.5 py-1.5 rounded-lg bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-[12px] font-semibold shadow-sm transition-colors cursor-pointer">
+          class="btn-tactile-primary px-3.5 py-1.5 rounded-lg font-label text-[12px] font-semibold cursor-pointer">
           Unduh PDF
         </button>
         <button id="closePreviewModalBtn" type="button" aria-label="Tutup pratinjau"
-          class="p-1.5 rounded-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-slate-100 transition-colors cursor-pointer">
+          class="p-1.5 rounded-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-blue-900/10 transition-colors cursor-pointer">
           <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
@@ -832,12 +1467,7 @@
         </button>
       </div>
     </div>
-    <div id="previewScrollArea" class="flex-1 overflow-auto p-4 sm:p-6 flex justify-center items-start bg-slate-700/70">
-      <div id="previewPaperScaler" class="relative shrink-0">
-        <div id="previewPaperMount" class="origin-top-left"></div>
-      </div>
-    </div>
-  </div>
+    <div id="previewScrollArea" class="flex-1 overflow-auto p-4 sm:p-6 flex justify-center items-start bg-slate-800/75">
 
   <!-- MODAL 3: Konfirmasi -->
   <div id="confirmModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
@@ -1022,6 +1652,7 @@
         lastResultCopyText: '',
         lastPdfBlobUrl: null,
         previewFitMode: true,
+        pdfFitSinglePage: true,
         activeProjectId: null,
         savedProjects: [],
         isHydrating: false,
@@ -1029,7 +1660,11 @@
         confirmCallback: null,
         audioCtx: null,
         lastTickAt: 0,
-        confettiRaf: null
+        confettiRaf: null,
+        singleSmokeParticles: [],
+        multiSmokeParticles: [],
+        smokeRaf: null,
+        lastSmokeFrameAt: 0
       };
 
       // =========================================================================
@@ -1061,6 +1696,7 @@
         kpiGroupCount: document.getElementById('kpiGroupCount'),
         kpiPerGroupSub: document.getElementById('kpiPerGroupSub'),
         kpiProgressPct: document.getElementById('kpiProgressPct'),
+        kpiProgressFill: document.getElementById('kpiProgressFill'),
         kpiRemainSub: document.getElementById('kpiRemainSub'),
         activeProjectNameLabel: document.getElementById('activeProjectNameLabel'),
         autosaveStatusLabel: document.getElementById('autosaveStatusLabel'),
@@ -1072,6 +1708,7 @@
         durationBtns: Array.from(document.querySelectorAll('.duration-btn')),
         singleWheelContainer: document.getElementById('singleWheelContainer'),
         singleWheelBox: document.getElementById('singleWheelBox'),
+        singleSmokeCanvas: document.getElementById('singleSmokeCanvas'),
         singleWheelCanvas: document.getElementById('singleWheelCanvas'),
         centerSpinBtn: document.getElementById('centerSpinBtn'),
         liveTickerName: document.getElementById('liveTickerName'),
@@ -1083,6 +1720,8 @@
         multiWheelContainer: document.getElementById('multiWheelContainer'),
         multiRoundBadge: document.getElementById('multiRoundBadge'),
         multiHintText: document.getElementById('multiHintText'),
+        multiWheelsStage: document.getElementById('multiWheelsStage'),
+        multiSmokeCanvas: document.getElementById('multiSmokeCanvas'),
         multiWheelsGrid: document.getElementById('multiWheelsGrid'),
         multiSpinBtn: document.getElementById('multiSpinBtn'),
         multiSpinBtnText: document.getElementById('multiSpinBtnText'),
@@ -1128,6 +1767,7 @@
         resultPrimaryBtn: document.getElementById('resultPrimaryBtn'),
         previewModal: document.getElementById('previewModal'),
         previewPageInfo: document.getElementById('previewPageInfo'),
+        toggleSinglePageBtn: document.getElementById('toggleSinglePageBtn'),
         togglePreviewZoomBtn: document.getElementById('togglePreviewZoomBtn'),
         openPdfTabBtn: document.getElementById('openPdfTabBtn'),
         printPdfBtn: document.getElementById('printPdfBtn'),
@@ -1528,6 +2168,220 @@
       }
 
       // =========================================================================
+      // 6B. EFEK ASAP BERWARNA REAL-TIME SAAT RODA DIPUTAR
+      // =========================================================================
+      const prefersReducedMotion = () =>
+        Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      function hexToRgb(hex) {
+        const clean = String(hex || '#2563EB').replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const num = parseInt(full, 16);
+        if (Number.isNaN(num)) return { r: 37, g: 99, b: 235 };
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function spawnSmokePuff(list, maxCount, opts) {
+        if (prefersReducedMotion()) return;
+        if (list.length >= maxCount) list.shift();
+        list.push({
+          x: opts.x,
+          y: opts.y,
+          vx: opts.vx,
+          vy: opts.vy,
+          r: opts.rgb.r,
+          g: opts.rgb.g,
+          b: opts.rgb.b,
+          startR: opts.startR,
+          endR: opts.endR,
+          maxAlpha: opts.maxAlpha,
+          age: 0,
+          life: opts.life,
+          drag: opts.drag || 0.955,
+          lift: opts.lift || 0.028,
+          seed: Math.random() * TWO_PI
+        });
+        ensureSmokeLoop();
+      }
+
+      function emitSingleWheelSmoke(pool, rotation, intensity, isBurst, burstColorHex) {
+        const canvas = dom.singleSmokeCanvas;
+        const wheelCanvas = dom.singleWheelCanvas;
+        if (!canvas || !wheelCanvas || prefersReducedMotion()) return;
+        const sRect = canvas.getBoundingClientRect();
+        const wRect = wheelCanvas.getBoundingClientRect();
+        if (sRect.width < 20 || wRect.width < 20) return;
+
+        const cx = (wRect.left - sRect.left) + wRect.width / 2;
+        const cy = (wRect.top - sRect.top) + wRect.height / 2;
+        const rimR = wRect.width / 2 - 4;
+        const n = pool.length || 1;
+
+        if (isBurst) {
+          const rgb = hexToRgb(burstColorHex || '#2563EB');
+          for (let i = 0; i < 28; i++) {
+            const ang = (i / 28) * TWO_PI + (Math.random() - 0.5) * 0.18;
+            const spd = 1.6 + Math.random() * 2.8;
+            spawnSmokePuff(state.singleSmokeParticles, 120, {
+              x: cx + Math.cos(ang) * rimR,
+              y: cy + Math.sin(ang) * rimR,
+              vx: Math.cos(ang) * spd - Math.sin(ang) * 0.7,
+              vy: Math.sin(ang) * spd + Math.cos(ang) * 0.7 - 0.4,
+              rgb,
+              startR: 12 + Math.random() * 10,
+              endR: 46 + Math.random() * 28,
+              maxAlpha: 0.44,
+              life: 950 + Math.random() * 520,
+              drag: 0.94,
+              lift: 0.032
+            });
+          }
+          return;
+        }
+
+        // Kepulan di sekitar titik jarum atas mengikuti warna irisan aktif
+        const topSlice = getIndexUnderPointer(n, rotation);
+        const topRgb = hexToRgb(getSliceColor(Math.max(0, topSlice), n));
+        spawnSmokePuff(state.singleSmokeParticles, 120, {
+          x: cx + (Math.random() - 0.5) * 20,
+          y: cy - rimR + 2,
+          vx: (0.75 + Math.random() * 1.4) * intensity + (Math.random() - 0.5) * 0.6,
+          vy: -(0.7 + Math.random() * 1.3) * (0.45 + intensity),
+          rgb: topRgb,
+          startR: 9 + Math.random() * 7,
+          endR: 34 + Math.random() * 24,
+          maxAlpha: 0.24 + intensity * 0.24,
+          life: 620 + Math.random() * 380
+        });
+
+        // Kepulan tangensial dari beberapa titik tepi roda sesuai warna masing-masing segmen
+        const count = intensity > 0.42 ? 3 : 2;
+        for (let k = 0; k < count; k++) {
+          const worldAng = Math.random() * TWO_PI;
+          const rel = normalizeAngle(worldAng - rotation);
+          const sliceIdx = Math.floor(rel / (TWO_PI / n)) % n;
+          const rgb = hexToRgb(getSliceColor(sliceIdx, n));
+          const tangX = -Math.sin(worldAng);
+          const tangY = Math.cos(worldAng);
+          const outSpd = (0.45 + Math.random() * 1.0) * (0.35 + intensity);
+          const tangSpd = (1.1 + Math.random() * 1.9) * intensity;
+          spawnSmokePuff(state.singleSmokeParticles, 120, {
+            x: cx + Math.cos(worldAng) * (rimR - 1),
+            y: cy + Math.sin(worldAng) * (rimR - 1),
+            vx: Math.cos(worldAng) * outSpd + tangX * tangSpd,
+            vy: Math.sin(worldAng) * outSpd + tangY * tangSpd,
+            rgb,
+            startR: 10 + Math.random() * 8,
+            endR: 38 + Math.random() * 26,
+            maxAlpha: 0.18 + intensity * 0.26,
+            life: 640 + Math.random() * 420
+          });
+        }
+      }
+
+      function emitMultiWheelSmoke(groupIndex, colorHex, intensity, isBurst) {
+        const stageCanvas = dom.multiSmokeCanvas;
+        const wheelCanvas = state.multiCanvases[groupIndex];
+        if (!stageCanvas || !wheelCanvas || prefersReducedMotion()) return;
+        const sRect = stageCanvas.getBoundingClientRect();
+        const wRect = wheelCanvas.getBoundingClientRect();
+        if (sRect.width < 20 || wRect.width < 20) return;
+
+        const cx = (wRect.left - sRect.left) + wRect.width / 2;
+        const cy = (wRect.top - sRect.top) + wRect.height / 2;
+        const rimR = wRect.width / 2 + 1;
+        const rgb = hexToRgb(colorHex);
+        const total = isBurst ? 8 : 1;
+
+        for (let i = 0; i < total; i++) {
+          const ang = isBurst ? (i / total) * TWO_PI + Math.random() * 0.2 : Math.random() * TWO_PI;
+          const spd = isBurst ? (1.2 + Math.random() * 1.6) : (0.55 + Math.random() * 0.85) * (0.4 + intensity);
+          spawnSmokePuff(state.multiSmokeParticles, 130, {
+            x: cx + Math.cos(ang) * rimR,
+            y: cy + Math.sin(ang) * rimR,
+            vx: Math.cos(ang) * spd - Math.sin(ang) * (isBurst ? 0.35 : 1.05 * intensity),
+            vy: Math.sin(ang) * spd + Math.cos(ang) * (isBurst ? 0.35 : 1.05 * intensity),
+            rgb,
+            startR: isBurst ? 7 : 6,
+            endR: isBurst ? 28 + Math.random() * 14 : 22 + Math.random() * 14,
+            maxAlpha: isBurst ? 0.34 : (0.14 + intensity * 0.18),
+            life: isBurst ? 720 + Math.random() * 320 : 480 + Math.random() * 260,
+            drag: 0.945,
+            lift: 0.022
+          });
+        }
+      }
+
+      function stepAndDrawSmoke(canvas, list, dt) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const cssW = Math.floor(rect.width);
+        const cssH = Math.floor(rect.height);
+        if (cssW < 10 || cssH < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        const pw = Math.round(cssW * dpr);
+        const ph = Math.round(cssH * dpr);
+        if (canvas.width !== pw || canvas.height !== ph) {
+          canvas.width = pw;
+          canvas.height = ph;
+        }
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.clearRect(0, 0, pw, ph);
+        if (list.length === 0) return;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const step = Math.min(2.2, dt / 16.67);
+        for (let i = list.length - 1; i >= 0; i--) {
+          const p = list[i];
+          p.age += dt;
+          if (p.age >= p.life) {
+            list.splice(i, 1);
+            continue;
+          }
+          const u = p.age / p.life;
+          const dragPow = Math.pow(p.drag, step);
+          p.vx *= dragPow;
+          p.vy = p.vy * dragPow - p.lift * step;
+          p.x += (p.vx + Math.sin(p.age * 0.0045 + p.seed) * 0.28) * step;
+          p.y += p.vy * step;
+
+          const rad = p.startR + (p.endR - p.startR) * (1 - Math.pow(1 - u, 2.2));
+          const env = u < 0.16 ? (u / 0.16) : Math.pow(1 - (u - 0.16) / 0.84, 1.6);
+          const alpha = p.maxAlpha * env;
+          if (alpha <= 0.004) continue;
+
+          const grad = ctx.createRadialGradient(p.x, p.y, rad * 0.08, p.x, p.y, rad);
+          grad.addColorStop(0, `rgba(${p.r}, ${p.g}, ${p.b}, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(${p.r}, ${p.g}, ${p.b}, ${(alpha * 0.44).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${p.r}, ${p.g}, ${p.b}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad, 0, TWO_PI);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function ensureSmokeLoop() {
+        if (state.smokeRaf) return;
+        state.lastSmokeFrameAt = performance.now();
+        function tick(now) {
+          const dt = Math.min(48, Math.max(8, now - state.lastSmokeFrameAt));
+          state.lastSmokeFrameAt = now;
+          stepAndDrawSmoke(dom.singleSmokeCanvas, state.singleSmokeParticles, dt);
+          stepAndDrawSmoke(dom.multiSmokeCanvas, state.multiSmokeParticles, dt);
+          if (state.singleSmokeParticles.length > 0 || state.multiSmokeParticles.length > 0) {
+            state.smokeRaf = requestAnimationFrame(tick);
+          } else {
+            state.smokeRaf = null;
+          }
+        }
+        state.smokeRaf = requestAnimationFrame(tick);
+      }
+
+      // =========================================================================
       // 7. RENDER CANVAS RODA WARNA-WARNI (OFFSCREEN CACHING)
       // =========================================================================
       function invalidateDiskCaches() {
@@ -1774,7 +2628,7 @@
         const frag = document.createDocumentFragment();
         for (let i = 0; i < count; i++) {
           const card = document.createElement('div');
-          card.className = 'bg-light-surface-container-low/70 border border-light-outline-variant rounded-xl p-2.5 sm:p-3 flex flex-col items-center gap-2';
+          card.className = 'group-result-card rounded-xl p-2.5 sm:p-3 flex flex-col items-center gap-2';
 
           const header = document.createElement('div');
           header.className = 'w-full flex items-center justify-between gap-1.5';
@@ -1878,6 +2732,9 @@
           state.rotation = startRot + (targetRot - startRot) * easeOutQuint(progress);
           const curSlice = getIndexUnderPointer(pool.length, state.rotation);
 
+          const intensity = Math.max(0.06, Math.pow(1 - progress, 2.25));
+          emitSingleWheelSmoke(pool, state.rotation, intensity, false);
+
           if (curSlice !== prevSlice && curSlice >= 0) {
             prevSlice = curSlice;
             state.bulbPhase = (state.bulbPhase + 1) % 2;
@@ -1891,6 +2748,9 @@
             requestAnimationFrame(animate);
             return;
           }
+
+          const winnerColor = getSliceColor(anchorIndex, pool.length);
+          emitSingleWheelSmoke(pool, targetRot, 1, true, winnerColor);
 
           state.rotation = normalizeAngle(targetRot);
           state.formedGroups.push(pickedMembers);
@@ -1974,7 +2834,34 @@
             const cur = getIndexUnderPointer(pool.length, state.multiRotations[plan.groupIndex]);
             if (cur >= 0 && state.multiWinnerEls[plan.groupIndex]) {
               state.multiWinnerEls[plan.groupIndex].textContent = pool[cur].name;
+              if (p < 0.96 && Math.random() < (0.35 + (1 - p) * 0.55)) {
+                emitMultiWheelSmoke(plan.groupIndex, getSliceColor(cur, pool.length), Math.pow(1 - p, 1.9), false);
+              }
             }
+          }
+
+          const leadSlice = getIndexUnderPointer(pool.length, state.multiRotations[plans[0].groupIndex]);
+          if (leadSlice !== prevLeadSlice && leadSlice >= 0) {
+            prevLeadSlice = leadSlice;
+            state.bulbPhase = (state.bulbPhase + 1) % 2;
+            playTickSound();
+          }
+
+          drawAllMultiWheels();
+
+          if (elapsed < maxDuration) {
+            requestAnimationFrame(animate);
+            return;
+          }
+
+          const roundEntries = [];
+          for (const plan of plans) {
+            state.multiRotations[plan.groupIndex] = normalizeAngle(plan.targetRot);
+            state.formedGroups[plan.groupIndex].push(plan.member);
+            state.multiLastWinners[plan.groupIndex] = plan.member;
+            roundEntries.push({ groupIndex: plan.groupIndex, member: plan.member });
+            emitMultiWheelSmoke(plan.groupIndex, getSliceColor(plan.targetIdx, pool.length), 1, true);
+          }
           }
 
           const leadSlice = getIndexUnderPointer(pool.length, state.multiRotations[plans[0].groupIndex]);
@@ -2101,7 +2988,7 @@
         dom.multiWheelContainer.classList.toggle('flex', !isSingle);
 
         if (isSingle) {
-          dom.wheelSection.className = 'lg:col-span-7 bg-light-surface/95 backdrop-blur-md rounded-2xl border border-mid-sky-blue/60 shadow-md p-4 sm:p-6 flex flex-col items-center';
+          dom.wheelSection.className = 'lg:col-span-7 panel-chrome rounded-2xl overflow-hidden flex flex-col items-center';
           dom.sidebarSection.className = 'lg:col-span-5 grid grid-cols-1 gap-5';
           dom.headerModeSubtitle.textContent = '1 Roda • 1 klik = 1 kelompok';
           dom.modeMiniBadge.textContent = '1 Roda';
@@ -2109,7 +2996,7 @@
           dom.stageModeTag.textContent = '1 Roda';
           dom.groupModeHint.textContent = '1 kali klik spin = 1 kelompok penuh';
         } else {
-          dom.wheelSection.className = 'lg:col-span-12 bg-light-surface/95 backdrop-blur-md rounded-2xl border border-mid-sky-blue/60 shadow-md p-4 sm:p-6 flex flex-col items-center';
+          dom.wheelSection.className = 'lg:col-span-12 panel-chrome rounded-2xl overflow-hidden flex flex-col items-center';
           dom.sidebarSection.className = 'lg:col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-5';
           dom.headerModeSubtitle.textContent = 'Multi-Roda • Putar serentak anti-kembar';
           dom.modeMiniBadge.textContent = 'Multi-Roda';
@@ -2190,15 +3077,15 @@
           const active = state.groupCount === n;
           const sizes = total >= n ? computeGroupSizes(total, n) : [];
           const sub = sizes.length ? formatSizeRange(sizes) : 'Kurang';
-          const cls = active
-            ? 'bg-light-primary text-light-on-primary border-light-primary shadow-sm'
-            : 'bg-light-surface-container-low text-light-on-surface border-light-outline-variant hover:border-light-primary hover:bg-light-surface-container';
-          const subCls = active ? 'text-light-ice-blue' : 'text-light-on-surface-variant';
+          const cls = active ? 'keypad-tile-active' : 'keypad-tile-idle';
+          const subCls = active ? 'text-sky-100/90' : 'text-light-on-surface-variant';
+          const indicator = active ? '<span class="mt-1 h-[2.5px] w-5 rounded-full bg-cyan-300"></span>' : '<span class="mt-1 h-[2.5px] w-5 rounded-full bg-transparent"></span>';
           html += `
             <button type="button" data-quick-group="${n}" ${disabled ? 'disabled' : ''}
-              class="flex flex-col items-center justify-center py-2 px-1 rounded-xl border transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${cls}">
-              <span class="font-display text-[17px] leading-tight font-bold tabular-nums">${n}</span>
-              <span class="font-label text-[10px] leading-tight font-medium mt-0.5 tabular-nums ${subCls}">${sub}</span>
+              class="keypad-tile flex flex-col items-center justify-center pt-2 pb-1.5 px-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${cls}">
+              <span class="font-display text-[17px] leading-tight font-extrabold tabular-nums">${n}</span>
+              <span class="font-label text-[10px] leading-tight font-semibold mt-0.5 tabular-nums ${subCls}">${sub}</span>
+              ${indicator}
             </button>`;
         }
         dom.quickGroupGrid.innerHTML = html;
@@ -2210,7 +3097,7 @@
           return;
         }
         dom.groupDistributionBar.innerHTML = state.groupSizes
-          .map((sz, i) => `<span class="px-2 py-0.5 rounded-md bg-light-surface border border-light-outline-variant/80 text-light-on-surface font-label text-[11px] font-semibold tabular-nums">K${i + 1}: ${sz} org</span>`)
+          .map((sz, i) => `<span class="px-2 py-0.5 rounded-md bg-white/90 border border-blue-900/15 shadow-[0_1px_1px_rgba(7,34,98,0.06)] text-light-on-surface font-label text-[11px] font-semibold tabular-nums">K${i + 1}: ${sz} org</span>`)
           .join('');
       }
 
@@ -2227,8 +3114,8 @@
           const active = btn.getAttribute('data-rekap-view') === state.rekapView;
           btn.setAttribute('aria-selected', String(active));
           btn.className = active
-            ? 'view-tab-btn px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary font-label text-[12px] font-semibold transition-colors cursor-pointer'
-            : 'view-tab-btn px-3 py-1.5 rounded-md text-light-on-surface-variant hover:text-light-on-surface font-label text-[12px] font-semibold transition-colors cursor-pointer';
+            ? 'view-tab-btn segmented-thumb-active px-3.5 py-1.5 rounded-[7px] font-label text-[12px] font-semibold transition-all cursor-pointer'
+            : 'view-tab-btn segmented-thumb-idle px-3.5 py-1.5 rounded-[7px] font-label text-[12px] font-semibold transition-all cursor-pointer';
         });
         if (!skipSave) persistAutoSaveNow();
       }
@@ -2277,17 +3164,17 @@
               </div>
             </li>`).join('');
           return `
-            <article class="bg-light-surface border border-light-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
+            <article class="group-result-card rounded-2xl overflow-hidden flex flex-col">
               <div class="h-1.5 w-full" style="background:${accent}"></div>
-              <div class="px-3.5 py-2.5 bg-light-surface-container-low border-b border-light-outline-variant/70 flex items-center justify-between gap-2">
+              <div class="panel-toolbar px-3.5 py-2.5 flex items-center justify-between gap-2">
                 <div class="min-w-0">
                   <h3 class="font-title text-[14px] font-bold text-light-on-surface">Kelompok ${g.number}</h3>
                   <span class="font-label text-[11px] font-semibold ${complete ? 'text-success' : 'text-light-primary'} tabular-nums">${g.members.length}/${g.quota} orang</span>
                 </div>
                 <button type="button" data-copy-group="${g.number - 1}"
-                  class="p-1.5 rounded-md border border-light-outline-variant bg-light-surface hover:bg-emerald-50 hover:text-success hover:border-success/40 text-light-on-surface-variant transition-colors cursor-pointer"
+                  class="btn-tactile-secondary p-1.5 rounded-lg cursor-pointer"
                   title="Salin Kelompok ${g.number} untuk WhatsApp">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg class="w-3.5 h-3.5 text-light-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
                     <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
                   </svg>
@@ -2320,12 +3207,12 @@
           for (const m of g.members) {
             rowNum++;
             rowsHtml.push(`
-              <tr class="hover:bg-light-surface-container-low/60 transition-colors">
+              <tr class="hover:bg-blue-50/70 transition-colors">
                 <td class="px-4 py-2.5 text-center text-light-on-surface-variant tabular-nums">${rowNum}</td>
-                <td class="px-4 py-2.5 font-label font-semibold text-light-primary whitespace-nowrap">Kelompok ${g.number}</td>
-                <td class="px-4 py-2.5 font-medium text-light-on-surface">${escapeHtml(m.name)}</td>
-                <td class="px-4 py-2.5 text-light-on-surface-variant tabular-nums">${m.npm ? escapeHtml(m.npm) : '—'}</td>
-                <td class="px-4 py-2.5">${statusBadge}</td>
+                <td class="px-4 py-2.5 text-center font-label font-semibold text-light-primary whitespace-nowrap">Kelompok ${g.number}</td>
+                <td class="px-4 py-2.5 text-left font-medium text-light-on-surface">${escapeHtml(m.name)}</td>
+                <td class="px-4 py-2.5 text-center text-light-on-surface-variant tabular-nums">${m.npm ? escapeHtml(m.npm) : '—'}</td>
+                <td class="px-4 py-2.5 text-center">${statusBadge}</td>
               </tr>`);
           }
         }
@@ -2349,6 +3236,7 @@
         dom.kpiGroupCount.textContent = state.groupCount > 0 ? String(state.groupCount) : '—';
         dom.kpiPerGroupSub.textContent = valid ? `${formatSizeRange(state.groupSizes)}/klp` : 'Atur ulang';
         dom.kpiProgressPct.textContent = `${pct}%`;
+        if (dom.kpiProgressFill) dom.kpiProgressFill.style.width = `${pct}%`;
         dom.kpiRemainSub.textContent = `${remain} tersisa`;
         dom.stageRemainTag.textContent = `${remain} nama di roda`;
 
@@ -2535,41 +3423,307 @@
       }
 
       function copyTextToClipboard(text, successMsg) {
-        const fallback = () => {
+        let copied = false;
+        try {
           const ta = document.createElement('textarea');
           ta.value = text;
           ta.setAttribute('readonly', '');
           ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
           ta.style.opacity = '0';
           document.body.appendChild(ta);
+          ta.focus();
           ta.select();
-          try {
-            document.execCommand('copy');
-            showToast(successMsg, 'success');
-          } catch (_) {
-            showToast('Gagal menyalin teks ke clipboard.', 'error');
-          }
+          copied = document.execCommand('copy');
           ta.remove();
-        };
+        } catch (_) {
+          copied = false;
+        }
+
+        if (copied) {
+          showToast(successMsg, 'success');
+          return;
+        }
 
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(text)
             .then(() => showToast(successMsg, 'success'))
-            .catch(fallback);
+            .catch(() => showToast('Gagal menyalin teks ke clipboard.', 'error'));
         } else {
-          fallback();
+          showToast('Gagal menyalin teks ke clipboard.', 'error');
+        }
+      }
+      /**
+       * Menghitung metrik tata letak dokumen A4 portrait (210 x 297 mm).
+       * Pada mode 1 halaman (default), mempertahankan font Times New Roman 12 pt
+       * selama masih muat secara fisik di 1 lembar, dan otomatis menyeimbangkan
+       * margin, tinggi baris, serta jarak antar kelompok.
+       */
+      function calculateFormalLayout(meta, measureLinesFn) {
+        const ptToMm = 0.352778;
+        const pageH = 297;
+        const safeTitle = toPdfSafeText(meta.title).toUpperCase() || 'DATA KELOMPOK';
+        const defaultMeasure = (text, maxWmm, fontPt) => {
+          const str = String(text || '');
+          if (!str) return 1;
+          const avgCharMm = fontPt * ptToMm * 0.455;
+          const charsPerLine = Math.max(8, Math.floor(maxWmm / avgCharMm));
+          return Math.max(1, Math.ceil(str.length / charsPerLine));
+        };
+        const countLines = measureLinesFn || defaultMeasure;
+
+        if (!state.pdfFitSinglePage) {
+          const marginX = 20;
+          const colNo = 14;
+          const colName = 104;
+          const colNpm = 52;
+          return {
+            singlePage: false,
+            fontPt: 12,
+            marginX,
+            marginY: 16,
+            contentW: colNo + colName + colNpm,
+            colNo,
+            colName,
+            colNpm,
+            lineH: 5.3,
+            rowPadY: 1.5,
+            headerH: 8.0,
+            headingH: 6.4,
+            groupGap: 5.6,
+            titleGap: 3.0,
+            metaGap: 3.6,
+            metaLineH: 5.7
+          };
+        }
+
+        const marginX = 14;
+        const colNo = 13;
+        const colName = 117;
+        const colNpm = 52;
+        const contentW = colNo + colName + colNpm; // 182 mm
+        const padH = 4.4;
+        const gCount = meta.exportGroups.length;
+
+        function evalAt(fontPt, looseness) {
+          const em = fontPt * ptToMm;
+          const lineH = em * (0.93 + looseness * 0.28);
+          const rowPadY = em * (0.045 + looseness * 0.34);
+          const headerH = em * (1.12 + looseness * 0.72);
+          const headingH = em * (1.02 + looseness * 0.48);
+          const groupGap = em * (0.28 + looseness * 0.96);
+          const titleGap = 1.6 + looseness * 2.2;
+          const metaGap = 1.8 + looseness * 2.8;
+          const metaLineH = em * (1.08 + looseness * 0.24);
+          const marginY = 7.5 + looseness * 8.5;
+
+          const titleLines = countLines(safeTitle, contentW, fontPt);
+          const titleBlockH = titleLines * (em * 1.15) + 1.8 + titleGap;
+          const metaBlockH = 2 * metaLineH + metaGap;
+
+          let tablesH = 0;
+          for (const g of meta.exportGroups) {
+            tablesH += headingH + headerH;
+            for (const m of g.members) {
+              const nl = countLines(toPdfSafeText(m.name) || '-', colName - padH, fontPt);
+              const npml = m.npm ? countLines(toPdfSafeText(m.npm), colNpm - padH, fontPt) : 1;
+              const maxL = Math.max(1, nl, npml);
+              tablesH += maxL * lineH + rowPadY * 2 + 0.16;
+            }
+          }
+          if (gCount > 1) tablesH += (gCount - 1) * groupGap;
+
+          const neededH = titleBlockH + metaBlockH + tablesH;
+          const availH = pageH - marginY * 2 - 1.2;
+          return {
+            fit: neededH <= availH,
+            singlePage: true,
+            fontPt,
+            marginX,
+            marginY,
+            contentW,
+            colNo,
+            colName,
+            colNpm,
+            lineH,
+            rowPadY,
+            headerH,
+            headingH,
+            groupGap,
+            titleGap,
+            metaGap,
+            metaLineH
+          };
+        }
+
+        function maximizeLooseness(fontPt, maxLooseness) {
+          let lo = 0;
+          let hi = maxLooseness;
+          let best = evalAt(fontPt, 0);
+          for (let i = 0; i < 24; i++) {
+            const mid = (lo + hi) / 2;
+            const res = evalAt(fontPt, mid);
+            if (res.fit) {
+              best = res;
+              lo = mid;
+            } else {
+              hi = mid;
+            }
+          }
+          return best;
+        }
+
+        // Prioritas utama: tetap tepat 12 pt Microsoft Times New Roman
+        if (evalAt(12, 0).fit) {
+          return maximizeLooseness(12, 1.0);
+        }
+
+        // Hanya perkecil bertahap bila jumlah baris secara fisik melebihi 1 halaman A4 pada 12 pt
+        for (let pt = 11.75; pt >= 6.75; pt -= 0.25) {
+          if (evalAt(pt, 0).fit) {
+            return maximizeLooseness(pt, 0.25);
+          }
+        }
+        return evalAt(6.5, 0);
+      }
+
+      function getFormalMetaPairs(meta) {
+        if (meta.className) {
+          return [
+            { lLabel: 'Kelas / Divisi', lVal: meta.className, rLabel: 'Jumlah Kelompok', rVal: `${meta.totalGroups} Kelompok` },
+            { lLabel: 'Mata Kuliah', lVal: meta.course, rLabel: 'Total Peserta', rVal: `${meta.totalParticipants} Orang` }
+          ];
+        }
+        return [
+          { lLabel: 'Mata Kuliah', lVal: meta.course, rLabel: 'Jumlah Kelompok', rVal: `${meta.totalGroups} Kelompok` },
+          { lLabel: 'Total Peserta', lVal: `${meta.totalParticipants} Orang`, rLabel: '', rVal: '' }
+        ];
+      }
+
+      function buildFormalDocumentHtml(layoutOverride) {
+        const meta = getDocumentMeta();
+        const layout = layoutOverride || calculateFormalLayout(meta);
+        const pairs = getFormalMetaPairs(meta);
+
+        const cssVars = [
+          `--pdf-font-pt:${layout.fontPt}pt`,
+          `--pdf-pad-y:${layout.marginY.toFixed(2)}mm`,
+          `--pdf-pad-x:${layout.marginX.toFixed(2)}mm`,
+          `--pdf-line-h:${layout.lineH.toFixed(2)}mm`,
+          `--pdf-row-pad-y:${layout.rowPadY.toFixed(2)}mm`,
+          `--pdf-head-h:${layout.headerH.toFixed(2)}mm`,
+          `--pdf-heading-h:${layout.headingH.toFixed(2)}mm`,
+          `--pdf-group-gap:${layout.groupGap.toFixed(2)}mm`,
+          `--pdf-title-gap:${layout.titleGap.toFixed(2)}mm`,
+          `--pdf-meta-gap:${layout.metaGap.toFixed(2)}mm`,
+          `--pdf-col-no:${layout.colNo}mm`,
+          `--pdf-col-name:${layout.colName}mm`,
+          `--pdf-col-npm:${layout.colNpm}mm`
+        ].join(';');
+
+        const metaRowsHtml = pairs.map(p => `
+          <tr>
+            <td class="formal-meta-label-l">${escapeHtml(p.lLabel)}</td>
+            <td class="formal-meta-colon">:</td>
+            <td class="formal-meta-val-l">${p.lVal ? escapeHtml(p.lVal) : '&nbsp;'}</td>
+            <td class="formal-meta-label-r">${p.rLabel ? escapeHtml(p.rLabel) : '&nbsp;'}</td>
+            <td class="formal-meta-colon">${p.rLabel ? ':' : '&nbsp;'}</td>
+            <td class="formal-meta-val-r">${p.rVal ? escapeHtml(p.rVal) : '&nbsp;'}</td>
+          </tr>`).join('');
+
+        const blocks = meta.exportGroups.map(g => {
+          const rows = g.members.map((m, idx) => `
+            <tr>
+              <td class="formal-col-no">${idx + 1}</td>
+              <td class="formal-col-name">${escapeHtml(m.name)}</td>
+              <td class="formal-col-npm">${escapeHtml(m.npm)}</td>
+            </tr>`).join('');
+          return `
+            <div class="formal-group-block">
+              <div class="formal-group-heading">Kelompok ${g.number} (${g.members.length} Orang)</div>
+              <table class="formal-data-table">
+                <thead>
+                  <tr>
+                    <th class="formal-col-no">No.</th>
+                    <th class="formal-col-name">Nama</th>
+                    <th class="formal-col-npm">NPM</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+        }).join('');
+
+        return {
+          layout,
+          html: `
+            <div class="formal-a4-sheet ${layout.singlePage ? 'is-single-page' : ''}" style="${cssVars}">
+              <div class="formal-a4-inner">
+                <div class="formal-doc-title">${escapeHtml(meta.title)}</div>
+                <table class="formal-meta-grid">
+                  <tbody>${metaRowsHtml}</tbody>
+                </table>
+                ${blocks}
+              </div>
+            </div>`
+        };
+      }
+
+      // Penyesuaian mikro terhadap perbedaan metrik font OS agar pratinjau & cetak pas 1 lembar A4
+      function tightenRenderedSinglePage(containerEl) {
+        if (!state.pdfFitSinglePage || !containerEl) return;
+        const sheet = containerEl.querySelector('.formal-a4-sheet');
+        const inner = containerEl.querySelector('.formal-a4-inner');
+        if (!sheet || !inner) return;
+        inner.style.transform = 'none';
+        const cs = window.getComputedStyle(sheet);
+        const padTop = parseFloat(cs.paddingTop) || 0;
+        const padBottom = parseFloat(cs.paddingBottom) || 0;
+        const availH = sheet.clientHeight - padTop - padBottom - 1;
+        if (availH <= 0) return;
+
+        if (inner.scrollHeight > availH) {
+          const ratio = Math.max(0.55, availH / inner.scrollHeight);
+          inner.style.transform = `scale(${ratio.toFixed(4)})`;
         }
       }
 
-      function copyAllGroups() {
+      function updatePreviewScale() {
+        if (dom.previewModal.classList.contains('hidden')) return;
+        const sheet = dom.previewPaperMount.querySelector('.formal-a4-sheet');
+        if (!sheet) return;
+        dom.previewPaperMount.style.transform = 'scale(1)';
+        tightenRenderedSinglePage(dom.previewPaperMount);
+        const rawW = sheet.offsetWidth || 794;
+        const rawH = sheet.offsetHeight || 1123;
+        const availW = Math.max(240, dom.previewScrollArea.clientWidth - 28);
+        const scale = state.previewFitMode ? Math.min(1, availW / rawW) : 1;
+        dom.previewPaperMount.style.transform = `scale(${scale})`;
+        dom.previewPaperScaler.style.width = `${Math.ceil(rawW * scale)}px`;
+        dom.previewPaperScaler.style.height = `${Math.ceil(rawH * scale)}px`;
+        dom.togglePreviewZoomBtn.textContent = state.previewFitMode ? 'Zoom 100%' : 'Pas Layar';
+      }
+
+      function renderPreviewDocument() {
+        const built = buildFormalDocumentHtml();
+        dom.previewPaperMount.innerHTML = built.html;
+        dom.printArea.innerHTML = built.html;
+        const meta = getDocumentMeta();
+        const fontLabel = built.layout.fontPt === 12
+          ? 'Times New Roman 12 pt'
+          : `Times New Roman ${built.layout.fontPt} pt (auto-fit 1 hal.)`;
+        const pageLabel = state.pdfFitSinglePage ? '1 Halaman A4' : 'Multi-Halaman A4';
+        dom.previewPageInfo.textContent = `${pageLabel} • ${meta.totalGroups} kelompok (${meta.totalParticipants} peserta) • ${fontLabel} • Hitam-Putih`;
+        dom.toggleSinglePageBtn.textContent = state.pdfFitSinglePage ? '1 Halaman: Aktif' : 'Multi-Halaman';
+        requestAnimationFrame(updatePreviewScale);
+      }
+
+      function openPreviewModal() {
         if (!hasStarted()) return;
-        const { title, className, course, totalParticipants, totalGroups, exportGroups } = getDocumentMeta();
-        const header = [`*${title.toUpperCase()}*`];
-        if (className) header.push(`Kelas / Divisi : ${className}`);
-        header.push(`Mata Kuliah : ${course}`);
-        header.push(`Total : ${totalParticipants} Orang (${totalGroups} Kelompok)`);
-        const body = exportGroups.map(g => formatGroupForWhatsApp(g.number, g.members)).join('\n\n');
-        copyTextToClipboard(`${header.join('\n')}\n\n${body}`, 'Rekap disalin — siap tempel rapi di WhatsApp!');
+        state.previewFitMode = true;
+        dom.previewModal.classList.remove('hidden');
+        dom.previewModal.classList.add('flex');
+        renderPreviewDocument();
       }
 
       function buildFormalDocumentHtml() {
@@ -2675,153 +3829,178 @@
       async function generatePdfDocument() {
         const jsPDF = await getJsPdfConstructor();
         const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
-        const { title, className, course, totalParticipants, totalGroups, exportGroups } = getDocumentMeta();
+        const meta = getDocumentMeta();
+        const safeTitle = toPdfSafeText(meta.title).toUpperCase() || 'DATA KELOMPOK';
+
+        const measureWithJsPdf = (text, maxW, fontPt) => {
+          doc.setFont('times', 'normal');
+          doc.setFontSize(fontPt);
+          const lines = doc.splitTextToSize(String(text || ''), Math.max(8, maxW));
+          return Math.max(1, lines.length);
+        };
+        const layout = calculateFormalLayout(meta, measureWithJsPdf);
 
         const pageW = doc.internal.pageSize.getWidth();   // 210 mm
         const pageH = doc.internal.pageSize.getHeight();  // 297 mm
-        const marginL = 25;
-        const marginR = 25;
-        const marginT = 20;
-        const marginB = 22;
-        const contentW = pageW - marginL - marginR;       // 160 mm
+        const marginL = layout.marginX;
+        const marginR = layout.marginX;
+        const marginT = layout.marginY;
+        const marginB = layout.marginY;
+        const contentW = pageW - marginL - marginR;
         const bottomY = pageH - marginB;
         const usableH = bottomY - marginT;
 
-        const colNo = 14;
-        const colName = 98;
-        const colNpm = 48;
+        const colNo = layout.colNo;
+        const colName = contentW - layout.colNo - layout.colNpm;
+        const colNpm = layout.colNpm;
         const xNo = marginL;
         const xName = xNo + colNo;
         const xNpm = xName + colName;
 
-        const lineH = 5.4;
-        const padV = 1.9;
+        const fontPt = layout.fontPt;
+        const lineH = layout.lineH;
+        const padV = layout.rowPadY;
         const padH = 2.2;
-        const headerRowH = 8.4;
-        const headingH = 6.6;
+        const headerRowH = layout.headerH;
+        const headingH = layout.headingH;
+        const em = fontPt * 0.352778;
 
         doc.setTextColor(0, 0, 0);
         doc.setDrawColor(0, 0, 0);
         doc.setFont('times', 'bold');
-        doc.setFontSize(12);
+        doc.setFontSize(fontPt);
 
-        let y = marginT + 4;
+        let y = marginT;
 
-        // Judul resmi rata tengah
-        const safeTitle = toPdfSafeText(title).toUpperCase() || 'DATA KELOMPOK';
+        // Judul resmi rata tengah + garis ganda khas laporan ilmiah
         const titleLines = doc.splitTextToSize(safeTitle, contentW);
+        const titleStep = em * 1.15;
         titleLines.forEach(tl => {
-          doc.text(tl, pageW / 2, y, { align: 'center' });
-          y += 5.8;
+          doc.text(tl, pageW / 2, y + titleStep * 0.55, { align: 'center', baseline: 'middle' });
+          y += titleStep;
         });
-        doc.setLineWidth(0.55);
-        doc.line(marginL, y - 2.4, pageW - marginR, y - 2.4);
-        y += 4.5;
+        doc.setLineWidth(0.5);
+        doc.line(marginL, y + 0.5, pageW - marginR, y + 0.5);
+        doc.setLineWidth(0.18);
+        doc.line(marginL, y + 1.25, pageW - marginR, y + 1.25);
+        y += 1.8 + layout.titleGap;
 
-        // Identitas dokumen
+        // Identitas dokumen sejajar 2 sisi yang presisi & ringkas
         doc.setFont('times', 'normal');
-        doc.setFontSize(12);
-        const labelX = marginL;
-        const colonX = marginL + 38;
-        const valueX = marginL + 42;
-        const metaRows = [];
-        if (className) metaRows.push(['Kelas / Divisi', toPdfSafeText(className)]);
-        metaRows.push(['Mata Kuliah', toPdfSafeText(course)]);
-        metaRows.push(['Jumlah Kelompok', `${totalGroups} Kelompok`]);
-        metaRows.push(['Total Peserta', `${totalParticipants} Orang`]);
+        doc.setFontSize(fontPt);
+        const pairs = getFormalMetaPairs(meta);
+        const lLabelX = marginL;
+        const lColonX = marginL + 29;
+        const lValX = marginL + 32.5;
+        const rLabelX = marginL + contentW - 64;
+        const rColonX = marginL + contentW - 30;
+        const rValX = marginL + contentW - 26.5;
 
-        for (const [label, val] of metaRows) {
-          doc.text(label, labelX, y);
-          doc.text(':', colonX, y);
-          if (val) {
-            const wrapped = doc.splitTextToSize(val, contentW - 42);
-            doc.text(wrapped, valueX, y);
-            y += wrapped.length * 6.0;
-          } else {
-            y += 6.0;
+        for (const p of pairs) {
+          const midY = y + layout.metaLineH * 0.5;
+          doc.text(toPdfSafeText(p.lLabel), lLabelX, midY, { baseline: 'middle' });
+          doc.text(':', lColonX, midY, { baseline: 'middle' });
+          if (p.lVal) {
+            const clipped = doc.splitTextToSize(toPdfSafeText(p.lVal), rLabelX - lValX - 3)[0] || '';
+            doc.text(clipped, lValX, midY, { baseline: 'middle' });
           }
+          if (p.rLabel) {
+            doc.text(toPdfSafeText(p.rLabel), rLabelX, midY, { baseline: 'middle' });
+            doc.text(':', rColonX, midY, { baseline: 'middle' });
+            doc.text(toPdfSafeText(p.rVal), rValX, midY, { baseline: 'middle' });
+          }
+          y += layout.metaLineH;
         }
-        y += 3.5;
+        y += layout.metaGap;
 
         function drawTableHeader(topY) {
           doc.setFont('times', 'bold');
-          doc.setFontSize(12);
-          doc.setLineWidth(0.32);
+          doc.setFontSize(fontPt);
+          doc.setLineWidth(0.3);
           doc.rect(xNo, topY, colNo, headerRowH, 'S');
           doc.rect(xName, topY, colName, headerRowH, 'S');
           doc.rect(xNpm, topY, colNpm, headerRowH, 'S');
-          const textY = topY + headerRowH / 2 + 1.4;
-          doc.text('No.', xNo + colNo / 2, textY, { align: 'center' });
-          doc.text('Nama', xName + colName / 2, textY, { align: 'center' });
-          doc.text('NPM', xNpm + colNpm / 2, textY, { align: 'center' });
+          const midY = topY + headerRowH / 2;
+          // Semua judul kolom tepat di tengah secara horizontal & vertikal
+          doc.text('No.', xNo + colNo / 2, midY, { align: 'center', baseline: 'middle' });
+          doc.text('Nama', xName + colName / 2, midY, { align: 'center', baseline: 'middle' });
+          doc.text('NPM', xNpm + colNpm / 2, midY, { align: 'center', baseline: 'middle' });
           return topY + headerRowH;
         }
 
         // Tabel terpisah per kelompok
-        for (const group of exportGroups) {
+        for (const group of meta.exportGroups) {
           doc.setFont('times', 'normal');
-          doc.setFontSize(12);
+          doc.setFontSize(fontPt);
           const measuredRows = group.members.map((m, idx) => {
             const nameLines = doc.splitTextToSize(toPdfSafeText(m.name) || '-', colName - padH * 2);
             const npmLines = m.npm ? doc.splitTextToSize(toPdfSafeText(m.npm), colNpm - padH * 2) : [''];
             const maxLines = Math.max(1, nameLines.length, npmLines.length);
-            const rowH = Math.max(7.6, maxLines * lineH + padV * 2);
+            const rowH = maxLines * lineH + padV * 2;
             return { no: String(idx + 1), nameLines, npmLines, rowH };
           });
 
-          const totalBlockH = headingH + headerRowH + measuredRows.reduce((s, r) => s + r.rowH, 0);
-          if (y + totalBlockH > bottomY && y > marginT + 4 && totalBlockH <= usableH) {
-            doc.addPage();
-            y = marginT;
-          } else if (y + headingH + headerRowH + (measuredRows[0]?.rowH || 8) > bottomY) {
-            doc.addPage();
-            y = marginT;
+          if (!layout.singlePage) {
+            const totalBlockH = headingH + headerRowH + measuredRows.reduce((s, r) => s + r.rowH, 0);
+            if (y + totalBlockH > bottomY && y > marginT + 4 && totalBlockH <= usableH) {
+              doc.addPage();
+              y = marginT;
+            } else if (y + headingH + headerRowH + (measuredRows[0]?.rowH || 6) > bottomY) {
+              doc.addPage();
+              y = marginT;
+            }
           }
 
           doc.setFont('times', 'bold');
-          doc.setFontSize(12);
-          doc.text(`Kelompok ${group.number} (${group.members.length} Orang)`, marginL, y + 4.4);
+          doc.setFontSize(fontPt);
+          doc.text(`Kelompok ${group.number} (${group.members.length} Orang)`, marginL, y + headingH - em * 0.28, { baseline: 'alphabetic' });
           y += headingH;
           y = drawTableHeader(y);
 
           doc.setFont('times', 'normal');
-          doc.setFontSize(12);
-          doc.setLineWidth(0.28);
+          doc.setFontSize(fontPt);
+          doc.setLineWidth(0.24);
 
           for (const row of measuredRows) {
-            if (y + row.rowH > bottomY) {
+            if (!layout.singlePage && y + row.rowH > bottomY) {
               doc.addPage();
               y = marginT;
               y = drawTableHeader(y);
               doc.setFont('times', 'normal');
-              doc.setFontSize(12);
-              doc.setLineWidth(0.28);
+              doc.setFontSize(fontPt);
+              doc.setLineWidth(0.24);
             }
             doc.rect(xNo, y, colNo, row.rowH, 'S');
             doc.rect(xName, y, colName, row.rowH, 'S');
             doc.rect(xNpm, y, colNpm, row.rowH, 'S');
-            const baseTextY = y + padV + 3.8;
-            doc.text(row.no, xNo + colNo / 2, baseTextY, { align: 'center' });
+
+            const centerY = y + row.rowH / 2;
+            doc.text(row.no, xNo + colNo / 2, centerY, { align: 'center', baseline: 'middle' });
+
+            const nameStartY = centerY - ((row.nameLines.length - 1) * lineH) / 2;
             row.nameLines.forEach((ln, li) => {
-              doc.text(ln, xName + padH, baseTextY + li * lineH);
+              doc.text(ln, xName + padH, nameStartY + li * lineH, { baseline: 'middle' });
             });
+
+            const npmStartY = centerY - ((row.npmLines.length - 1) * lineH) / 2;
             row.npmLines.forEach((ln, li) => {
-              if (ln) doc.text(ln, xNpm + colNpm / 2, baseTextY + li * lineH, { align: 'center' });
+              if (ln) doc.text(ln, xNpm + colNpm / 2, npmStartY + li * lineH, { align: 'center', baseline: 'middle' });
             });
+
             y += row.rowH;
           }
-          y += 6.5;
+          y += layout.groupGap;
         }
 
-        // Nomor halaman (Times New Roman 12 pt hitam)
+        // Nomor halaman hanya tampil pada mode multi-halaman
         const totalPages = doc.getNumberOfPages();
-        if (totalPages > 1) {
+        if (!layout.singlePage && totalPages > 1) {
           doc.setFont('times', 'normal');
-          doc.setFontSize(12);
+          doc.setFontSize(fontPt);
           doc.setTextColor(0, 0, 0);
           for (let p = 1; p <= totalPages; p++) {
             doc.setPage(p);
-            doc.text(`Halaman ${p} dari ${totalPages}`, pageW / 2, pageH - 11, { align: 'center' });
+            doc.text(`Halaman ${p} dari ${totalPages}`, pageW / 2, pageH - 9, { align: 'center' });
           }
         }
 
@@ -2872,7 +4051,19 @@
 
       function handlePrintFormal() {
         if (!hasStarted()) return;
-        dom.printArea.innerHTML = buildFormalDocumentHtml();
+        const built = buildFormalDocumentHtml();
+        dom.printArea.innerHTML = built.html;
+        // Ukur sementara di luar layar agar micro-fit tetap berlaku bila cetak dipanggil langsung
+        const prevDisplay = dom.printArea.style.display;
+        const prevPos = dom.printArea.style.position;
+        const prevLeft = dom.printArea.style.left;
+        dom.printArea.style.display = 'block';
+        dom.printArea.style.position = 'fixed';
+        dom.printArea.style.left = '-9999px';
+        tightenRenderedSinglePage(dom.printArea);
+        dom.printArea.style.display = prevDisplay;
+        dom.printArea.style.position = prevPos;
+        dom.printArea.style.left = prevLeft;
         window.print();
       }
 
@@ -3051,8 +4242,8 @@
         dom.durationBtns.forEach(b => {
           const active = parseInt(b.getAttribute('data-duration'), 10) === duration;
           b.className = active
-            ? 'duration-btn px-2.5 py-1 rounded-md font-label text-[11px] sm:text-[12px] font-semibold bg-light-primary text-light-on-primary transition-colors cursor-pointer'
-            : 'duration-btn px-2.5 py-1 rounded-md font-label text-[11px] sm:text-[12px] font-semibold text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer';
+            ? 'duration-btn segmented-thumb-active px-3 py-1 rounded-[7px] font-label text-[11.5px] font-semibold transition-all cursor-pointer'
+            : 'duration-btn segmented-thumb-idle px-3 py-1 rounded-[7px] font-label text-[11.5px] font-semibold transition-all cursor-pointer';
         });
       }
 
@@ -3528,6 +4719,10 @@
       });
 
       dom.closePreviewModalBtn.addEventListener('click', closePreviewModal);
+      dom.toggleSinglePageBtn.addEventListener('click', () => {
+        state.pdfFitSinglePage = !state.pdfFitSinglePage;
+        renderPreviewDocument();
+      });
       dom.togglePreviewZoomBtn.addEventListener('click', () => {
         state.previewFitMode = !state.previewFitMode;
         updatePreviewScale();
