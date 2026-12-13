@@ -1,0 +1,3904 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpinRekap — Spinner Pembagi Kelompok &amp; Rekap PDF A4</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'primary-deep-blue': '#0A43B8',
+              'primary-vibrant-blue': '#1E62D0',
+              'mid-sky-blue': '#6CB4EE',
+              'light-ice-blue': '#D8F0FF',
+              'accent-glow-cyan': '#5CE1FF',
+              'surface-tint': '#F2F9FF',
+              'success': '#0F766E',
+              'on-success': '#FFFFFF',
+              'warning': '#B45309',
+              'on-warning': '#FFFFFF',
+              'error': '#BA1A1A',
+              'on-error': '#FFFFFF',
+              'light-primary': '#0A43B8',
+              'light-on-primary': '#FFFFFF',
+              'light-primary-hover': '#1E62D0',
+              'light-primary-container': '#D8F0FF',
+              'light-on-primary-container': '#0A43B8',
+              'light-secondary': '#1E62D0',
+              'light-on-secondary': '#FFFFFF',
+              'light-secondary-container': '#EBF5FF',
+              'light-on-secondary-container': '#0F172A',
+              'light-surface': '#FFFFFF',
+              'light-on-surface': '#0B1A38',
+              'light-surface-container-low': '#F0F7FF',
+              'light-surface-container': '#E1F0FF',
+              'light-surface-container-high': '#CDE6FF',
+              'light-on-surface-variant': '#42587A',
+              'light-outline': '#6CB4EE',
+              'light-outline-variant': '#C5D9F1',
+              'light-inverse-surface': '#05163F',
+              'light-inverse-on-surface': '#FFFFFF'
+            },
+            fontFamily: {
+              display: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              headline: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              title: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              label: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+              body: ['"Inter"', 'system-ui', 'sans-serif']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <style>
+    :root {
+      --blue-950: #041236;
+      --blue-900: #072262;
+      --blue-800: #0A389E;
+      --blue-700: #0E4FD0;
+      --blue-500: #2E7CF6;
+      --blue-300: #7CC2FA;
+      --cyan-400: #38E4FF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      color: #0B1A38;
+      background: #EDF5FF;
+    }
+
+    /* =====================================================================
+       ATMOSFER GRADASI BIRU & MOTION GRAPHIC NEON BERGERAK
+       ===================================================================== */
+    .desktop-topbar {
+      background: linear-gradient(180deg, rgba(6, 23, 66, 0.90) 0%, rgba(8, 30, 86, 0.84) 100%);
+      backdrop-filter: blur(20px) saturate(155%);
+      -webkit-backdrop-filter: blur(20px) saturate(155%);
+      border-bottom: 1px solid rgba(124, 194, 250, 0.24);
+      box-shadow: 0 8px 28px -12px rgba(2, 10, 32, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    }
+
+    .workspace-stage {
+      background: linear-gradient(
+        180deg,
+        #041338 0%,
+        #08266E 18%,
+        #0D40B2 39%,
+        #1F63DC 58%,
+        #69ABF4 76%,
+        #C7E3FF 90%,
+        #EDF5FF 100%
+      );
+    }
+
+    .hero-grid-pattern {
+      background-image:
+        linear-gradient(to right, rgba(165, 224, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(165, 224, 255, 0.14) 1px, transparent 1px);
+      background-size: 40px 40px;
+      mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.48) 58%, transparent 96%);
+      -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.48) 58%, transparent 96%);
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(68px);
+      pointer-events: none;
+      will-change: transform, opacity;
+      mix-blend-mode: screen;
+    }
+    .aurora-orb-1 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      top: -140px;
+      left: -120px;
+      background: radial-gradient(circle, rgba(56, 228, 255, 0.52) 0%, rgba(30, 98, 208, 0.24) 48%, transparent 72%);
+      animation: auroraDriftA 18s ease-in-out infinite alternate;
+    }
+    .aurora-orb-2 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 580px;
+      max-height: 580px;
+      top: 40px;
+      right: -130px;
+      background: radial-gradient(circle, rgba(96, 165, 250, 0.52) 0%, rgba(79, 70, 229, 0.28) 46%, transparent 72%);
+      animation: auroraDriftB 22s ease-in-out infinite alternate;
+    }
+    .aurora-orb-3 {
+      width: 52vw;
+      height: 36vw;
+      max-width: 680px;
+      max-height: 440px;
+      top: 34%;
+      left: 26%;
+      background: radial-gradient(circle, rgba(34, 211, 238, 0.34) 0%, rgba(14, 116, 244, 0.20) 52%, transparent 74%);
+      animation: auroraDriftC 25s ease-in-out infinite alternate;
+    }
+
+    .neon-beam {
+      position: absolute;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+    .neon-beam-h1 {
+      top: 160px;
+      left: -25%;
+      width: 340px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(56, 228, 255, 0.9), rgba(255, 255, 255, 0.95), transparent);
+      box-shadow: 0 0 18px 2px rgba(56, 228, 255, 0.65);
+      animation: beamSweepX 11s linear infinite;
+    }
+    .neon-beam-h2 {
+      top: 360px;
+      right: -25%;
+      width: 280px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(147, 197, 253, 0.92), rgba(56, 228, 255, 0.85), transparent);
+      box-shadow: 0 0 16px 2px rgba(96, 165, 250, 0.6);
+      animation: beamSweepXRev 14s linear infinite;
+      animation-delay: -5s;
+    }
+    .neon-beam-diag {
+      top: -10%;
+      left: 18%;
+      width: 2px;
+      height: 300px;
+      transform: rotate(28deg);
+      background: linear-gradient(180deg, transparent, rgba(56, 228, 255, 0.72), transparent);
+      box-shadow: 0 0 14px 2px rgba(56, 228, 255, 0.5);
+      animation: beamFallDiag 13s linear infinite;
+      animation-delay: -3s;
+    }
+
+    @keyframes auroraDriftA {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.75; }
+      50% { transform: translate3d(90px, 55px, 0) scale(1.12); opacity: 0.95; }
+      100% { transform: translate3d(35px, 115px, 0) scale(0.96); opacity: 0.78; }
+    }
+    @keyframes auroraDriftB {
+      0% { transform: translate3d(0, 0, 0) scale(1.04); opacity: 0.72; }
+      50% { transform: translate3d(-85px, 75px, 0) scale(0.94); opacity: 0.92; }
+      100% { transform: translate3d(-45px, -30px, 0) scale(1.14); opacity: 0.76; }
+    }
+    @keyframes auroraDriftC {
+      0% { transform: translate3d(-60px, 10px, 0) rotate(-4deg) scale(1); opacity: 0.58; }
+      50% { transform: translate3d(65px, -45px, 0) rotate(5deg) scale(1.14); opacity: 0.82; }
+      100% { transform: translate3d(15px, 55px, 0) rotate(-2deg) scale(0.95); opacity: 0.62; }
+    }
+    @keyframes beamSweepX {
+      0% { transform: translateX(0); opacity: 0; }
+      10% { opacity: 0.9; }
+      85% { opacity: 0.75; }
+      100% { transform: translateX(160vw); opacity: 0; }
+    }
+    @keyframes beamSweepXRev {
+      0% { transform: translateX(0); opacity: 0; }
+      12% { opacity: 0.85; }
+      85% { opacity: 0.65; }
+      100% { transform: translateX(-160vw); opacity: 0; }
+    }
+    @keyframes beamFallDiag {
+      0% { transform: translate3d(0, -120px, 0) rotate(26deg); opacity: 0; }
+      15% { opacity: 0.75; }
+      80% { opacity: 0.55; }
+      100% { transform: translate3d(-260px, 760px, 0) rotate(26deg); opacity: 0; }
+    }
+    @keyframes orbitFloat {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(12px, -10px, 0) rotate(2.2deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+    }
+    @keyframes progressSheen {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(240%); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .aurora-orb, .neon-beam, .footer-orbit-anim, .progress-sheen { animation: none !important; }
+    }
+
+    /* =====================================================================
+       PERMUKAAN PANEL MENYATU DENGAN GRADASI BIRU (DESKTOP CHROME)
+       ===================================================================== */
+    .telemetry-dock {
+      background: linear-gradient(158deg, rgba(13, 47, 128, 0.76) 0%, rgba(7, 25, 72, 0.86) 58%, rgba(4, 16, 48, 0.92) 100%);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border: 1px solid rgba(147, 210, 255, 0.30);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        inset 0 -1px 0 rgba(56, 228, 255, 0.14),
+        0 24px 48px -20px rgba(2, 10, 32, 0.72);
+    }
+
+    .telemetry-rail {
+      background: linear-gradient(180deg, rgba(3, 13, 39, 0.50) 0%, rgba(6, 23, 66, 0.38) 100%);
+      border: 1px solid rgba(147, 210, 255, 0.18);
+      box-shadow: inset 0 2px 6px rgba(2, 9, 28, 0.48), 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .panel-chrome {
+      background: linear-gradient(
+        166deg,
+        rgba(255, 255, 255, 0.94) 0%,
+        rgba(241, 248, 255, 0.90) 52%,
+        rgba(221, 239, 255, 0.86) 100%
+      );
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow:
+        0 0 0 1px rgba(10, 56, 158, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1px 0 rgba(124, 194, 250, 0.38),
+        0 22px 46px -22px rgba(4, 19, 58, 0.38),
+        0 4px 12px -4px rgba(10, 56, 158, 0.12);
+    }
+
+    .panel-toolbar {
+      background: linear-gradient(180deg, rgba(212, 234, 255, 0.68) 0%, rgba(238, 247, 255, 0.32) 100%);
+      border-bottom: 1px solid rgba(30, 98, 208, 0.15);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .recessed-well {
+      background: linear-gradient(180deg, rgba(196, 224, 255, 0.42) 0%, rgba(235, 245, 255, 0.72) 100%);
+      border: 1px solid rgba(14, 79, 208, 0.17);
+      box-shadow: inset 0 1.5px 3px rgba(7, 34, 98, 0.08), 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .rekap-section-bg {
+      background: linear-gradient(180deg, #EDF5FF 0%, #F7FBFF 44%, #E3F0FF 100%);
+    }
+
+    .workflow-section-bg {
+      background: linear-gradient(180deg, #E3F0FF 0%, #C6E1FF 100%);
+    }
+
+    .group-result-card {
+      background: linear-gradient(168deg, #FFFFFF 0%, #F4F9FF 64%, #E5F1FF 100%);
+      border: 1px solid rgba(14, 79, 208, 0.17);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 10px 26px -16px rgba(7, 34, 98, 0.28),
+        0 1px 3px rgba(7, 34, 98, 0.06);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .group-result-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14, 79, 208, 0.32);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 16px 32px -16px rgba(7, 34, 98, 0.34);
+    }
+
+    /* =====================================================================
+       TOMBOL & SEGMENTED CONTROL TAKTIL REALISTIS (ALA DESKTOP / iOS PRO)
+       ===================================================================== */
+    .btn-chrome-dark {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.06) 100%);
+      border: 1px solid rgba(165, 216, 255, 0.28);
+      color: #F1F7FF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 -1px 0 rgba(2, 10, 32, 0.35),
+        0 2px 8px -2px rgba(2, 10, 32, 0.45);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.1s ease, box-shadow 0.14s ease;
+    }
+    .btn-chrome-dark:hover:not(:disabled) {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.10) 100%);
+      border-color: rgba(165, 228, 255, 0.48);
+    }
+    .btn-chrome-dark:active:not(:disabled) {
+      transform: translateY(1px);
+      background: linear-gradient(180deg, rgba(4, 16, 48, 0.45) 0%, rgba(10, 35, 96, 0.35) 100%);
+      box-shadow: inset 0 1.5px 3px rgba(2, 10, 32, 0.55);
+    }
+
+    .btn-tactile-primary {
+      background: linear-gradient(180deg, #2B77F5 0%, #0E4FD0 52%, #08389E 100%);
+      border: 1px solid #072E84;
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.36),
+        inset 0 -2px 0 rgba(3, 18, 58, 0.42),
+        0 1px 2px rgba(4, 18, 54, 0.28),
+        0 10px 22px -8px rgba(10, 56, 158, 0.62);
+      transition: filter 0.14s ease, transform 0.09s ease, box-shadow 0.14s ease;
+    }
+    .btn-tactile-primary:hover:not(:disabled) {
+      filter: brightness(1.07);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.44),
+        inset 0 -2px 0 rgba(3, 18, 58, 0.42),
+        0 2px 4px rgba(4, 18, 54, 0.26),
+        0 14px 26px -8px rgba(14, 79, 208, 0.72);
+    }
+    .btn-tactile-primary:active:not(:disabled) {
+      transform: translateY(1.5px);
+      filter: brightness(0.96);
+      box-shadow:
+        inset 0 2px 4px rgba(3, 16, 52, 0.48),
+        0 2px 6px -2px rgba(10, 56, 158, 0.45);
+    }
+
+    .btn-tactile-secondary {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 62%, #DFEEFF 100%);
+      border: 1px solid rgba(14, 79, 208, 0.24);
+      color: #0B2559;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -1.5px 0 rgba(10, 56, 158, 0.12),
+        0 1px 2px rgba(7, 34, 98, 0.10),
+        0 4px 10px -6px rgba(7, 34, 98, 0.22);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.09s ease, box-shadow 0.14s ease, color 0.14s ease;
+    }
+    .btn-tactile-secondary:hover:not(:disabled) {
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9F3FF 62%, #D4E8FF 100%);
+      border-color: rgba(14, 79, 208, 0.42);
+      color: #08389E;
+    }
+    .btn-tactile-secondary:active:not(:disabled) {
+      transform: translateY(1px);
+      background: linear-gradient(180deg, #DCEBFF 0%, #EAF4FF 100%);
+      box-shadow: inset 0 1.5px 3px rgba(7, 34, 98, 0.18);
+    }
+
+    .btn-tactile-success {
+      background: linear-gradient(180deg, #17A295 0%, #0F766E 60%, #0A5953 100%);
+      border: 1px solid #084B46;
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.30),
+        inset 0 -1.5px 0 rgba(4, 38, 35, 0.38),
+        0 1px 2px rgba(4, 38, 35, 0.20),
+        0 8px 18px -8px rgba(15, 118, 110, 0.56);
+      transition: filter 0.14s ease, transform 0.09s ease, box-shadow 0.14s ease;
+    }
+    .btn-tactile-success:hover:not(:disabled) { filter: brightness(1.07); }
+    .btn-tactile-success:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 4px rgba(4, 38, 35, 0.45);
+    }
+
+    .btn-tactile-danger {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F5 62%, #FFE5E5 100%);
+      border: 1px solid rgba(186, 26, 26, 0.24);
+      color: #9F1239;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1.5px 0 rgba(159, 18, 57, 0.12),
+        0 1px 2px rgba(15, 23, 42, 0.08);
+      transition: background 0.14s ease, border-color 0.14s ease, transform 0.09s ease;
+    }
+    .btn-tactile-danger:hover:not(:disabled) {
+      background: linear-gradient(180deg, #FFF7F7 0%, #FFE4E6 100%);
+      border-color: rgba(186, 26, 26, 0.45);
+    }
+    .btn-tactile-danger:active:not(:disabled) {
+      transform: translateY(1px);
+      box-shadow: inset 0 1.5px 3px rgba(159, 18, 57, 0.18);
+    }
+
+    .hub-spin-btn {
+      background: radial-gradient(circle at 32% 24%, #4DA1FF 0%, #0E4FD0 52%, #06256E 100%);
+      border: 4px solid #F8FBFF;
+      box-shadow:
+        inset 0 2px 3px rgba(255, 255, 255, 0.46),
+        inset 0 -3px 6px rgba(2, 12, 42, 0.56),
+        0 8px 20px rgba(4, 19, 58, 0.48),
+        0 0 0 2px rgba(14, 79, 208, 0.35);
+      transition: transform 0.1s ease, filter 0.14s ease, box-shadow 0.14s ease;
+    }
+    .hub-spin-btn:hover:not(:disabled) { filter: brightness(1.08); transform: scale(1.03); }
+    .hub-spin-btn:active:not(:disabled) { transform: scale(0.95); filter: brightness(0.95); }
+
+    .segmented-track {
+      background: linear-gradient(180deg, rgba(10, 44, 120, 0.13) 0%, rgba(14, 79, 208, 0.07) 100%);
+      border: 1px solid rgba(10, 56, 158, 0.15);
+      box-shadow: inset 0 1.5px 3px rgba(6, 27, 78, 0.15), 0 1px 0 rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .segmented-thumb-active {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 100%);
+      color: #08389E;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 1px 2px rgba(6, 27, 78, 0.18),
+        0 3px 8px -3px rgba(10, 56, 158, 0.26);
+    }
+    .segmented-thumb-idle {
+      color: #3D5478;
+    }
+    .segmented-thumb-idle:hover {
+      color: #08389E;
+    }
+
+    .keypad-tile {
+      position: relative;
+      border-radius: 12px;
+      transition: transform 0.09s ease, box-shadow 0.14s ease, background 0.14s ease, border-color 0.14s ease;
+    }
+    .keypad-tile-idle {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F2F8FF 58%, #E1EFFF 100%);
+      border: 1px solid rgba(14, 79, 208, 0.20);
+      color: #0B1F48;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.98),
+        inset 0 -2px 0 rgba(10, 56, 158, 0.12),
+        0 2px 5px -2px rgba(7, 34, 98, 0.15);
+    }
+    .keypad-tile-idle:hover:not(:disabled) {
+      border-color: rgba(14, 79, 208, 0.48);
+      background: linear-gradient(180deg, #FFFFFF 0%, #E9F3FF 58%, #D4E8FF 100%);
+    }
+    .keypad-tile-active {
+      background: linear-gradient(180deg, #2774F4 0%, #0D4BC9 56%, #073291 100%);
+      border: 1px solid #062875;
+      color: #FFFFFF;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -2px 0 rgba(2, 14, 46, 0.45),
+        0 8px 16px -6px rgba(10, 56, 158, 0.62);
+    }
+    .keypad-tile:active:not(:disabled) {
+      transform: translateY(1.5px);
+    }
+
+    /* Footer abstrak editorial */
+    .footer-canvas {
+      background: linear-gradient(132deg, #030D29 0%, #061E59 36%, #0A3AA3 72%, #1358D1 100%);
+    }
+    .footer-orbit-anim {
+      animation: orbitFloat 17s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    /* Bar input desktop yang rapi */
+    .field-tactile {
+      background: linear-gradient(180deg, #F6FAFF 0%, #FFFFFF 36%);
+      border: 1px solid rgba(14, 79, 208, 0.22);
+      box-shadow: inset 0 1.5px 3px rgba(7, 34, 98, 0.06), 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .field-tactile:focus {
+      background: #FFFFFF;
+      border-color: #0E4FD0;
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.28), inset 0 1px 2px rgba(7, 34, 98, 0.04);
+      outline: none;
+    }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-pop { animation: modalPop 0.2s cubic-bezier(0.2, 0, 0, 1); }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-in { animation: toastIn 0.2s ease-out; }
+
+    /* =====================================================================
+       DOKUMEN RESMI A4 (MICROSOFT TIMES NEW ROMAN 12 PT, MURNI HITAM-PUTIH)
+       ===================================================================== */
+    .formal-a4-sheet {
+      --pdf-font-pt: 12pt;
+      --pdf-pad-y: 11mm;
+      --pdf-pad-x: 14mm;
+      --pdf-line-h: 4.35mm;
+      --pdf-row-pad-y: 0.45mm;
+      --pdf-head-h: 5.5mm;
+      --pdf-heading-h: 4.8mm;
+      --pdf-group-gap: 2.1mm;
+      --pdf-title-gap: 2.2mm;
+      --pdf-meta-gap: 2.5mm;
+      --pdf-col-no: 13mm;
+      --pdf-col-name: 117mm;
+      --pdf-col-npm: 52mm;
+      width: 210mm;
+      min-height: 297mm;
+      background: #FFFFFF !important;
+      color: #000000 !important;
+      padding: var(--pdf-pad-y) var(--pdf-pad-x);
+      font-family: "Times New Roman", Times, Georgia, serif !important;
+      font-size: var(--pdf-font-pt) !important;
+      line-height: var(--pdf-line-h) !important;
+      box-shadow: 0 18px 46px rgba(2, 10, 32, 0.42);
+      text-align: left;
+      position: relative;
+    }
+    .formal-a4-sheet.is-single-page {
+      height: 297mm;
+      overflow: hidden;
+    }
+    .formal-a4-inner {
+      width: 100%;
+      transform-origin: top center;
+    }
+    .formal-a4-sheet *, .print-formal-root * {
+      font-family: "Times New Roman", Times, Georgia, serif !important;
+      font-size: var(--pdf-font-pt) !important;
+      color: #000000 !important;
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+    .formal-doc-title {
+      text-align: center !important;
+      font-weight: 700 !important;
+      text-transform: uppercase;
+      line-height: 1.15 !important;
+      margin: 0 0 var(--pdf-title-gap) 0;
+      padding-bottom: 1.5mm;
+      border-bottom: 1.8pt double #000000;
+      letter-spacing: 0.25px;
+    }
+    .formal-meta-grid {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0 0 var(--pdf-meta-gap) 0;
+      table-layout: fixed;
+    }
+    .formal-meta-grid td {
+      border: none !important;
+      padding: 0.35mm 0;
+      vertical-align: top;
+      line-height: 1.14 !important;
+    }
+    .formal-meta-label-l { width: 29mm; white-space: nowrap; }
+    .formal-meta-colon { width: 4mm; text-align: center !important; }
+    .formal-meta-val-l { width: auto; padding-right: 4mm !important; }
+    .formal-meta-label-r { width: 34mm; white-space: nowrap; }
+    .formal-meta-val-r { width: 27mm; white-space: nowrap; }
+/* ... existing code ... -->
+    <div id="previewScrollArea" class="flex-1 overflow-auto p-4 sm:p-6 flex justify-center items-start bg-slate-800/75">
+      <div id="previewPaperScaler" class="relative shrink-0">
+        <div id="previewPaperMount" class="origin-top-left"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: Konfirmasi -->
+  <div id="confirmModal" class="fixed inset-0 z-[55] hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="modal-pop bg-light-surface rounded-2xl shadow-2xl max-w-sm w-full p-5 space-y-4 border border-light-outline-variant">
+      <div class="space-y-1">
+        <h3 id="confirmTitle" class="font-title text-[17px] font-bold text-light-on-surface">Konfirmasi</h3>
+        <p id="confirmMessage" class="text-[13px] text-light-on-surface-variant leading-relaxed"></p>
+      </div>
+      <div class="flex items-center justify-end gap-2">
+        <button id="confirmCancelBtn" type="button"
+          class="px-4 py-2 rounded-lg border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-[13px] font-semibold text-light-on-surface transition-colors cursor-pointer">
+          Batal
+        </button>
+        <button id="confirmOkBtn" type="button"
+          class="px-4 py-2 rounded-lg bg-error hover:bg-red-800 text-on-error font-label text-[13px] font-semibold transition-colors cursor-pointer">
+          Ya, Lanjutkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: Kelola & Simpan Project -->
+  <div id="projectModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+    <div class="modal-pop bg-light-surface rounded-2xl shadow-2xl max-w-xl w-full max-h-[88vh] flex flex-col overflow-hidden border border-mid-sky-blue/70">
+      <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-3 bg-light-surface-container-low">
+        <div class="min-w-0">
+          <h3 class="font-title text-[17px] font-bold text-light-on-surface">Simpan &amp; Kelola Project</h3>
+          <p class="text-[12px] text-light-on-surface-variant">Simpan daftar nama &amp; hasil spin untuk berbagai kelas atau kegiatan.</p>
+        </div>
+        <button id="closeProjectModalBtn" type="button" aria-label="Tutup jendela project"
+          class="p-1.5 rounded-lg text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container transition-colors cursor-pointer shrink-0">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 border-b border-light-outline-variant bg-light-surface space-y-3">
+        <div>
+          <label for="projectNameInput" class="block font-label text-[12px] font-semibold text-light-on-surface mb-1">Nama Project</label>
+          <input id="projectNameInput" type="text" maxlength="80" placeholder="Contoh: Kelas C — Pemrograman Web"
+            class="w-full px-3.5 py-2 rounded-lg border border-light-outline-variant bg-light-surface text-[14px] text-light-on-surface focus:outline-none focus:ring-2 focus:ring-mid-sky-blue focus:border-light-primary">
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="saveProjectBtn" type="button"
+            class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-[13px] font-semibold shadow-sm transition-colors cursor-pointer">
+            <span>Simpan Project</span>
+          </button>
+          <button id="saveProjectAsNewBtn" type="button"
+            class="hidden inline-flex items-center justify-center px-3.5 py-2 rounded-lg border border-light-primary bg-light-surface hover:bg-light-surface-container-low text-light-primary font-label text-[13px] font-semibold transition-colors cursor-pointer">
+            <span>Simpan Sebagai Baru</span>
+          </button>
+          <button id="newSessionBtn" type="button"
+            class="sm:ml-auto inline-flex items-center justify-center px-3 py-2 rounded-lg border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container text-light-on-surface font-label text-[12px] font-semibold transition-colors cursor-pointer">
+            + Sesi Kosong Baru
+          </button>
+        </div>
+      </div>
+
+      <div class="p-4 sm:p-5 flex-1 overflow-y-auto space-y-3 bg-light-surface-container-low/40">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-[11px] font-bold uppercase tracking-wider text-light-on-surface-variant">Project Tersimpan</span>
+          <span id="projectListCount" class="font-label text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums">0 project</span>
+        </div>
+        <div id="savedProjectsList" class="space-y-2.5"></div>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-t border-light-outline-variant bg-light-surface flex flex-wrap items-center justify-between gap-2">
+        <span class="text-[11px] text-light-on-surface-variant">Data tersimpan lokal &amp; privat di browser perangkat ini.</span>
+        <div class="flex items-center gap-2">
+          <label for="importProjectInput"
+            class="inline-flex items-center px-3 py-1.5 rounded-md border border-light-outline-variant bg-light-surface-container-low hover:bg-light-surface-container font-label text-[11px] font-semibold text-light-on-surface transition-colors cursor-pointer">
+            <span>Impor .json</span>
+            <input id="importProjectInput" type="file" accept=".json,application/json" class="hidden">
+          </label>
+          <button id="exportAllProjectsBtn" type="button"
+            class="inline-flex items-center px-3 py-1.5 rounded-md border border-mid-sky-blue bg-light-surface hover:bg-light-surface-container-low font-label text-[11px] font-semibold text-light-primary transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer">
+            Backup Semua
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wadah Toast & Area Cetak -->
+  <div id="toastContainer" class="fixed bottom-4 right-4 left-4 sm:left-auto z-[70] flex flex-col items-end gap-2 pointer-events-none"></div>
+  <div id="printArea" class="print-formal-root" aria-hidden="true"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. KONSTANTA & DATA CONTOH (39 NAMA + NPM)
+      // =========================================================================
+      const TWO_PI = Math.PI * 2;
+      const POINTER_ANGLE = -Math.PI / 2;
+      const AUTOSAVE_KEY = 'spinrekap_autosave_v1';
+      const PROJECTS_KEY = 'spinrekap_projects_v1';
+
+      // Palet warna-warni cerah khas roda spin wheel
+      const WHEEL_COLORS = [
+        '#EF4444', '#F97316', '#F59E0B', '#10B981', '#06B6D4',
+        '#2563EB', '#7C3AED', '#EC4899', '#84CC16', '#14B8A6',
+        '#E11D48', '#4F46E5', '#D97706', '#0284C7', '#9333EA'
+      ];
+
+      const GROUP_ACCENTS = [
+        '#0A43B8', '#0F766E', '#7C3AED', '#D97706',
+        '#E11D48', '#0284C7', '#059669', '#4F46E5'
+      ];
+
+      const SAMPLE_NAMES_39 = [
+        'Aditya Pratama - 2310631170001',
+        'Aisyah Nur Rahma - 2310631170002',
+        'Alifian Maulana - 2310631170003',
+        'Anisa Putri Utami - 2310631170004',
+        'Ardiansyah Saputra - 2310631170005',
+        'Aulia Azzahra - 2310631170006',
+        'Bagas Dwi Kurniawan - 2310631170007',
+        'Bella Kartika Sari - 2310631170008',
+        'Cahya Ramadhan - 2310631170009',
+        'Citra Dewi Anggraini - 2310631170010',
+        'Daffa Rizky Fauzan - 2310631170011',
+        'Dina Amelia Putri - 2310631170012',
+        'Dimas Arya Nugroho - 2310631170013',
+        'Eka Wulandari - 2310631170014',
+        'Fajar Hidayatullah - 2310631170015',
+        'Farah Nabila Yasmin - 2310631170016',
+        'Fikri Hakim Alfarizi - 2310631170017',
+        'Gita Permata Hati - 2310631170018',
+        'Hafiz Akbar Gunawan - 2310631170019',
+        'Hana Salsabila - 2310631170020',
+        'Ilham Bayu Setiawan - 2310631170021',
+        'Indah Kusuma Wardani - 2310631170022',
+        'Iqbal Syahputra - 2310631170023',
+        'Intan Oktaviani - 2310631170024',
+        'Kevin Pratama Wijaya - 2310631170025',
+        'Khairunnisa Febrianti - 2310631170026',
+        'Luthfi Adi Santoso - 2310631170027',
+        'Maya Puspita Ningrum - 2310631170028',
+        'Muhammad Rafi Aziz - 2310631170029',
+        'Nadia Fitri Handayani - 2310631170030',
+        'Naufal Zaki Firmansyah - 2310631170031',
+        'Putri Maharani - 2310631170032',
+        'Raka Mahendra Putra - 2310631170033',
+        'Rina Melati Sukma - 2310631170034',
+        'Rizki Ananda Wibowo - 2310631170035',
+        'Salma Khansa Zahira - 2310631170036',
+        'Taufik Ismail Rahman - 2310631170037',
+        'Vina Nurul Hidayah - 2310631170038',
+        'Yoga Prasetio Utomo - 2310631170039'
+      ];
+
+      // =========================================================================
+      // 2. STATE APLIKASI
+      // =========================================================================
+      const state = {
+        mode: 'single',            // 'single' | 'multi'
+        rekapView: 'cards',        // 'cards' | 'table'
+        allNames: [],              // [{ name, npm }]
+        remainingNames: [],        // [{ name, npm }]
+        groupCount: 5,
+        groupSizes: [],            // e.g. [8, 8, 8, 8, 7]
+        formedGroups: [],          // [[{ name, npm }, ...], ...]
+        roundHistory: [],          // multi-mode history: [[{ groupIndex, member }, ...]]
+        rotation: 0,
+        multiRotations: [],
+        multiCanvases: [],
+        multiWinnerEls: [],
+        multiBadgeEls: [],
+        multiDisplayPool: null,    // pool beku saat multi-roda berputar / menampilkan pemenang babak
+        multiLastWinners: {},      // { groupIndex: member }
+        multiRenderedCount: 0,
+        spinDuration: 4000,
+        soundEnabled: true,
+        isSpinning: false,
+        bulbPhase: 0,
+        singleDiskCache: { key: '', canvas: null },
+        multiDiskCache: { key: '', canvas: null },
+        lastResultCopyText: '',
+        lastPdfBlobUrl: null,
+        previewFitMode: true,
+        pdfFitSinglePage: true,
+        activeProjectId: null,
+        savedProjects: [],
+        isHydrating: false,
+        autosaveTimer: null,
+        confirmCallback: null,
+        audioCtx: null,
+        lastTickAt: 0,
+        confettiRaf: null,
+        singleSmokeParticles: [],
+        multiSmokeParticles: [],
+        smokeRaf: null,
+        lastSmokeFrameAt: 0
+      };
+
+      // =========================================================================
+      // 3. REFERENSI DOM
+      // =========================================================================
+      const dom = {
+        confettiCanvas: document.getElementById('confettiCanvas'),
+        headerModeSubtitle: document.getElementById('headerModeSubtitle'),
+        openProjectsBtn: document.getElementById('openProjectsBtn'),
+        projectCountPill: document.getElementById('projectCountPill'),
+        soundToggleBtn: document.getElementById('soundToggleBtn'),
+        soundOnIcon: document.getElementById('soundOnIcon'),
+        soundOffIcon: document.getElementById('soundOffIcon'),
+        soundLabel: document.getElementById('soundLabel'),
+        headerResetBtn: document.getElementById('headerResetBtn'),
+        modeMenuBtn: document.getElementById('modeMenuBtn'),
+        modeMenuDropdown: document.getElementById('modeMenuDropdown'),
+        modeMiniBadge: document.getElementById('modeMiniBadge'),
+        selectSingleModeBtn: document.getElementById('selectSingleModeBtn'),
+        singleModeCheck: document.getElementById('singleModeCheck'),
+        selectMultiModeBtn: document.getElementById('selectMultiModeBtn'),
+        multiModeCheck: document.getElementById('multiModeCheck'),
+        mobileSoundToggleBtn: document.getElementById('mobileSoundToggleBtn'),
+        mobileSoundBadge: document.getElementById('mobileSoundBadge'),
+        mobileResetBtn: document.getElementById('mobileResetBtn'),
+        kpiModeBadge: document.getElementById('kpiModeBadge'),
+        kpiTotalCount: document.getElementById('kpiTotalCount'),
+        kpiNpmSub: document.getElementById('kpiNpmSub'),
+        kpiGroupCount: document.getElementById('kpiGroupCount'),
+        kpiPerGroupSub: document.getElementById('kpiPerGroupSub'),
+        kpiProgressPct: document.getElementById('kpiProgressPct'),
+        kpiProgressFill: document.getElementById('kpiProgressFill'),
+        kpiRemainSub: document.getElementById('kpiRemainSub'),
+        activeProjectNameLabel: document.getElementById('activeProjectNameLabel'),
+        autosaveStatusLabel: document.getElementById('autosaveStatusLabel'),
+        kpiManageProjectBtn: document.getElementById('kpiManageProjectBtn'),
+        wheelSection: document.getElementById('wheelSection'),
+        sidebarSection: document.getElementById('sidebarSection'),
+        stageModeTag: document.getElementById('stageModeTag'),
+        stageRemainTag: document.getElementById('stageRemainTag'),
+        durationBtns: Array.from(document.querySelectorAll('.duration-btn')),
+        singleWheelContainer: document.getElementById('singleWheelContainer'),
+        singleWheelBox: document.getElementById('singleWheelBox'),
+        singleSmokeCanvas: document.getElementById('singleSmokeCanvas'),
+        singleWheelCanvas: document.getElementById('singleWheelCanvas'),
+        centerSpinBtn: document.getElementById('centerSpinBtn'),
+        liveTickerName: document.getElementById('liveTickerName'),
+        spinBtn: document.getElementById('spinBtn'),
+        spinBtnText: document.getElementById('spinBtnText'),
+        shuffleBtn: document.getElementById('shuffleBtn'),
+        undoBtn: document.getElementById('undoBtn'),
+        resetBtn: document.getElementById('resetBtn'),
+        multiWheelContainer: document.getElementById('multiWheelContainer'),
+        multiRoundBadge: document.getElementById('multiRoundBadge'),
+        multiHintText: document.getElementById('multiHintText'),
+        multiWheelsStage: document.getElementById('multiWheelsStage'),
+        multiSmokeCanvas: document.getElementById('multiSmokeCanvas'),
+        multiWheelsGrid: document.getElementById('multiWheelsGrid'),
+        multiSpinBtn: document.getElementById('multiSpinBtn'),
+        multiSpinBtnText: document.getElementById('multiSpinBtnText'),
+        multiShuffleBtn: document.getElementById('multiShuffleBtn'),
+        multiUndoBtn: document.getElementById('multiUndoBtn'),
+        multiResetBtn: document.getElementById('multiResetBtn'),
+        quickGroupGrid: document.getElementById('quickGroupGrid'),
+        groupCountInput: document.getElementById('groupCountInput'),
+        groupModeHint: document.getElementById('groupModeHint'),
+        groupDistributionBar: document.getElementById('groupDistributionBar'),
+        configLockNotice: document.getElementById('configLockNotice'),
+        unlockResetBtn: document.getElementById('unlockResetBtn'),
+        configErrorBox: document.getElementById('configErrorBox'),
+        namesDropZone: document.getElementById('namesDropZone'),
+        namesTextarea: document.getElementById('namesTextarea'),
+        fileUploadInput: document.getElementById('fileUploadInput'),
+        loadSampleBtn: document.getElementById('loadSampleBtn'),
+        clearNamesBtn: document.getElementById('clearNamesBtn'),
+        participantCountBadge: document.getElementById('participantCountBadge'),
+        npmDetectedBadge: document.getElementById('npmDetectedBadge'),
+        rekapSummaryText: document.getElementById('rekapSummaryText'),
+        viewTabBtns: Array.from(document.querySelectorAll('.view-tab-btn')),
+        tableFilterWrap: document.getElementById('tableFilterWrap'),
+        tableGroupFilter: document.getElementById('tableGroupFilter'),
+        copyAllWaBtn: document.getElementById('copyAllWaBtn'),
+        previewPdfBtn: document.getElementById('previewPdfBtn'),
+        downloadPdfBtn: document.getElementById('downloadPdfBtn'),
+        downloadPdfLabel: document.getElementById('downloadPdfLabel'),
+        pdfTitleInput: document.getElementById('pdfTitleInput'),
+        pdfClassInput: document.getElementById('pdfClassInput'),
+        pdfCourseInput: document.getElementById('pdfCourseInput'),
+        groupsEmptyState: document.getElementById('groupsEmptyState'),
+        groupsGrid: document.getElementById('groupsGrid'),
+        groupsTableWrap: document.getElementById('groupsTableWrap'),
+        groupsTableBody: document.getElementById('groupsTableBody'),
+        resultModal: document.getElementById('resultModal'),
+        resultModalBadge: document.getElementById('resultModalBadge'),
+        resultModalTitle: document.getElementById('resultModalTitle'),
+        resultModalSubtitle: document.getElementById('resultModalSubtitle'),
+        resultModalBody: document.getElementById('resultModalBody'),
+        resultCopyBtn: document.getElementById('resultCopyBtn'),
+        closeResultModalBtn: document.getElementById('closeResultModalBtn'),
+        resultPrimaryBtn: document.getElementById('resultPrimaryBtn'),
+        previewModal: document.getElementById('previewModal'),
+        previewPageInfo: document.getElementById('previewPageInfo'),
+        toggleSinglePageBtn: document.getElementById('toggleSinglePageBtn'),
+        togglePreviewZoomBtn: document.getElementById('togglePreviewZoomBtn'),
+        openPdfTabBtn: document.getElementById('openPdfTabBtn'),
+        printPdfBtn: document.getElementById('printPdfBtn'),
+        previewDownloadPdfBtn: document.getElementById('previewDownloadPdfBtn'),
+        closePreviewModalBtn: document.getElementById('closePreviewModalBtn'),
+        previewScrollArea: document.getElementById('previewScrollArea'),
+        previewPaperScaler: document.getElementById('previewPaperScaler'),
+        previewPaperMount: document.getElementById('previewPaperMount'),
+        confirmModal: document.getElementById('confirmModal'),
+        confirmTitle: document.getElementById('confirmTitle'),
+        confirmMessage: document.getElementById('confirmMessage'),
+        confirmCancelBtn: document.getElementById('confirmCancelBtn'),
+        confirmOkBtn: document.getElementById('confirmOkBtn'),
+        projectModal: document.getElementById('projectModal'),
+        closeProjectModalBtn: document.getElementById('closeProjectModalBtn'),
+        projectNameInput: document.getElementById('projectNameInput'),
+        saveProjectBtn: document.getElementById('saveProjectBtn'),
+        saveProjectAsNewBtn: document.getElementById('saveProjectAsNewBtn'),
+        newSessionBtn: document.getElementById('newSessionBtn'),
+        projectListCount: document.getElementById('projectListCount'),
+        savedProjectsList: document.getElementById('savedProjectsList'),
+        importProjectInput: document.getElementById('importProjectInput'),
+        exportAllProjectsBtn: document.getElementById('exportAllProjectsBtn'),
+        toastContainer: document.getElementById('toastContainer'),
+        printArea: document.getElementById('printArea')
+      };
+
+      // =========================================================================
+      // 4. UTILITAS UMUM & PENGACAKAN ADIL (CRYPTO FISHER-YATES)
+      // =========================================================================
+      function secureRandom() {
+        if (window.crypto && window.crypto.getRandomValues) {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] / 4294967296;
+        }
+        return Math.random();
+      }
+
+      function shuffleArray(list) {
+        const arr = list.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(secureRandom() * (i + 1));
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function normalizeAngle(rad) {
+        let a = rad % TWO_PI;
+        if (a < 0) a += TWO_PI;
+        return a;
+      }
+
+      function easeOutQuint(t) {
+        return 1 - Math.pow(1 - t, 5);
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function toPdfSafeText(str) {
+        return String(str || '')
+          .replace(/[\u2018\u2019]/g, "'")
+          .replace(/[\u201C\u201D]/g, '"')
+          .replace(/[\u2013\u2014]/g, '-')
+          .replace(/\u2026/g, '...')
+          .replace(/\u00A0/g, ' ')
+          .replace(/[^\x20-\x7E\xA1-\xFF]/g, '');
+      }
+
+      function computeGroupSizes(total, count) {
+        if (!Number.isInteger(count) || count < 1 || total < count) return [];
+        const base = Math.floor(total / count);
+        const rem = total % count;
+        return Array.from({ length: count }, (_, i) => base + (i < rem ? 1 : 0));
+      }
+
+      function formatSizeRange(sizes) {
+        if (!sizes.length) return '—';
+        const min = Math.min(...sizes);
+        const max = Math.max(...sizes);
+        return min === max ? `${min} org` : `${min}–${max} org`;
+      }
+
+      function getAssignedCount() {
+        return state.formedGroups.reduce((sum, g) => sum + (g ? g.length : 0), 0);
+      }
+
+      function hasStarted() {
+        return getAssignedCount() > 0;
+      }
+
+      function isConfigValid() {
+        return (
+          state.allNames.length >= 1 &&
+          Number.isInteger(state.groupCount) &&
+          state.groupCount >= 1 &&
+          state.groupCount <= 50 &&
+          state.groupCount <= state.allNames.length
+        );
+      }
+
+      function isAllDone() {
+        if (!hasStarted()) return false;
+        if (state.mode === 'single') {
+          return state.formedGroups.length >= state.groupSizes.length && state.groupSizes.length > 0;
+        }
+        return state.remainingNames.length === 0;
+      }
+
+      function getSliceColor(index, total) {
+        const len = WHEEL_COLORS.length;
+        let colorIdx = index % len;
+        if (total > 1 && index === total - 1 && colorIdx === 0) {
+          colorIdx = 3;
+        }
+        return WHEEL_COLORS[colorIdx];
+      }
+
+      function getExportableGroups() {
+        const groups = [];
+        for (let i = 0; i < state.formedGroups.length; i++) {
+          const members = state.formedGroups[i] || [];
+          if (members.length > 0) {
+            groups.push({ number: i + 1, quota: state.groupSizes[i] || members.length, members });
+          }
+        }
+        return groups;
+      }
+
+      function formatEntryForTextarea(member) {
+        return member.npm ? `${member.name} - ${member.npm}` : member.name;
+      }
+
+      function showToast(message, type = 'info') {
+        const colors = {
+          success: 'bg-success text-on-success',
+          error: 'bg-error text-on-error',
+          warning: 'bg-warning text-on-warning',
+          info: 'bg-slate-900 text-white'
+        };
+        const el = document.createElement('div');
+        el.className = `toast-in pointer-events-auto max-w-sm px-4 py-2.5 rounded-xl shadow-lg font-label text-[13px] font-semibold ${colors[type] || colors.info}`;
+        el.textContent = message;
+        dom.toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.style.transition = 'opacity 0.22s ease, transform 0.22s ease';
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(8px)';
+          setTimeout(() => el.remove(), 240);
+        }, 3000);
+      }
+
+      // =========================================================================
+      // 5. PARSER CERDAS NAMA & NPM
+      // =========================================================================
+      function looksLikeNpm(token) {
+        const s = String(token || '').trim();
+        if (!s) return false;
+        if (/[a-zA-Z]{3,}/.test(s)) return false;
+        const digits = (s.match(/\d/g) || []).length;
+        return digits >= 4 && /^[a-zA-Z0-9.\-_/()]+$/.test(s);
+      }
+
+      function cleanNpm(token) {
+        return String(token || '').replace(/^[([]+|[)\]]+$/g, '').replace(/^(npm|nim|nisn?)\s*[:.-]?\s*/i, '').trim();
+      }
+
+      function splitDelimitedLine(line, sep) {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') {
+              cur += '"';
+              i++;
+            } else {
+              inQuotes = !inQuotes;
+            }
+          } else if (ch === sep && !inQuotes) {
+            out.push(cur.trim());
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur.trim());
+        return out;
+      }
+
+      function isHeaderLine(line) {
+        const low = line.toLowerCase().replace(/"/g, '').trim();
+        return /^(no\.?\s*[\t,;|]\s*)?(nama(\s+(lengkap|mahasiswa|peserta|siswa))?)(\s*[\t,;|]\s*(npm|nim|nisn?|id|no\.?\s*induk|kelas|keterangan).*)?$/.test(low) ||
+               /^(no\.?\s*[\t,;|]\s*)?(npm|nim|nisn?)(\s*[\t,;|]\s*nama.*)$/.test(low);
+      }
+
+      function parseSingleLine(rawLine) {
+        const line = String(rawLine || '').trim();
+        if (!line) return null;
+
+        // 1. Format berkolom (Excel tab, titik koma, pipa, koma)
+        for (const sep of ['\t', ';', '|', ',']) {
+          if (line.includes(sep)) {
+            let parts = splitDelimitedLine(line, sep).filter(Boolean);
+            if (parts.length >= 2) {
+              if (parts.length >= 3 && /^\d{1,3}\.?$/.test(parts[0])) {
+                parts = parts.slice(1);
+              }
+              const p0 = parts[0].replace(/^\d{1,3}\s*[.)]\s+/, '').trim();
+              const p1 = cleanNpm(parts[1]);
+              if (looksLikeNpm(p1)) return { name: p0, npm: p1 };
+              if (looksLikeNpm(cleanNpm(p0))) return { name: parts[1].trim(), npm: cleanNpm(p0) };
+              if (parts.length >= 2 && sep === '\t') {
+                return { name: p0, npm: cleanNpm(parts[1]) };
+              }
+            }
+          }
+        }
+
+        // 2. Hapus penomoran depan (1. / 1) / - / •) tanpa memotong NPM panjang
+        const cleaned = line.replace(/^\s*(?:\d{1,3}\s*[.):-]\s+|[-•*▪]\s+)/, '').trim();
+        if (!cleaned) return null;
+
+        // 3. Pemisah titik dua atau strip berspasi
+        const sepMatch = cleaned.match(/^(.+?)\s*(?::|\s+[–—-]\s+)\s*(.+)$/);
+        if (sepMatch) {
+          const left = sepMatch[1].trim();
+          const right = sepMatch[2].trim();
+          const leftNpm = cleanNpm(left);
+          const rightNpm = cleanNpm(right);
+          if (looksLikeNpm(rightNpm)) return { name: left, npm: rightNpm };
+          if (looksLikeNpm(leftNpm)) return { name: right, npm: leftNpm };
+        }
+
+        // 4. NPM dalam tanda kurung di akhir baris
+        const parenMatch = cleaned.match(/^(.+?)\s*\(([^)]+)\)\s*$/);
+        if (parenMatch && looksLikeNpm(cleanNpm(parenMatch[2]))) {
+          return { name: parenMatch[1].trim(), npm: cleanNpm(parenMatch[2]) };
+        }
+
+        // 5. NPM di akhir atau awal dipisahkan spasi
+        const trailMatch = cleaned.match(/^(.+?)\s+([0-9][0-9.\-_/]{4,})$/);
+        if (trailMatch && looksLikeNpm(trailMatch[2])) {
+          return { name: trailMatch[1].trim(), npm: cleanNpm(trailMatch[2]) };
+        }
+        const leadMatch = cleaned.match(/^([0-9][0-9.\-_/]{4,})\s+(.+)$/);
+        if (leadMatch && looksLikeNpm(leadMatch[1])) {
+          return { name: leadMatch[2].trim(), npm: cleanNpm(leadMatch[1]) };
+        }
+
+        return { name: cleaned, npm: '' };
+      }
+
+      function parseNamesFromText(text) {
+        const lines = String(text || '').split(/\r?\n/);
+        const results = [];
+        let checkedHeader = false;
+        for (const raw of lines) {
+          const trimmed = raw.trim();
+          if (!trimmed) continue;
+          if (!checkedHeader) {
+            checkedHeader = true;
+            if (isHeaderLine(trimmed)) continue;
+          }
+          const item = parseSingleLine(trimmed);
+          if (item && item.name) results.push(item);
+        }
+        return results;
+      }
+
+      // =========================================================================
+      // 6. EFEK SUARA (WEB AUDIO API — TANPA LIBRARY EKSTERNAL) & KONFETI
+      // =========================================================================
+      function ensureAudioContext() {
+        if (!state.soundEnabled) return null;
+        try {
+          if (!state.audioCtx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) state.audioCtx = new AudioCtx();
+          }
+          if (state.audioCtx && state.audioCtx.state === 'suspended') {
+            state.audioCtx.resume();
+          }
+          return state.audioCtx;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function playTickSound() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        const nowMs = performance.now();
+        if (nowMs - state.lastTickAt < 38) return;
+        state.lastTickAt = nowMs;
+        try {
+          const t = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(920, t);
+          osc.frequency.exponentialRampToValueAtTime(340, t + 0.028);
+          gain.gain.setValueAtTime(0.08, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.032);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(t);
+          osc.stop(t + 0.035);
+        } catch (_) {}
+      }
+
+      function playWinSound() {
+        const ctx = ensureAudioContext();
+        if (!ctx) return;
+        try {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          const base = ctx.currentTime;
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            const start = base + idx * 0.075;
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(0.11, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(start);
+            osc.stop(start + 0.38);
+          });
+        } catch (_) {}
+      }
+
+      function launchConfetti() {
+        const canvas = dom.confettiCanvas;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        if (state.confettiRaf) cancelAnimationFrame(state.confettiRaf);
+
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        canvas.width = w;
+        canvas.height = h;
+        canvas.classList.remove('hidden');
+
+        const particles = Array.from({ length: 85 }, () => ({
+          x: w * (0.2 + Math.random() * 0.6),
+          y: -15 - Math.random() * 120,
+          vx: (Math.random() - 0.5) * 6,
+          vy: 2.8 + Math.random() * 4.5,
+          size: 5 + Math.random() * 6,
+          rot: Math.random() * TWO_PI,
+          vrot: (Math.random() - 0.5) * 0.22,
+          color: WHEEL_COLORS[Math.floor(Math.random() * WHEEL_COLORS.length)]
+        }));
+
+        const start = performance.now();
+        function frame(now) {
+          const elapsed = now - start;
+          ctx.clearRect(0, 0, w, h);
+          let alive = false;
+          for (const p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.075;
+            p.rot += p.vrot;
+            if (p.y < h + 24) alive = true;
+            const alpha = elapsed > 1800 ? Math.max(0, 1 - (elapsed - 1800) / 800) : 1;
+            ctx.save();
+            ctx.globalAlpha = alpha;
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+            ctx.restore();
+          }
+          if (alive && elapsed < 2600) {
+            state.confettiRaf = requestAnimationFrame(frame);
+          } else {
+            ctx.clearRect(0, 0, w, h);
+            canvas.classList.add('hidden');
+            state.confettiRaf = null;
+          }
+        }
+        state.confettiRaf = requestAnimationFrame(frame);
+      }
+
+      // =========================================================================
+      // 6B. EFEK ASAP BERWARNA REAL-TIME SAAT RODA DIPUTAR
+      // =========================================================================
+      const prefersReducedMotion = () =>
+        Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+      function hexToRgb(hex) {
+        const clean = String(hex || '#2563EB').replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const num = parseInt(full, 16);
+        if (Number.isNaN(num)) return { r: 37, g: 99, b: 235 };
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function spawnSmokePuff(list, maxCount, opts) {
+        if (prefersReducedMotion()) return;
+        if (list.length >= maxCount) list.shift();
+        list.push({
+          x: opts.x,
+          y: opts.y,
+          vx: opts.vx,
+          vy: opts.vy,
+          r: opts.rgb.r,
+          g: opts.rgb.g,
+          b: opts.rgb.b,
+          startR: opts.startR,
+          endR: opts.endR,
+          maxAlpha: opts.maxAlpha,
+          age: 0,
+          life: opts.life,
+          drag: opts.drag || 0.955,
+          lift: opts.lift || 0.028,
+          seed: Math.random() * TWO_PI
+        });
+        ensureSmokeLoop();
+      }
+
+      function emitSingleWheelSmoke(pool, rotation, intensity, isBurst, burstColorHex) {
+        const canvas = dom.singleSmokeCanvas;
+        const wheelCanvas = dom.singleWheelCanvas;
+        if (!canvas || !wheelCanvas || prefersReducedMotion()) return;
+        const sRect = canvas.getBoundingClientRect();
+        const wRect = wheelCanvas.getBoundingClientRect();
+        if (sRect.width < 20 || wRect.width < 20) return;
+
+        const cx = (wRect.left - sRect.left) + wRect.width / 2;
+        const cy = (wRect.top - sRect.top) + wRect.height / 2;
+        const rimR = wRect.width / 2 - 4;
+        const n = pool.length || 1;
+
+        if (isBurst) {
+          const rgb = hexToRgb(burstColorHex || '#2563EB');
+          for (let i = 0; i < 28; i++) {
+            const ang = (i / 28) * TWO_PI + (Math.random() - 0.5) * 0.18;
+            const spd = 1.6 + Math.random() * 2.8;
+            spawnSmokePuff(state.singleSmokeParticles, 120, {
+              x: cx + Math.cos(ang) * rimR,
+              y: cy + Math.sin(ang) * rimR,
+              vx: Math.cos(ang) * spd - Math.sin(ang) * 0.7,
+              vy: Math.sin(ang) * spd + Math.cos(ang) * 0.7 - 0.4,
+              rgb,
+              startR: 12 + Math.random() * 10,
+              endR: 46 + Math.random() * 28,
+              maxAlpha: 0.44,
+              life: 950 + Math.random() * 520,
+              drag: 0.94,
+              lift: 0.032
+            });
+          }
+          return;
+        }
+
+        // Kepulan di sekitar titik jarum atas mengikuti warna irisan aktif
+        const topSlice = getIndexUnderPointer(n, rotation);
+        const topRgb = hexToRgb(getSliceColor(Math.max(0, topSlice), n));
+        spawnSmokePuff(state.singleSmokeParticles, 120, {
+          x: cx + (Math.random() - 0.5) * 20,
+          y: cy - rimR + 2,
+          vx: (0.75 + Math.random() * 1.4) * intensity + (Math.random() - 0.5) * 0.6,
+          vy: -(0.7 + Math.random() * 1.3) * (0.45 + intensity),
+          rgb: topRgb,
+          startR: 9 + Math.random() * 7,
+          endR: 34 + Math.random() * 24,
+          maxAlpha: 0.24 + intensity * 0.24,
+          life: 620 + Math.random() * 380
+        });
+
+        // Kepulan tangensial dari beberapa titik tepi roda sesuai warna masing-masing segmen
+        const count = intensity > 0.42 ? 3 : 2;
+        for (let k = 0; k < count; k++) {
+          const worldAng = Math.random() * TWO_PI;
+          const rel = normalizeAngle(worldAng - rotation);
+          const sliceIdx = Math.floor(rel / (TWO_PI / n)) % n;
+          const rgb = hexToRgb(getSliceColor(sliceIdx, n));
+          const tangX = -Math.sin(worldAng);
+          const tangY = Math.cos(worldAng);
+          const outSpd = (0.45 + Math.random() * 1.0) * (0.35 + intensity);
+          const tangSpd = (1.1 + Math.random() * 1.9) * intensity;
+          spawnSmokePuff(state.singleSmokeParticles, 120, {
+            x: cx + Math.cos(worldAng) * (rimR - 1),
+            y: cy + Math.sin(worldAng) * (rimR - 1),
+            vx: Math.cos(worldAng) * outSpd + tangX * tangSpd,
+            vy: Math.sin(worldAng) * outSpd + tangY * tangSpd,
+            rgb,
+            startR: 10 + Math.random() * 8,
+            endR: 38 + Math.random() * 26,
+            maxAlpha: 0.18 + intensity * 0.26,
+            life: 640 + Math.random() * 420
+          });
+        }
+      }
+
+      function emitMultiWheelSmoke(groupIndex, colorHex, intensity, isBurst) {
+        const stageCanvas = dom.multiSmokeCanvas;
+        const wheelCanvas = state.multiCanvases[groupIndex];
+        if (!stageCanvas || !wheelCanvas || prefersReducedMotion()) return;
+        const sRect = stageCanvas.getBoundingClientRect();
+        const wRect = wheelCanvas.getBoundingClientRect();
+        if (sRect.width < 20 || wRect.width < 20) return;
+
+        const cx = (wRect.left - sRect.left) + wRect.width / 2;
+        const cy = (wRect.top - sRect.top) + wRect.height / 2;
+        const rimR = wRect.width / 2 + 1;
+        const rgb = hexToRgb(colorHex);
+        const total = isBurst ? 8 : 1;
+
+        for (let i = 0; i < total; i++) {
+          const ang = isBurst ? (i / total) * TWO_PI + Math.random() * 0.2 : Math.random() * TWO_PI;
+          const spd = isBurst ? (1.2 + Math.random() * 1.6) : (0.55 + Math.random() * 0.85) * (0.4 + intensity);
+          spawnSmokePuff(state.multiSmokeParticles, 130, {
+            x: cx + Math.cos(ang) * rimR,
+            y: cy + Math.sin(ang) * rimR,
+            vx: Math.cos(ang) * spd - Math.sin(ang) * (isBurst ? 0.35 : 1.05 * intensity),
+            vy: Math.sin(ang) * spd + Math.cos(ang) * (isBurst ? 0.35 : 1.05 * intensity),
+            rgb,
+            startR: isBurst ? 7 : 6,
+            endR: isBurst ? 28 + Math.random() * 14 : 22 + Math.random() * 14,
+            maxAlpha: isBurst ? 0.34 : (0.14 + intensity * 0.18),
+            life: isBurst ? 720 + Math.random() * 320 : 480 + Math.random() * 260,
+            drag: 0.945,
+            lift: 0.022
+          });
+        }
+      }
+
+      function stepAndDrawSmoke(canvas, list, dt) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const cssW = Math.floor(rect.width);
+        const cssH = Math.floor(rect.height);
+        if (cssW < 10 || cssH < 10) return;
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+        const pw = Math.round(cssW * dpr);
+        const ph = Math.round(cssH * dpr);
+        if (canvas.width !== pw || canvas.height !== ph) {
+          canvas.width = pw;
+          canvas.height = ph;
+        }
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.clearRect(0, 0, pw, ph);
+        if (list.length === 0) return;
+
+        ctx.save();
+        ctx.scale(dpr, dpr);
+        const step = Math.min(2.2, dt / 16.67);
+        for (let i = list.length - 1; i >= 0; i--) {
+          const p = list[i];
+          p.age += dt;
+          if (p.age >= p.life) {
+            list.splice(i, 1);
+            continue;
+          }
+          const u = p.age / p.life;
+          const dragPow = Math.pow(p.drag, step);
+          p.vx *= dragPow;
+          p.vy = p.vy * dragPow - p.lift * step;
+          p.x += (p.vx + Math.sin(p.age * 0.0045 + p.seed) * 0.28) * step;
+          p.y += p.vy * step;
+
+          const rad = p.startR + (p.endR - p.startR) * (1 - Math.pow(1 - u, 2.2));
+          const env = u < 0.16 ? (u / 0.16) : Math.pow(1 - (u - 0.16) / 0.84, 1.6);
+          const alpha = p.maxAlpha * env;
+          if (alpha <= 0.004) continue;
+
+          const grad = ctx.createRadialGradient(p.x, p.y, rad * 0.08, p.x, p.y, rad);
+          grad.addColorStop(0, `rgba(${p.r}, ${p.g}, ${p.b}, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(${p.r}, ${p.g}, ${p.b}, ${(alpha * 0.44).toFixed(3)})`);
+          grad.addColorStop(1, `rgba(${p.r}, ${p.g}, ${p.b}, 0)`);
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rad, 0, TWO_PI);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function ensureSmokeLoop() {
+        if (state.smokeRaf) return;
+        state.lastSmokeFrameAt = performance.now();
+        function tick(now) {
+          const dt = Math.min(48, Math.max(8, now - state.lastSmokeFrameAt));
+          state.lastSmokeFrameAt = now;
+          stepAndDrawSmoke(dom.singleSmokeCanvas, state.singleSmokeParticles, dt);
+          stepAndDrawSmoke(dom.multiSmokeCanvas, state.multiSmokeParticles, dt);
+          if (state.singleSmokeParticles.length > 0 || state.multiSmokeParticles.length > 0) {
+            state.smokeRaf = requestAnimationFrame(tick);
+          } else {
+            state.smokeRaf = null;
+          }
+        }
+        state.smokeRaf = requestAnimationFrame(tick);
+      }
+
+      // =========================================================================
+      // 7. RENDER CANVAS RODA WARNA-WARNI (OFFSCREEN CACHING)
+      // =========================================================================
+      function invalidateDiskCaches() {
+        state.singleDiskCache.key = '';
+        state.multiDiskCache.key = '';
+      }
+
+      function shortenLabel(ctx, text, maxWidth) {
+        if (ctx.measureText(text).width <= maxWidth) return text;
+        let out = text;
+        while (out.length > 2 && ctx.measureText(out + '…').width > maxWidth) {
+          out = out.slice(0, -1);
+        }
+        return out + '…';
+      }
+
+      function getCachedDisk(cacheSlot, pool, radiusPx, dpr, isCompact) {
+        const key = `${Math.round(radiusPx * dpr)}|${isCompact ? 1 : 0}|${pool.map(m => m.name).join('\u0001')}`;
+        if (cacheSlot.key === key && cacheSlot.canvas) return cacheSlot.canvas;
+
+        const size = Math.max(4, Math.ceil(radiusPx * 2 * dpr));
+        const off = document.createElement('canvas');
+        off.width = size;
+        off.height = size;
+        const ctx = off.getContext('2d');
+        const cx = size / 2;
+        const cy = size / 2;
+        const r = radiusPx * dpr;
+
+        const n = pool.length;
+        if (n === 0) {
+          ctx.beginPath();
+          ctx.arc(cx, cy, r, 0, TWO_PI);
+          ctx.fillStyle = '#EBF5FF';
+          ctx.fill();
+          ctx.fillStyle = '#0A43B8';
+          ctx.font = `700 ${Math.max(11, Math.round(r * 0.13))}px "Plus Jakarta Sans", sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(hasStarted() ? 'Selesai!' : 'Isi Nama', cx, cy);
+        } else {
+          const sliceAngle = TWO_PI / n;
+          for (let i = 0; i < n; i++) {
+            const start = i * sliceAngle;
+            const end = start + sliceAngle;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, r, start, end);
+            ctx.closePath();
+            ctx.fillStyle = getSliceColor(i, n);
+            ctx.fill();
+            ctx.lineWidth = Math.max(0.8, (isCompact ? 0.9 : 1.4) * dpr);
+            ctx.strokeStyle = 'rgba(255,255,255,0.85)';
+            ctx.stroke();
+
+            // Tulis nama peserta pada irisan roda
+            const mid = start + sliceAngle / 2;
+            const baseFont = isCompact
+              ? (n <= 12 ? 9.5 : n <= 24 ? 7.4 : n <= 40 ? 5.8 : 0)
+              : (n <= 10 ? 14 : n <= 18 ? 12.2 : n <= 28 ? 10.6 : n <= 42 ? 9.3 : 7.8);
+
+            if (baseFont > 0) {
+              const fontSize = baseFont * dpr * Math.min(1.08, Math.max(0.75, radiusPx / (isCompact ? 95 : 192)));
+              const outerPad = (isCompact ? 7 : 12) * dpr;
+              const innerPad = r * (isCompact ? 0.27 : 0.26);
+              const maxTextW = Math.max(12, r - outerPad - innerPad);
+              const displayText = isCompact ? pool[i].name.split(/\s+/)[0] : pool[i].name;
+
+              ctx.save();
+              ctx.translate(cx, cy);
+              ctx.rotate(mid);
+              ctx.font = `700 ${fontSize}px "Plus Jakarta Sans", system-ui, sans-serif`;
+              ctx.textAlign = 'right';
+              ctx.textBaseline = 'middle';
+              ctx.fillStyle = '#FFFFFF';
+              ctx.shadowColor = 'rgba(15, 23, 42, 0.5)';
+              ctx.shadowBlur = 2 * dpr;
+              ctx.fillText(shortenLabel(ctx, displayText, maxTextW), r - outerPad, 0);
+              ctx.restore();
+            }
+          }
+        }
+
+        cacheSlot.key = key;
+        cacheSlot.canvas = off;
+        return off;
+      }
+
+      function drawWheelOnCanvas(canvas, cacheSlot, pool, rotation, isCompact, isFinished) {
+        if (!canvas) return;
+        const rect = canvas.getBoundingClientRect();
+        const cssSize = Math.floor(Math.min(rect.width, rect.height));
+        if (cssSize < 24) return;
+
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const pixelSize = Math.round(cssSize * dpr);
+        if (canvas.width !== pixelSize || canvas.height !== pixelSize) {
+          canvas.width = pixelSize;
+          canvas.height = pixelSize;
+        }
+
+        const ctx = canvas.getContext('2d');
+        const cx = pixelSize / 2;
+        const cy = pixelSize / 2;
+        const outerR = pixelSize / 2 - 2 * dpr;
+        const bezelW = (isCompact ? 9 : 16) * dpr;
+        const diskR = Math.max(10, (outerR - bezelW) / dpr);
+
+        ctx.clearRect(0, 0, pixelSize, pixelSize);
+
+        // Bezel biru tua khas RekapKu
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR, 0, TWO_PI);
+        ctx.fillStyle = isFinished ? '#0F766E' : '#0A2E7A';
+        ctx.fill();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerR - 1 * dpr, 0, TWO_PI);
+        ctx.lineWidth = (isCompact ? 1.8 : 2.8) * dpr;
+        ctx.strokeStyle = isFinished ? '#5EEAD4' : '#6CB4EE';
+        ctx.stroke();
+
+        // Lampu indikator keliling bezel
+        const bulbCount = isCompact ? 16 : 24;
+        const bulbRingR = outerR - bezelW / 2;
+        const bulbR = (isCompact ? 1.9 : 3.2) * dpr;
+        for (let i = 0; i < bulbCount; i++) {
+          const ang = (i / bulbCount) * TWO_PI - Math.PI / 2;
+          const bx = cx + Math.cos(ang) * bulbRingR;
+          const by = cy + Math.sin(ang) * bulbRingR;
+          const lit = (i + state.bulbPhase) % 2 === 0;
+          ctx.beginPath();
+          ctx.arc(bx, by, bulbR, 0, TWO_PI);
+          ctx.fillStyle = isFinished ? (lit ? '#CCFBF1' : '#5EEAD4') : (lit ? '#FDE047' : '#5CE1FF');
+          ctx.fill();
+        }
+
+        // Disk roda warna-warni berputar
+        const disk = getCachedDisk(cacheSlot, pool, diskR, dpr, isCompact);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(rotation);
+        ctx.drawImage(disk, -disk.width / 2, -disk.height / 2);
+        ctx.restore();
+
+        // Ring pemisah dalam
+        ctx.beginPath();
+        ctx.arc(cx, cy, diskR * dpr, 0, TWO_PI);
+        ctx.lineWidth = (isCompact ? 1.5 : 2.5) * dpr;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        // Hub tengah khusus multi-roda
+        if (isCompact) {
+          const hubR = Math.max(10, cssSize * 0.085) * dpr;
+          ctx.beginPath();
+          ctx.arc(cx, cy, hubR, 0, TWO_PI);
+          ctx.fillStyle = isFinished ? '#0F766E' : '#0A43B8';
+          ctx.fill();
+          ctx.lineWidth = 2.4 * dpr;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.stroke();
+        }
+      }
+
+      function drawSingleWheel() {
+        drawWheelOnCanvas(
+          dom.singleWheelCanvas,
+          state.singleDiskCache,
+          state.remainingNames,
+          state.rotation,
+          false,
+          isAllDone()
+        );
+      }
+
+      function getCurrentMultiPool() {
+        return state.multiDisplayPool || state.remainingNames;
+      }
+
+      function drawAllMultiWheels() {
+        const pool = getCurrentMultiPool();
+        for (let i = 0; i < state.multiCanvases.length; i++) {
+          const quota = state.groupSizes[i] || 0;
+          const currentLen = (state.formedGroups[i] || []).length;
+          const isFinished = quota > 0 && currentLen >= quota && !state.multiDisplayPool;
+          drawWheelOnCanvas(
+            state.multiCanvases[i],
+            state.multiDiskCache,
+            pool,
+            state.multiRotations[i] || 0,
+            true,
+            isFinished
+          );
+        }
+      }
+
+      function getIndexUnderPointer(poolLength, rotation) {
+        if (poolLength <= 0) return -1;
+        const rel = normalizeAngle(POINTER_ANGLE - rotation);
+        return Math.floor(rel / (TWO_PI / poolLength)) % poolLength;
+      }
+
+      function computeTargetRotation(startRotation, poolLength, targetIndex, extraFullSpins) {
+        const sliceAngle = TWO_PI / poolLength;
+        const jitter = (0.18 + secureRandom() * 0.64) * sliceAngle;
+        const desiredAngleOnDisk = targetIndex * sliceAngle + jitter;
+        const desiredMod = normalizeAngle(POINTER_ANGLE - desiredAngleOnDisk);
+        const currentMod = normalizeAngle(startRotation);
+        let delta = desiredMod - currentMod;
+        if (delta <= 0.05) delta += TWO_PI;
+        return startRotation + extraFullSpins * TWO_PI + delta;
+      }
+
+      function rebuildMultiWheelDOM() {
+        const count = isConfigValid() ? state.groupCount : 0;
+        state.multiRenderedCount = count;
+        state.multiCanvases = [];
+        state.multiWinnerEls = [];
+        state.multiBadgeEls = [];
+
+        if (count <= 0) {
+          dom.multiWheelsGrid.innerHTML = `
+            <div class="col-span-full py-10 px-4 text-center rounded-xl border border-dashed border-mid-sky-blue bg-light-surface-container-low text-[13px] text-light-on-surface-variant">
+              Pastikan jumlah peserta cukup untuk dibagi sesuai jumlah kelompok.
+            </div>`;
+          return;
+        }
+
+        const gridCols = count === 1
+          ? 'grid-cols-1 max-w-xs mx-auto'
+          : count === 2
+            ? 'grid-cols-2 max-w-2xl mx-auto'
+            : count === 4
+              ? 'grid-cols-2 lg:grid-cols-4'
+              : count >= 7
+                ? 'grid-cols-2 sm:grid-cols-3 lg:grid-cols-4'
+                : 'grid-cols-2 sm:grid-cols-3';
+        dom.multiWheelsGrid.className = `relative z-10 w-full grid ${gridCols} gap-3 sm:gap-4`;
+
+        while (state.multiRotations.length < count) state.multiRotations.push(0);
+        state.multiRotations.length = count;
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i++) {
+          const card = document.createElement('div');
+          card.className = 'group-result-card rounded-xl p-2.5 sm:p-3 flex flex-col items-center gap-2';
+
+          const header = document.createElement('div');
+          header.className = 'w-full flex items-center justify-between gap-1.5';
+          const title = document.createElement('span');
+          title.className = 'font-title text-[12px] sm:text-[13px] font-bold text-light-on-surface truncate';
+          title.textContent = `Kelompok ${i + 1}`;
+          const badge = document.createElement('span');
+          badge.className = 'font-label text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums shrink-0';
+          header.appendChild(title);
+          header.appendChild(badge);
+
+          const wrap = document.createElement('div');
+          wrap.className = 'relative w-full max-w-[215px] aspect-square flex items-center justify-center';
+          wrap.innerHTML = `
+            <div class="absolute -top-1.5 left-1/2 -translate-x-1/2 z-10 pointer-events-none drop-shadow" aria-hidden="true">
+              <svg width="24" height="28" viewBox="0 0 38 44">
+                <path d="M19 42L4 12C2.2 8.2 4.9 3 9.2 3H28.8C33.1 3 35.8 8.2 34 12L19 42Z" fill="#0A43B8" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="19" cy="12" r="4" fill="#5CE1FF"/>
+              </svg>
+            </div>`;
+          const canvas = document.createElement('canvas');
+          canvas.className = 'w-full h-full block';
+          wrap.appendChild(canvas);
+
+          const winnerBox = document.createElement('div');
+          winnerBox.className = 'w-full px-2 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant/80 text-center font-label text-[11px] sm:text-[12px] font-semibold text-light-on-surface-variant truncate';
+          winnerBox.textContent = 'Siap diputar';
+
+          card.appendChild(header);
+          card.appendChild(wrap);
+          card.appendChild(winnerBox);
+          frag.appendChild(card);
+
+          state.multiCanvases.push(canvas);
+          state.multiBadgeEls.push(badge);
+          state.multiWinnerEls.push(winnerBox);
+        }
+
+        dom.multiWheelsGrid.innerHTML = '';
+        dom.multiWheelsGrid.appendChild(frag);
+        updateMultiSlotLabels();
+        drawAllMultiWheels();
+      }
+
+      function updateMultiSlotLabels() {
+        for (let i = 0; i < state.multiBadgeEls.length; i++) {
+          const quota = state.groupSizes[i] || 0;
+          const count = (state.formedGroups[i] || []).length;
+          const done = quota > 0 && count >= quota;
+          const badge = state.multiBadgeEls[i];
+          const winnerEl = state.multiWinnerEls[i];
+
+          badge.textContent = done ? `Lengkap (${count}/${quota})` : `${count}/${quota}`;
+          badge.className = done
+            ? 'font-label text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-success text-on-success tabular-nums shrink-0'
+            : 'font-label text-[10px] sm:text-[11px] font-bold px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums shrink-0';
+
+          const last = state.multiLastWinners[i];
+          if (last) {
+            winnerEl.textContent = last.name;
+            winnerEl.className = 'w-full px-2 py-1.5 rounded-lg bg-light-primary-container/70 border border-mid-sky-blue text-center font-label text-[11px] sm:text-[12px] font-bold text-light-primary truncate';
+          } else if (done) {
+            winnerEl.textContent = 'Kuota terpenuhi';
+            winnerEl.className = 'w-full px-2 py-1.5 rounded-lg bg-emerald-50 border border-success/30 text-center font-label text-[11px] sm:text-[12px] font-semibold text-success truncate';
+          } else {
+            winnerEl.textContent = 'Siap diputar';
+            winnerEl.className = 'w-full px-2 py-1.5 rounded-lg bg-light-surface border border-light-outline-variant/80 text-center font-label text-[11px] sm:text-[12px] font-semibold text-light-on-surface-variant truncate';
+          }
+        }
+      }
+
+      // =========================================================================
+      // 8. LOGIKA PUTARAN SPIN (1 RODA & MULTI-RODA ANTI-DUPLIKASI)
+      // =========================================================================
+      function spinSingleWheel() {
+        if (state.isSpinning || !isConfigValid() || isAllDone()) return;
+        const nextGroupIndex = state.formedGroups.length;
+        const quota = state.groupSizes[nextGroupIndex];
+        if (!quota || state.remainingNames.length < quota) return;
+
+        ensureAudioContext();
+        toggleModeMenu(false);
+        state.isSpinning = true;
+        updateUI();
+
+        const pool = state.remainingNames.slice();
+        const shuffledIndices = shuffleArray(pool.map((_, i) => i));
+        const pickedIndices = shuffledIndices.slice(0, quota);
+        const pickedSet = new Set(pickedIndices);
+        const pickedMembers = pickedIndices.map(idx => pool[idx]);
+        const anchorIndex = pickedIndices[0];
+
+        const startRot = state.rotation;
+        const extraSpins = state.spinDuration <= 2500 ? 5 : state.spinDuration <= 4500 ? 8 : 11;
+        const targetRot = computeTargetRotation(startRot, pool.length, anchorIndex, extraSpins);
+        const startTime = performance.now();
+        let prevSlice = getIndexUnderPointer(pool.length, startRot);
+
+        function animate(now) {
+          const progress = Math.min(1, (now - startTime) / state.spinDuration);
+          state.rotation = startRot + (targetRot - startRot) * easeOutQuint(progress);
+          const curSlice = getIndexUnderPointer(pool.length, state.rotation);
+
+          const intensity = Math.max(0.06, Math.pow(1 - progress, 2.25));
+          emitSingleWheelSmoke(pool, state.rotation, intensity, false);
+
+          if (curSlice !== prevSlice && curSlice >= 0) {
+            prevSlice = curSlice;
+            state.bulbPhase = (state.bulbPhase + 1) % 2;
+            playTickSound();
+            dom.liveTickerName.textContent = pool[curSlice].name;
+          }
+
+          drawSingleWheel();
+
+          if (progress < 1) {
+            requestAnimationFrame(animate);
+            return;
+          }
+
+          const winnerColor = getSliceColor(anchorIndex, pool.length);
+          emitSingleWheelSmoke(pool, targetRot, 1, true, winnerColor);
+
+          state.rotation = normalizeAngle(targetRot);
+          state.formedGroups.push(pickedMembers);
+          state.remainingNames = pool.filter((_, idx) => !pickedSet.has(idx));
+          state.isSpinning = false;
+          invalidateDiskCaches();
+
+          playWinSound();
+          launchConfetti();
+          updateUI();
+          drawSingleWheel();
+          persistAutoSaveNow();
+
+          dom.liveTickerName.textContent = `Kelompok ${nextGroupIndex + 1} terbentuk (${pickedMembers.length} orang)!`;
+          openSingleResultModal(nextGroupIndex + 1, pickedMembers);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      function spinMultiWheels() {
+        if (state.isSpinning || !isConfigValid() || isAllDone()) return;
+
+        // Pastikan array formedGroups memiliki slot sejumlah groupCount
+        if (state.formedGroups.length !== state.groupCount) {
+          state.formedGroups = Array.from({ length: state.groupCount }, (_, i) => state.formedGroups[i] || []);
+        }
+
+        // Bersihkan pool beku babak sebelumnya bila user langsung menekan Spin lagi
+        if (state.multiDisplayPool) {
+          state.multiDisplayPool = null;
+          invalidateDiskCaches();
+        }
+
+        // Pilih hanya kelompok yang kuotanya belum terpenuhi
+        const activeIndices = [];
+        for (let i = 0; i < state.groupCount; i++) {
+          if (state.formedGroups[i].length < state.groupSizes[i]) {
+            activeIndices.push(i);
+          }
+        }
+        if (activeIndices.length === 0 || state.remainingNames.length < activeIndices.length) return;
+
+        ensureAudioContext();
+        toggleModeMenu(false);
+        state.isSpinning = true;
+        state.multiLastWinners = {};
+        const pool = state.remainingNames.slice();
+        state.multiDisplayPool = pool;
+        invalidateDiskCaches();
+        updateUI();
+
+        // 1 kali pengacakan Fisher-Yates tanpa pengembalian -> MUSTAHIL ada nama kembar dalam 1 babak
+        const shuffledIndices = shuffleArray(pool.map((_, i) => i));
+        const pickedSet = new Set();
+        const plans = activeIndices.map((groupIndex, order) => {
+          const targetIdx = shuffledIndices[order];
+          pickedSet.add(targetIdx);
+          const startRot = state.multiRotations[groupIndex] || 0;
+          const extraSpins = (state.spinDuration <= 2500 ? 4 : state.spinDuration <= 4500 ? 7 : 10) + (order % 2);
+          const duration = state.spinDuration + order * 140;
+          return {
+            groupIndex,
+            targetIdx,
+            member: pool[targetIdx],
+            startRot,
+            targetRot: computeTargetRotation(startRot, pool.length, targetIdx, extraSpins),
+            duration
+          };
+        });
+
+        const maxDuration = Math.max(...plans.map(p => p.duration));
+        const startTime = performance.now();
+        let prevLeadSlice = getIndexUnderPointer(pool.length, plans[0].startRot);
+
+        function animate(now) {
+          const elapsed = now - startTime;
+          for (const plan of plans) {
+            const p = Math.min(1, elapsed / plan.duration);
+            state.multiRotations[plan.groupIndex] = plan.startRot + (plan.targetRot - plan.startRot) * easeOutQuint(p);
+            const cur = getIndexUnderPointer(pool.length, state.multiRotations[plan.groupIndex]);
+            if (cur >= 0 && state.multiWinnerEls[plan.groupIndex]) {
+              state.multiWinnerEls[plan.groupIndex].textContent = pool[cur].name;
+              if (p < 0.96 && Math.random() < (0.35 + (1 - p) * 0.55)) {
+                emitMultiWheelSmoke(plan.groupIndex, getSliceColor(cur, pool.length), Math.pow(1 - p, 1.9), false);
+              }
+            }
+          }
+
+          const leadSlice = getIndexUnderPointer(pool.length, state.multiRotations[plans[0].groupIndex]);
+          if (leadSlice !== prevLeadSlice && leadSlice >= 0) {
+            prevLeadSlice = leadSlice;
+            state.bulbPhase = (state.bulbPhase + 1) % 2;
+            playTickSound();
+          }
+
+          drawAllMultiWheels();
+
+          if (elapsed < maxDuration) {
+            requestAnimationFrame(animate);
+            return;
+          }
+
+          const roundEntries = [];
+          for (const plan of plans) {
+            state.multiRotations[plan.groupIndex] = normalizeAngle(plan.targetRot);
+            state.formedGroups[plan.groupIndex].push(plan.member);
+            state.multiLastWinners[plan.groupIndex] = plan.member;
+            roundEntries.push({ groupIndex: plan.groupIndex, member: plan.member });
+            emitMultiWheelSmoke(plan.groupIndex, getSliceColor(plan.targetIdx, pool.length), 1, true);
+          }
+
+          state.roundHistory.push(roundEntries);
+          state.remainingNames = pool.filter((_, idx) => !pickedSet.has(idx));
+          state.isSpinning = false;
+
+          const totalRounds = Math.max(...state.groupSizes);
+          const roundNumber = state.roundHistory.length;
+
+          playWinSound();
+          launchConfetti();
+          updateUI();
+          drawAllMultiWheels(); // Tampilkan jarum berhenti tepat pada pemenang hingga modal ditutup
+          persistAutoSaveNow();
+
+          openMultiResultModal(roundNumber, totalRounds, roundEntries);
+        }
+
+        requestAnimationFrame(animate);
+      }
+
+      function undoLastSpin() {
+        if (state.isSpinning || !hasStarted()) return;
+        if (state.mode === 'single') {
+          const removed = state.formedGroups.pop();
+          state.remainingNames = state.remainingNames.concat(removed);
+          invalidateDiskCaches();
+          dom.liveTickerName.textContent = `Kelompok ${state.formedGroups.length + 1} dikembalikan ke roda.`;
+          updateUI();
+          drawSingleWheel();
+          persistAutoSaveNow();
+          showToast('Kelompok terakhir dibatalkan dan dikembalikan ke roda.', 'info');
+        } else {
+          const lastRound = state.roundHistory.pop();
+          if (!lastRound) return;
+          for (const entry of lastRound) {
+            const grp = state.formedGroups[entry.groupIndex];
+            if (grp && grp.length > 0) grp.pop();
+            state.remainingNames.push(entry.member);
+          }
+          state.multiDisplayPool = null;
+          state.multiLastWinners = {};
+          if (state.roundHistory.length === 0) {
+            state.formedGroups = [];
+          } else {
+            for (const entry of state.roundHistory[state.roundHistory.length - 1]) {
+              state.multiLastWinners[entry.groupIndex] = entry.member;
+            }
+          }
+          invalidateDiskCaches();
+          updateUI();
+          drawAllMultiWheels();
+          persistAutoSaveNow();
+          showToast(`Babak ${state.roundHistory.length + 1} dibatalkan.`, 'info');
+        }
+      }
+
+      function resetAllGroups(silent = false) {
+        if (state.isSpinning) return;
+        state.formedGroups = [];
+        state.roundHistory = [];
+        state.remainingNames = state.allNames.slice();
+        state.rotation = 0;
+        state.multiRotations = Array.from({ length: Math.max(1, state.groupCount) }, () => 0);
+        state.multiDisplayPool = null;
+        state.multiLastWinners = {};
+        invalidateDiskCaches();
+        dom.liveTickerName.textContent = 'Klik tombol SPIN untuk mengacak satu kelompok';
+        updateUI();
+        if (state.mode === 'single') drawSingleWheel();
+        else drawAllMultiWheels();
+        persistAutoSaveNow();
+        if (!silent) showToast('Semua hasil spin berhasil direset.', 'info');
+      }
+
+      // =========================================================================
+      // 9. PERGANTIAN MODE & RENDER ANTARMUKA
+      // =========================================================================
+      function toggleModeMenu(force) {
+        const isHidden = dom.modeMenuDropdown.hidden;
+        const show = typeof force === 'boolean' ? force : isHidden;
+        dom.modeMenuDropdown.hidden = !show;
+        dom.modeMenuBtn.setAttribute('aria-expanded', String(show));
+      }
+
+      function updateModeMenuStyles() {
+        const isSingle = state.mode === 'single';
+        dom.selectSingleModeBtn.className = isSingle
+          ? 'w-full text-left flex items-start gap-2.5 p-2.5 rounded-lg border-2 border-light-primary bg-light-surface-container-low transition-colors cursor-pointer'
+          : 'w-full text-left flex items-start gap-2.5 p-2.5 rounded-lg border border-transparent hover:bg-light-surface-container-low transition-colors cursor-pointer';
+        dom.selectMultiModeBtn.className = !isSingle
+          ? 'w-full text-left flex items-start gap-2.5 p-2.5 rounded-lg border-2 border-light-primary bg-light-surface-container-low transition-colors cursor-pointer'
+          : 'w-full text-left flex items-start gap-2.5 p-2.5 rounded-lg border border-transparent hover:bg-light-surface-container-low transition-colors cursor-pointer';
+        dom.singleModeCheck.classList.toggle('hidden', !isSingle);
+        dom.multiModeCheck.classList.toggle('hidden', isSingle);
+      }
+
+      function applyModeLayout(nextMode) {
+        const isSingle = nextMode === 'single';
+        dom.singleWheelContainer.classList.toggle('hidden', !isSingle);
+        dom.multiWheelContainer.classList.toggle('hidden', isSingle);
+        dom.multiWheelContainer.classList.toggle('flex', !isSingle);
+
+        if (isSingle) {
+          dom.wheelSection.className = 'lg:col-span-7 panel-chrome rounded-2xl overflow-hidden flex flex-col items-center';
+          dom.sidebarSection.className = 'lg:col-span-5 grid grid-cols-1 gap-5';
+          dom.headerModeSubtitle.textContent = '1 Roda • 1 klik = 1 kelompok';
+          dom.modeMiniBadge.textContent = '1 Roda';
+          dom.kpiModeBadge.textContent = 'Mode 1 Roda';
+          dom.stageModeTag.textContent = '1 Roda';
+          dom.groupModeHint.textContent = '1 kali klik spin = 1 kelompok penuh';
+        } else {
+          dom.wheelSection.className = 'lg:col-span-12 panel-chrome rounded-2xl overflow-hidden flex flex-col items-center';
+          dom.sidebarSection.className = 'lg:col-span-12 grid grid-cols-1 lg:grid-cols-2 gap-5';
+          dom.headerModeSubtitle.textContent = 'Multi-Roda • Putar serentak anti-kembar';
+          dom.modeMiniBadge.textContent = 'Multi-Roda';
+          dom.kpiModeBadge.textContent = 'Mode Multi-Roda';
+          dom.stageModeTag.textContent = 'Multi-Roda';
+          dom.groupModeHint.textContent = 'Jumlah buletan roda mengikuti jumlah kelompok';
+        }
+        updateModeMenuStyles();
+      }
+
+      function applyMode(nextMode) {
+        state.mode = nextMode === 'multi' ? 'multi' : 'single';
+        state.formedGroups = [];
+        state.roundHistory = [];
+        state.remainingNames = state.allNames.slice();
+        state.rotation = 0;
+        state.multiRotations = Array.from({ length: Math.max(1, state.groupCount) }, () => 0);
+        state.multiDisplayPool = null;
+        state.multiLastWinners = {};
+        state.multiRenderedCount = 0;
+        invalidateDiskCaches();
+
+        applyModeLayout(state.mode);
+        if (state.mode === 'single') {
+          dom.liveTickerName.textContent = 'Klik tombol SPIN untuk mengacak satu kelompok';
+        }
+        updateUI();
+        persistAutoSaveNow();
+        requestAnimationFrame(() => {
+          if (state.mode === 'single') drawSingleWheel();
+          else rebuildMultiWheelDOM();
+        });
+      }
+
+      function requestModeSwitch(nextMode) {
+        toggleModeMenu(false);
+        if (state.isSpinning || state.mode === nextMode) return;
+        if (hasStarted()) {
+          openConfirm(
+            'Ganti Mode Spin?',
+            'Mengganti mode akan mereset hasil spin yang sedang berlangsung agar pembagian tetap adil.',
+            () => applyMode(nextMode)
+          );
+        } else {
+          applyMode(nextMode);
+        }
+      }
+
+      function syncFromInputs() {
+        if (hasStarted() || state.isSpinning) return;
+        state.allNames = parseNamesFromText(dom.namesTextarea.value);
+        state.remainingNames = state.allNames.slice();
+        state.multiDisplayPool = null;
+        state.multiLastWinners = {};
+        const parsed = parseInt(dom.groupCountInput.value, 10);
+        state.groupCount = Number.isFinite(parsed) ? parsed : 0;
+        state.groupSizes = isConfigValid() ? computeGroupSizes(state.allNames.length, state.groupCount) : [];
+        invalidateDiskCaches();
+        updateUI();
+
+        if (state.mode === 'single') {
+          drawSingleWheel();
+        } else if (state.multiRenderedCount !== (isConfigValid() ? state.groupCount : 0)) {
+          rebuildMultiWheelDOM();
+        } else {
+          updateMultiSlotLabels();
+          drawAllMultiWheels();
+        }
+        scheduleAutoSave();
+      }
+
+      function renderQuickGroupButtons() {
+        const total = state.allNames.length;
+        const locked = hasStarted() || state.isSpinning;
+        let html = '';
+        for (let n = 1; n <= 8; n++) {
+          const disabled = locked || total < n;
+          const active = state.groupCount === n;
+          const sizes = total >= n ? computeGroupSizes(total, n) : [];
+          const sub = sizes.length ? formatSizeRange(sizes) : 'Kurang';
+          const cls = active ? 'keypad-tile-active' : 'keypad-tile-idle';
+          const subCls = active ? 'text-sky-100/90' : 'text-light-on-surface-variant';
+          const indicator = active ? '<span class="mt-1 h-[2.5px] w-5 rounded-full bg-cyan-300"></span>' : '<span class="mt-1 h-[2.5px] w-5 rounded-full bg-transparent"></span>';
+          html += `
+            <button type="button" data-quick-group="${n}" ${disabled ? 'disabled' : ''}
+              class="keypad-tile flex flex-col items-center justify-center pt-2 pb-1.5 px-1 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed ${cls}">
+              <span class="font-display text-[17px] leading-tight font-extrabold tabular-nums">${n}</span>
+              <span class="font-label text-[10px] leading-tight font-semibold mt-0.5 tabular-nums ${subCls}">${sub}</span>
+              ${indicator}
+            </button>`;
+        }
+        dom.quickGroupGrid.innerHTML = html;
+      }
+
+      function renderDistributionBar() {
+        if (!isConfigValid()) {
+          dom.groupDistributionBar.innerHTML = '<span class="text-light-on-surface-variant">Atur jumlah peserta dan kelompok untuk melihat pembagian otomatis.</span>';
+          return;
+        }
+        dom.groupDistributionBar.innerHTML = state.groupSizes
+          .map((sz, i) => `<span class="px-2 py-0.5 rounded-md bg-white/90 border border-blue-900/15 shadow-[0_1px_1px_rgba(7,34,98,0.06)] text-light-on-surface font-label text-[11px] font-semibold tabular-nums">K${i + 1}: ${sz} org</span>`)
+          .join('');
+      }
+
+      function setRekapView(view, skipSave = false) {
+        state.rekapView = view === 'table' ? 'table' : 'cards';
+        const isCards = state.rekapView === 'cards';
+        const started = hasStarted();
+        dom.groupsGrid.classList.toggle('hidden', !started || !isCards);
+        dom.groupsGrid.classList.toggle('grid', started && isCards);
+        dom.groupsTableWrap.classList.toggle('hidden', !started || isCards);
+        dom.tableFilterWrap.classList.toggle('hidden', !started || isCards);
+
+        dom.viewTabBtns.forEach(btn => {
+          const active = btn.getAttribute('data-rekap-view') === state.rekapView;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'view-tab-btn segmented-thumb-active px-3.5 py-1.5 rounded-[7px] font-label text-[12px] font-semibold transition-all cursor-pointer'
+            : 'view-tab-btn segmented-thumb-idle px-3.5 py-1.5 rounded-[7px] font-label text-[12px] font-semibold transition-all cursor-pointer';
+        });
+        if (!skipSave) persistAutoSaveNow();
+      }
+
+      function renderRekap() {
+        const exportGroups = getExportableGroups();
+        const started = exportGroups.length > 0;
+        const assigned = getAssignedCount();
+
+        dom.groupsEmptyState.classList.toggle('hidden', started);
+        dom.copyAllWaBtn.disabled = !started || state.isSpinning;
+        dom.previewPdfBtn.disabled = !started || state.isSpinning;
+        dom.downloadPdfBtn.disabled = !started || state.isSpinning;
+
+        if (!started) {
+          dom.groupsGrid.classList.add('hidden');
+          dom.groupsGrid.classList.remove('grid');
+          dom.groupsTableWrap.classList.add('hidden');
+          dom.tableFilterWrap.classList.add('hidden');
+          dom.rekapSummaryText.textContent = 'Belum ada kelompok terbentuk. Putar roda di atas untuk memulai pembagian.';
+          return;
+        }
+
+        const done = isAllDone();
+        dom.rekapSummaryText.textContent = done
+          ? `Seluruh ${assigned} peserta telah terbagi rapi ke dalam ${exportGroups.length} kelompok.`
+          : `${assigned} dari ${state.allNames.length} peserta sudah masuk ke ${exportGroups.length} kelompok.`;
+
+        // Render grid kartu
+        const colsCls = exportGroups.length >= 5
+          ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5'
+          : exportGroups.length === 4
+            ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+            : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3';
+        dom.groupsGrid.className = `${state.rekapView === 'cards' ? 'grid' : 'hidden'} ${colsCls} gap-4`;
+
+        dom.groupsGrid.innerHTML = exportGroups.map(g => {
+          const accent = GROUP_ACCENTS[(g.number - 1) % GROUP_ACCENTS.length];
+          const complete = g.members.length >= g.quota;
+          const rows = g.members.map((m, idx) => `
+            <li class="flex items-start gap-2 py-1.5 border-b border-light-outline-variant/50 last:border-b-0">
+              <span class="w-5 shrink-0 font-label text-[11px] font-bold text-light-on-surface-variant tabular-nums pt-0.5">${idx + 1}.</span>
+              <div class="min-w-0 flex-1">
+                <span class="block text-[13px] font-medium text-light-on-surface leading-snug break-words">${escapeHtml(m.name)}</span>
+                ${m.npm ? `<span class="block text-[11px] text-light-on-surface-variant tabular-nums">${escapeHtml(m.npm)}</span>` : ''}
+              </div>
+            </li>`).join('');
+          return `
+            <article class="group-result-card rounded-2xl overflow-hidden flex flex-col">
+              <div class="h-1.5 w-full" style="background:${accent}"></div>
+              <div class="panel-toolbar px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <h3 class="font-title text-[14px] font-bold text-light-on-surface">Kelompok ${g.number}</h3>
+                  <span class="font-label text-[11px] font-semibold ${complete ? 'text-success' : 'text-light-primary'} tabular-nums">${g.members.length}/${g.quota} orang</span>
+                </div>
+                <button type="button" data-copy-group="${g.number - 1}"
+                  class="btn-tactile-secondary p-1.5 rounded-lg cursor-pointer"
+                  title="Salin Kelompok ${g.number} untuk WhatsApp">
+                  <svg class="w-3.5 h-3.5 text-light-on-surface-variant" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+              <ol class="px-3.5 py-1.5 flex-1">${rows}</ol>
+            </article>`;
+        }).join('');
+
+        // Perbarui filter dropdown tabel
+        const prevFilter = dom.tableGroupFilter.value;
+        dom.tableGroupFilter.innerHTML = '<option value="all">Semua Kelompok</option>' +
+          exportGroups.map(g => `<option value="${g.number}">Kelompok ${g.number} (${g.members.length})</option>`).join('');
+        dom.tableGroupFilter.value = exportGroups.some(g => String(g.number) === prevFilter) ? prevFilter : 'all';
+
+        renderRekapTable();
+        setRekapView(state.rekapView, true);
+      }
+
+      function renderRekapTable() {
+        const filter = dom.tableGroupFilter.value;
+        const exportGroups = getExportableGroups().filter(g => filter === 'all' || String(g.number) === filter);
+        let rowNum = 0;
+        const rowsHtml = [];
+        for (const g of exportGroups) {
+          const complete = g.members.length >= g.quota;
+          const statusBadge = complete
+            ? '<span class="inline-flex px-2.5 py-0.5 rounded-full bg-success text-on-success font-label text-[11px] font-semibold">Lengkap</span>'
+            : '<span class="inline-flex px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-[11px] font-semibold">Berjalan</span>';
+          for (const m of g.members) {
+            rowNum++;
+            rowsHtml.push(`
+              <tr class="hover:bg-blue-50/70 transition-colors">
+                <td class="px-4 py-2.5 text-center text-light-on-surface-variant tabular-nums">${rowNum}</td>
+                <td class="px-4 py-2.5 text-center font-label font-semibold text-light-primary whitespace-nowrap">Kelompok ${g.number}</td>
+                <td class="px-4 py-2.5 text-left font-medium text-light-on-surface">${escapeHtml(m.name)}</td>
+                <td class="px-4 py-2.5 text-center text-light-on-surface-variant tabular-nums">${m.npm ? escapeHtml(m.npm) : '—'}</td>
+                <td class="px-4 py-2.5 text-center">${statusBadge}</td>
+              </tr>`);
+          }
+        }
+        dom.groupsTableBody.innerHTML = rowsHtml.join('');
+      }
+
+      function updateUI() {
+        const total = state.allNames.length;
+        const npmCount = state.allNames.filter(m => Boolean(m.npm)).length;
+        const assigned = getAssignedCount();
+        const remain = state.remainingNames.length;
+        const pct = total > 0 ? Math.round((assigned / total) * 100) : 0;
+        const valid = isConfigValid();
+        const started = hasStarted();
+        const done = isAllDone();
+        const locked = started || state.isSpinning;
+
+        // KPI
+        dom.kpiTotalCount.textContent = String(total);
+        dom.kpiNpmSub.textContent = `${npmCount} NPM terdeteksi`;
+        dom.kpiGroupCount.textContent = state.groupCount > 0 ? String(state.groupCount) : '—';
+        dom.kpiPerGroupSub.textContent = valid ? `${formatSizeRange(state.groupSizes)}/klp` : 'Atur ulang';
+        dom.kpiProgressPct.textContent = `${pct}%`;
+        if (dom.kpiProgressFill) dom.kpiProgressFill.style.width = `${pct}%`;
+        dom.kpiRemainSub.textContent = `${remain} tersisa`;
+        dom.stageRemainTag.textContent = `${remain} nama di roda`;
+
+        // Badge daftar peserta
+        dom.participantCountBadge.textContent = `${total} Peserta`;
+        dom.npmDetectedBadge.textContent = `${npmCount} NPM`;
+
+        // Kunci input ketika sudah mulai spin
+        dom.namesTextarea.disabled = locked;
+        dom.groupCountInput.disabled = locked;
+        dom.fileUploadInput.disabled = locked;
+        dom.loadSampleBtn.disabled = locked;
+        dom.clearNamesBtn.disabled = locked;
+        dom.configLockNotice.hidden = !started;
+
+        // Pesan validasi
+        if (!valid) {
+          let err = '';
+          if (total === 0) err = 'Daftar peserta masih kosong. Tempel nama atau klik tombol "39 Contoh".';
+          else if (!Number.isInteger(state.groupCount) || state.groupCount < 1) err = 'Jumlah kelompok minimal 1.';
+          else if (state.groupCount > 50) err = 'Jumlah kelompok maksimal 50.';
+          else if (state.groupCount > total) err = `Jumlah kelompok (${state.groupCount}) melebihi jumlah peserta (${total}).`;
+          dom.configErrorBox.textContent = err;
+          dom.configErrorBox.hidden = !err;
+        } else {
+          dom.configErrorBox.hidden = true;
+        }
+
+        // Kontrol header & reset
+        dom.headerResetBtn.disabled = !started || state.isSpinning;
+        dom.mobileResetBtn.disabled = !started || state.isSpinning;
+        dom.openProjectsBtn.disabled = state.isSpinning;
+        dom.modeMenuBtn.disabled = state.isSpinning;
+
+        // Kontrol Mode 1 Roda
+        const canSpin = valid && !done && !state.isSpinning;
+        dom.spinBtn.disabled = !canSpin;
+        dom.centerSpinBtn.disabled = !canSpin;
+        dom.shuffleBtn.disabled = remain < 2 || state.isSpinning;
+        dom.undoBtn.disabled = !started || state.isSpinning;
+        dom.resetBtn.disabled = !started || state.isSpinning;
+
+        if (state.isSpinning && state.mode === 'single') {
+          dom.spinBtnText.textContent = 'SEDANG MEMUTAR...';
+          dom.centerSpinBtn.textContent = '...';
+        } else if (done && state.mode === 'single') {
+          dom.spinBtnText.textContent = `SELESAI (${state.groupCount} KELOMPOK TERBENTUK)`;
+          dom.centerSpinBtn.textContent = 'DONE';
+        } else if (valid) {
+          const nextIdx = state.formedGroups.length;
+          const nextQuota = state.groupSizes[nextIdx] || 0;
+          dom.spinBtnText.textContent = `SPIN KELOMPOK ${nextIdx + 1} (${nextQuota} Orang)`;
+          dom.centerSpinBtn.textContent = 'SPIN';
+        } else {
+          dom.spinBtnText.textContent = 'ATUR PESERTA & KELOMPOK';
+          dom.centerSpinBtn.textContent = 'SPIN';
+        }
+
+        // Kontrol Mode Multi-Roda
+        const totalRounds = valid && state.groupSizes.length ? Math.max(...state.groupSizes) : 0;
+        const curRound = Math.min(totalRounds, state.roundHistory.length + (done ? 0 : 1));
+        dom.multiRoundBadge.textContent = valid
+          ? (done ? `Selesai (${totalRounds} Babak)` : `Babak ${curRound} dari ${totalRounds}`)
+          : 'Menunggu konfigurasi valid';
+        dom.multiSpinBtn.disabled = !canSpin;
+        dom.multiShuffleBtn.disabled = remain < 2 || state.isSpinning;
+        dom.multiUndoBtn.disabled = !started || state.isSpinning;
+        dom.multiResetBtn.disabled = !started || state.isSpinning;
+
+        if (state.isSpinning && state.mode === 'multi') {
+          dom.multiSpinBtnText.textContent = 'MEMUTAR SEMUA RODA...';
+        } else if (done && state.mode === 'multi') {
+          dom.multiSpinBtnText.textContent = `SEMUA ${totalRounds} BABAK SELESAI`;
+        } else if (valid) {
+          const activeCount = state.groupSizes.filter((q, i) => ((state.formedGroups[i] || []).length < q)).length;
+          dom.multiSpinBtnText.textContent = `PUTAR ${activeCount} RODA (BABAK ${state.roundHistory.length + 1})`;
+        } else {
+          dom.multiSpinBtnText.textContent = 'ATUR PESERTA & KELOMPOK';
+        }
+
+        if (state.mode === 'multi') {
+          updateMultiSlotLabels();
+        }
+
+        renderQuickGroupButtons();
+        renderDistributionBar();
+        renderRekap();
+      }
+
+      // =========================================================================
+      // 10. MODAL HASIL & KONFIRMASI
+      // =========================================================================
+      function openSingleResultModal(groupNumber, members) {
+        dom.resultModalBadge.textContent = `Kelompok ${groupNumber} dari ${state.groupSizes.length}`;
+        dom.resultModalTitle.textContent = `Kelompok ${groupNumber} Terbentuk!`;
+        dom.resultModalSubtitle.textContent = `${members.length} anggota terpilih secara acak`;
+        dom.resultModalBody.innerHTML = members.map((m, idx) => `
+          <div class="flex items-center gap-3 px-3.5 py-2.5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm">
+            <span class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-[12px] font-bold flex items-center justify-center shrink-0 tabular-nums">${idx + 1}</span>
+            <div class="min-w-0 flex-1">
+              <div class="font-title text-[14px] font-semibold text-light-on-surface break-words">${escapeHtml(m.name)}</div>
+              ${m.npm ? `<div class="text-[12px] text-light-on-surface-variant tabular-nums">${escapeHtml(m.npm)}</div>` : ''}
+            </div>
+          </div>`).join('');
+
+        state.lastResultCopyText = formatGroupForWhatsApp(groupNumber, members);
+        dom.resultPrimaryBtn.textContent = isAllDone() ? 'Lihat Rekap Lengkap' : `Lanjut ke Kelompok ${groupNumber + 1}`;
+        dom.resultModal.classList.remove('hidden');
+        dom.resultModal.classList.add('flex');
+      }
+
+      function openMultiResultModal(roundNumber, totalRounds, entries) {
+        dom.resultModalBadge.textContent = `Mode Multi-Roda • Anti-Kembar`;
+        dom.resultModalTitle.textContent = `Hasil Babak ${roundNumber} dari ${totalRounds}`;
+        dom.resultModalSubtitle.textContent = `${entries.length} nama berbeda berhasil dibagikan serentak`;
+        dom.resultModalBody.innerHTML = entries.map(e => `
+          <div class="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl bg-light-surface border border-light-outline-variant shadow-sm">
+            <div class="min-w-0">
+              <span class="inline-block font-label text-[11px] font-bold text-light-primary">Kelompok ${e.groupIndex + 1}</span>
+              <div class="font-title text-[14px] font-semibold text-light-on-surface break-words">${escapeHtml(e.member.name)}</div>
+              ${e.member.npm ? `<div class="text-[12px] text-light-on-surface-variant tabular-nums">${escapeHtml(e.member.npm)}</div>` : ''}
+            </div>
+            <span class="shrink-0 px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-[11px] font-bold tabular-nums">
+              ${(state.formedGroups[e.groupIndex] || []).length}/${state.groupSizes[e.groupIndex]}
+            </span>
+          </div>`).join('');
+
+        const lines = [`*Hasil Babak ${roundNumber}/${totalRounds}*`].concat(
+          entries.map(e => `• *Kelompok ${e.groupIndex + 1}* — ${e.member.npm ? `${e.member.name} : ${e.member.npm}` : e.member.name}`)
+        );
+        state.lastResultCopyText = lines.join('\n');
+        dom.resultPrimaryBtn.textContent = isAllDone() ? 'Lihat Rekap Lengkap' : `Lanjut ke Babak ${roundNumber + 1}`;
+        dom.resultModal.classList.remove('hidden');
+        dom.resultModal.classList.add('flex');
+      }
+
+      function closeResultModal(scrollToRekap = false) {
+        const wasOpen = !dom.resultModal.classList.contains('hidden');
+        dom.resultModal.classList.add('hidden');
+        dom.resultModal.classList.remove('flex');
+        if (wasOpen && state.mode === 'multi' && state.multiDisplayPool && !state.isSpinning) {
+          state.multiDisplayPool = null;
+          invalidateDiskCaches();
+          drawAllMultiWheels();
+        }
+        if (scrollToRekap && isAllDone()) {
+          document.getElementById('rekap-data').scrollIntoView({ behavior: 'smooth' });
+        }
+      }
+
+      function openConfirm(title, message, onOk) {
+        dom.confirmTitle.textContent = title;
+        dom.confirmMessage.textContent = message;
+        state.confirmCallback = onOk;
+        dom.confirmModal.classList.remove('hidden');
+        dom.confirmModal.classList.add('flex');
+      }
+
+      function closeConfirm() {
+        state.confirmCallback = null;
+        dom.confirmModal.classList.add('hidden');
+        dom.confirmModal.classList.remove('flex');
+      }
+
+      // =========================================================================
+      // 11. FORMAT WHATSAPP & EKSPOR PDF A4 RESMI (TIMES NEW ROMAN 12 PT, B&W)
+      // =========================================================================
+      function getDocumentMeta() {
+        const exportGroups = getExportableGroups();
+        const title = dom.pdfTitleInput.value.trim() || 'Data Kelompok';
+        const className = dom.pdfClassInput.value.trim();
+        const course = dom.pdfCourseInput.value.trim();
+        const totalParticipants = exportGroups.reduce((sum, g) => sum + g.members.length, 0);
+        const totalGroups = exportGroups.length;
+        return { title, className, course, totalParticipants, totalGroups, exportGroups };
+      }
+
+      function formatGroupForWhatsApp(groupNumber, members) {
+        const lines = [`*Kelompok ${groupNumber} (${members.length} Orang)*`];
+        members.forEach((m, i) => {
+          lines.push(m.npm ? `${i + 1}. ${m.name} : ${m.npm}` : `${i + 1}. ${m.name}`);
+        });
+        return lines.join('\n');
+      }
+
+      function copyAllGroups() {
+        const meta = getDocumentMeta();
+        if (!meta.exportGroups.length) return;
+        const header = [`*${meta.title}*`];
+        if (meta.className) header.push(`Kelas / Divisi : ${meta.className}`);
+        if (meta.course) header.push(`Mata Kuliah : ${meta.course}`);
+        header.push(`Total : ${meta.totalParticipants} Orang (${meta.totalGroups} Kelompok)`);
+        const body = meta.exportGroups.map(g => formatGroupForWhatsApp(g.number, g.members));
+        copyTextToClipboard(`${header.join('\n')}\n\n${body.join('\n\n')}`, 'Seluruh rekap kelompok disalin untuk WhatsApp!');
+      }
+
+      function copyTextToClipboard(text, successMsg) {
+        let copied = false;
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '-9999px';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          copied = document.execCommand('copy');
+          ta.remove();
+        } catch (_) {
+          copied = false;
+        }
+
+        if (copied) {
+          showToast(successMsg, 'success');
+          return;
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg, 'success'))
+            .catch(() => showToast('Gagal menyalin teks ke clipboard.', 'error'));
+        } else {
+          showToast('Gagal menyalin teks ke clipboard.', 'error');
+        }
+      }
+      /**
+       * Menghitung metrik tata letak dokumen A4 portrait (210 x 297 mm).
+       * Pada mode 1 halaman (default), mempertahankan font Times New Roman 12 pt
+       * selama masih muat secara fisik di 1 lembar, dan otomatis menyeimbangkan
+       * margin, tinggi baris, serta jarak antar kelompok.
+       */
+      function calculateFormalLayout(meta, measureLinesFn) {
+        const ptToMm = 0.352778;
+        const pageH = 297;
+        const safeTitle = toPdfSafeText(meta.title).toUpperCase() || 'DATA KELOMPOK';
+        const defaultMeasure = (text, maxWmm, fontPt) => {
+          const str = String(text || '');
+          if (!str) return 1;
+          const avgCharMm = fontPt * ptToMm * 0.455;
+          const charsPerLine = Math.max(8, Math.floor(maxWmm / avgCharMm));
+          return Math.max(1, Math.ceil(str.length / charsPerLine));
+        };
+        const countLines = measureLinesFn || defaultMeasure;
+
+        if (!state.pdfFitSinglePage) {
+          const marginX = 20;
+          const colNo = 14;
+          const colName = 104;
+          const colNpm = 52;
+          return {
+            singlePage: false,
+            fontPt: 12,
+            marginX,
+            marginY: 16,
+            contentW: colNo + colName + colNpm,
+            colNo,
+            colName,
+            colNpm,
+            lineH: 5.3,
+            rowPadY: 1.5,
+            headerH: 8.0,
+            headingH: 6.4,
+            groupGap: 5.6,
+            titleGap: 3.0,
+            metaGap: 3.6,
+            metaLineH: 5.7
+          };
+        }
+
+        const marginX = 14;
+        const colNo = 13;
+        const colName = 117;
+        const colNpm = 52;
+        const contentW = colNo + colName + colNpm; // 182 mm
+        const padH = 4.4;
+        const gCount = meta.exportGroups.length;
+
+        function evalAt(fontPt, looseness) {
+          const em = fontPt * ptToMm;
+          const lineH = em * (0.93 + looseness * 0.28);
+          const rowPadY = em * (0.045 + looseness * 0.34);
+          const headerH = em * (1.12 + looseness * 0.72);
+          const headingH = em * (1.02 + looseness * 0.48);
+          const groupGap = em * (0.28 + looseness * 0.96);
+          const titleGap = 1.6 + looseness * 2.2;
+          const metaGap = 1.8 + looseness * 2.8;
+          const metaLineH = em * (1.08 + looseness * 0.24);
+          const marginY = 7.5 + looseness * 8.5;
+
+          const titleLines = countLines(safeTitle, contentW, fontPt);
+          const titleBlockH = titleLines * (em * 1.15) + 1.8 + titleGap;
+          const metaBlockH = 2 * metaLineH + metaGap;
+
+          let tablesH = 0;
+          for (const g of meta.exportGroups) {
+            tablesH += headingH + headerH;
+            for (const m of g.members) {
+              const nl = countLines(toPdfSafeText(m.name) || '-', colName - padH, fontPt);
+              const npml = m.npm ? countLines(toPdfSafeText(m.npm), colNpm - padH, fontPt) : 1;
+              const maxL = Math.max(1, nl, npml);
+              tablesH += maxL * lineH + rowPadY * 2 + 0.16;
+            }
+          }
+          if (gCount > 1) tablesH += (gCount - 1) * groupGap;
+
+          const neededH = titleBlockH + metaBlockH + tablesH;
+          const availH = pageH - marginY * 2 - 1.2;
+          return {
+            fit: neededH <= availH,
+            singlePage: true,
+            fontPt,
+            marginX,
+            marginY,
+            contentW,
+            colNo,
+            colName,
+            colNpm,
+            lineH,
+            rowPadY,
+            headerH,
+            headingH,
+            groupGap,
+            titleGap,
+            metaGap,
+            metaLineH
+          };
+        }
+
+        function maximizeLooseness(fontPt, maxLooseness) {
+          let lo = 0;
+          let hi = maxLooseness;
+          let best = evalAt(fontPt, 0);
+          for (let i = 0; i < 24; i++) {
+            const mid = (lo + hi) / 2;
+            const res = evalAt(fontPt, mid);
+            if (res.fit) {
+              best = res;
+              lo = mid;
+            } else {
+              hi = mid;
+            }
+          }
+          return best;
+        }
+
+        // Prioritas utama: tetap tepat 12 pt Microsoft Times New Roman
+        if (evalAt(12, 0).fit) {
+          return maximizeLooseness(12, 1.0);
+        }
+
+        // Hanya perkecil bertahap bila jumlah baris secara fisik melebihi 1 halaman A4 pada 12 pt
+        for (let pt = 11.75; pt >= 6.75; pt -= 0.25) {
+          if (evalAt(pt, 0).fit) {
+            return maximizeLooseness(pt, 0.25);
+          }
+        }
+        return evalAt(6.5, 0);
+      }
+
+      function getFormalMetaPairs(meta) {
+        if (meta.className) {
+          return [
+            { lLabel: 'Kelas / Divisi', lVal: meta.className, rLabel: 'Jumlah Kelompok', rVal: `${meta.totalGroups} Kelompok` },
+            { lLabel: 'Mata Kuliah', lVal: meta.course, rLabel: 'Total Peserta', rVal: `${meta.totalParticipants} Orang` }
+          ];
+        }
+        return [
+          { lLabel: 'Mata Kuliah', lVal: meta.course, rLabel: 'Jumlah Kelompok', rVal: `${meta.totalGroups} Kelompok` },
+          { lLabel: 'Total Peserta', lVal: `${meta.totalParticipants} Orang`, rLabel: '', rVal: '' }
+        ];
+      }
+
+      function buildFormalDocumentHtml(layoutOverride) {
+        const meta = getDocumentMeta();
+        const layout = layoutOverride || calculateFormalLayout(meta);
+        const pairs = getFormalMetaPairs(meta);
+
+        const cssVars = [
+          `--pdf-font-pt:${layout.fontPt}pt`,
+          `--pdf-pad-y:${layout.marginY.toFixed(2)}mm`,
+          `--pdf-pad-x:${layout.marginX.toFixed(2)}mm`,
+          `--pdf-line-h:${layout.lineH.toFixed(2)}mm`,
+          `--pdf-row-pad-y:${layout.rowPadY.toFixed(2)}mm`,
+          `--pdf-head-h:${layout.headerH.toFixed(2)}mm`,
+          `--pdf-heading-h:${layout.headingH.toFixed(2)}mm`,
+          `--pdf-group-gap:${layout.groupGap.toFixed(2)}mm`,
+          `--pdf-title-gap:${layout.titleGap.toFixed(2)}mm`,
+          `--pdf-meta-gap:${layout.metaGap.toFixed(2)}mm`,
+          `--pdf-col-no:${layout.colNo}mm`,
+          `--pdf-col-name:${layout.colName}mm`,
+          `--pdf-col-npm:${layout.colNpm}mm`
+        ].join(';');
+
+        const metaRowsHtml = pairs.map(p => `
+          <tr>
+            <td class="formal-meta-label-l">${escapeHtml(p.lLabel)}</td>
+            <td class="formal-meta-colon">:</td>
+            <td class="formal-meta-val-l">${p.lVal ? escapeHtml(p.lVal) : '&nbsp;'}</td>
+            <td class="formal-meta-label-r">${p.rLabel ? escapeHtml(p.rLabel) : '&nbsp;'}</td>
+            <td class="formal-meta-colon">${p.rLabel ? ':' : '&nbsp;'}</td>
+            <td class="formal-meta-val-r">${p.rVal ? escapeHtml(p.rVal) : '&nbsp;'}</td>
+          </tr>`).join('');
+
+        const blocks = meta.exportGroups.map(g => {
+          const rows = g.members.map((m, idx) => `
+            <tr>
+              <td class="formal-col-no">${idx + 1}</td>
+              <td class="formal-col-name">${escapeHtml(m.name)}</td>
+              <td class="formal-col-npm">${escapeHtml(m.npm)}</td>
+            </tr>`).join('');
+          return `
+            <div class="formal-group-block">
+              <div class="formal-group-heading">Kelompok ${g.number} (${g.members.length} Orang)</div>
+              <table class="formal-data-table">
+                <thead>
+                  <tr>
+                    <th class="formal-col-no">No.</th>
+                    <th class="formal-col-name">Nama</th>
+                    <th class="formal-col-npm">NPM</th>
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>`;
+        }).join('');
+
+        return {
+          layout,
+          html: `
+            <div class="formal-a4-sheet ${layout.singlePage ? 'is-single-page' : ''}" style="${cssVars}">
+              <div class="formal-a4-inner">
+                <div class="formal-doc-title">${escapeHtml(meta.title)}</div>
+                <table class="formal-meta-grid">
+                  <tbody>${metaRowsHtml}</tbody>
+                </table>
+                ${blocks}
+              </div>
+            </div>`
+        };
+      }
+
+      // Penyesuaian mikro terhadap perbedaan metrik font OS agar pratinjau & cetak pas 1 lembar A4
+      function tightenRenderedSinglePage(containerEl) {
+        if (!state.pdfFitSinglePage || !containerEl) return;
+        const sheet = containerEl.querySelector('.formal-a4-sheet');
+        const inner = containerEl.querySelector('.formal-a4-inner');
+        if (!sheet || !inner) return;
+        inner.style.transform = 'none';
+        const cs = window.getComputedStyle(sheet);
+        const padTop = parseFloat(cs.paddingTop) || 0;
+        const padBottom = parseFloat(cs.paddingBottom) || 0;
+        const availH = sheet.clientHeight - padTop - padBottom - 1;
+        if (availH <= 0) return;
+
+        if (inner.scrollHeight > availH) {
+          const ratio = Math.max(0.55, availH / inner.scrollHeight);
+          inner.style.transform = `scale(${ratio.toFixed(4)})`;
+        }
+      }
+
+      function updatePreviewScale() {
+        if (dom.previewModal.classList.contains('hidden')) return;
+        const sheet = dom.previewPaperMount.querySelector('.formal-a4-sheet');
+        if (!sheet) return;
+        dom.previewPaperMount.style.transform = 'scale(1)';
+        tightenRenderedSinglePage(dom.previewPaperMount);
+        const rawW = sheet.offsetWidth || 794;
+        const rawH = sheet.offsetHeight || 1123;
+        const availW = Math.max(240, dom.previewScrollArea.clientWidth - 28);
+        const scale = state.previewFitMode ? Math.min(1, availW / rawW) : 1;
+        dom.previewPaperMount.style.transform = `scale(${scale})`;
+        dom.previewPaperScaler.style.width = `${Math.ceil(rawW * scale)}px`;
+        dom.previewPaperScaler.style.height = `${Math.ceil(rawH * scale)}px`;
+        dom.togglePreviewZoomBtn.textContent = state.previewFitMode ? 'Zoom 100%' : 'Pas Layar';
+      }
+
+      function renderPreviewDocument() {
+        const built = buildFormalDocumentHtml();
+        dom.previewPaperMount.innerHTML = built.html;
+        dom.printArea.innerHTML = built.html;
+        const meta = getDocumentMeta();
+        const fontLabel = built.layout.fontPt === 12
+          ? 'Times New Roman 12 pt'
+          : `Times New Roman ${built.layout.fontPt} pt (auto-fit 1 hal.)`;
+        const pageLabel = state.pdfFitSinglePage ? '1 Halaman A4' : 'Multi-Halaman A4';
+        dom.previewPageInfo.textContent = `${pageLabel} • ${meta.totalGroups} kelompok (${meta.totalParticipants} peserta) • ${fontLabel} • Hitam-Putih`;
+        dom.toggleSinglePageBtn.textContent = state.pdfFitSinglePage ? '1 Halaman: Aktif' : 'Multi-Halaman';
+        requestAnimationFrame(updatePreviewScale);
+      }
+
+      function openPreviewModal() {
+        if (!hasStarted()) return;
+        state.previewFitMode = true;
+        dom.previewModal.classList.remove('hidden');
+        dom.previewModal.classList.add('flex');
+        renderPreviewDocument();
+      }
+
+      function closePreviewModal() {
+        dom.previewModal.classList.add('hidden');
+        dom.previewModal.classList.remove('flex');
+      }
+
+      function loadScriptOnce(url) {
+        return new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = url;
+          s.async = true;
+          s.onload = resolve;
+          s.onerror = reject;
+          document.head.appendChild(s);
+        });
+      }
+
+      async function getJsPdfConstructor() {
+        if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
+        const cdns = [
+          'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',
+          'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',
+          'https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js'
+        ];
+        for (const url of cdns) {
+          try {
+            await loadScriptOnce(url);
+            if (window.jspdf && window.jspdf.jsPDF) return window.jspdf.jsPDF;
+          } catch (_) {}
+        }
+        throw new Error('Library PDF gagal dimuat.');
+      }
+
+      async function generatePdfDocument() {
+        const jsPDF = await getJsPdfConstructor();
+        const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
+        const meta = getDocumentMeta();
+        const safeTitle = toPdfSafeText(meta.title).toUpperCase() || 'DATA KELOMPOK';
+
+        const measureWithJsPdf = (text, maxW, fontPt) => {
+          doc.setFont('times', 'normal');
+          doc.setFontSize(fontPt);
+          const lines = doc.splitTextToSize(String(text || ''), Math.max(8, maxW));
+          return Math.max(1, lines.length);
+        };
+        const layout = calculateFormalLayout(meta, measureWithJsPdf);
+
+        const pageW = doc.internal.pageSize.getWidth();   // 210 mm
+        const pageH = doc.internal.pageSize.getHeight();  // 297 mm
+        const marginL = layout.marginX;
+        const marginR = layout.marginX;
+        const marginT = layout.marginY;
+        const marginB = layout.marginY;
+        const contentW = pageW - marginL - marginR;
+        const bottomY = pageH - marginB;
+        const usableH = bottomY - marginT;
+
+        const colNo = layout.colNo;
+        const colName = contentW - layout.colNo - layout.colNpm;
+        const colNpm = layout.colNpm;
+        const xNo = marginL;
+        const xName = xNo + colNo;
+        const xNpm = xName + colName;
+
+        const fontPt = layout.fontPt;
+        const lineH = layout.lineH;
+        const padV = layout.rowPadY;
+        const padH = 2.2;
+        const headerRowH = layout.headerH;
+        const headingH = layout.headingH;
+        const em = fontPt * 0.352778;
+
+        doc.setTextColor(0, 0, 0);
+        doc.setDrawColor(0, 0, 0);
+        doc.setFont('times', 'bold');
+        doc.setFontSize(fontPt);
+
+        let y = marginT;
+
+        // Judul resmi rata tengah + garis ganda khas laporan ilmiah
+        const titleLines = doc.splitTextToSize(safeTitle, contentW);
+        const titleStep = em * 1.15;
+        titleLines.forEach(tl => {
+          doc.text(tl, pageW / 2, y + titleStep * 0.55, { align: 'center', baseline: 'middle' });
+          y += titleStep;
+        });
+        doc.setLineWidth(0.5);
+        doc.line(marginL, y + 0.5, pageW - marginR, y + 0.5);
+        doc.setLineWidth(0.18);
+        doc.line(marginL, y + 1.25, pageW - marginR, y + 1.25);
+        y += 1.8 + layout.titleGap;
+
+        // Identitas dokumen sejajar 2 sisi yang presisi & ringkas
+        doc.setFont('times', 'normal');
+        doc.setFontSize(fontPt);
+        const pairs = getFormalMetaPairs(meta);
+        const lLabelX = marginL;
+        const lColonX = marginL + 29;
+        const lValX = marginL + 32.5;
+        const rLabelX = marginL + contentW - 64;
+        const rColonX = marginL + contentW - 30;
+        const rValX = marginL + contentW - 26.5;
+
+        for (const p of pairs) {
+          const midY = y + layout.metaLineH * 0.5;
+          doc.text(toPdfSafeText(p.lLabel), lLabelX, midY, { baseline: 'middle' });
+          doc.text(':', lColonX, midY, { baseline: 'middle' });
+          if (p.lVal) {
+            const clipped = doc.splitTextToSize(toPdfSafeText(p.lVal), rLabelX - lValX - 3)[0] || '';
+            doc.text(clipped, lValX, midY, { baseline: 'middle' });
+          }
+          if (p.rLabel) {
+            doc.text(toPdfSafeText(p.rLabel), rLabelX, midY, { baseline: 'middle' });
+            doc.text(':', rColonX, midY, { baseline: 'middle' });
+            doc.text(toPdfSafeText(p.rVal), rValX, midY, { baseline: 'middle' });
+          }
+          y += layout.metaLineH;
+        }
+        y += layout.metaGap;
+
+        function drawTableHeader(topY) {
+          doc.setFont('times', 'bold');
+          doc.setFontSize(fontPt);
+          doc.setLineWidth(0.3);
+          doc.rect(xNo, topY, colNo, headerRowH, 'S');
+          doc.rect(xName, topY, colName, headerRowH, 'S');
+          doc.rect(xNpm, topY, colNpm, headerRowH, 'S');
+          const midY = topY + headerRowH / 2;
+          // Semua judul kolom tepat di tengah secara horizontal & vertikal
+          doc.text('No.', xNo + colNo / 2, midY, { align: 'center', baseline: 'middle' });
+          doc.text('Nama', xName + colName / 2, midY, { align: 'center', baseline: 'middle' });
+          doc.text('NPM', xNpm + colNpm / 2, midY, { align: 'center', baseline: 'middle' });
+          return topY + headerRowH;
+        }
+
+        // Tabel terpisah per kelompok
+        for (const group of meta.exportGroups) {
+          doc.setFont('times', 'normal');
+          doc.setFontSize(fontPt);
+          const measuredRows = group.members.map((m, idx) => {
+            const nameLines = doc.splitTextToSize(toPdfSafeText(m.name) || '-', colName - padH * 2);
+            const npmLines = m.npm ? doc.splitTextToSize(toPdfSafeText(m.npm), colNpm - padH * 2) : [''];
+            const maxLines = Math.max(1, nameLines.length, npmLines.length);
+            const rowH = maxLines * lineH + padV * 2;
+            return { no: String(idx + 1), nameLines, npmLines, rowH };
+          });
+
+          if (!layout.singlePage) {
+            const totalBlockH = headingH + headerRowH + measuredRows.reduce((s, r) => s + r.rowH, 0);
+            if (y + totalBlockH > bottomY && y > marginT + 4 && totalBlockH <= usableH) {
+              doc.addPage();
+              y = marginT;
+            } else if (y + headingH + headerRowH + (measuredRows[0]?.rowH || 6) > bottomY) {
+              doc.addPage();
+              y = marginT;
+            }
+          }
+
+          doc.setFont('times', 'bold');
+          doc.setFontSize(fontPt);
+          doc.text(`Kelompok ${group.number} (${group.members.length} Orang)`, marginL, y + headingH - em * 0.28, { baseline: 'alphabetic' });
+          y += headingH;
+          y = drawTableHeader(y);
+
+          doc.setFont('times', 'normal');
+          doc.setFontSize(fontPt);
+          doc.setLineWidth(0.24);
+
+          for (const row of measuredRows) {
+            if (!layout.singlePage && y + row.rowH > bottomY) {
+              doc.addPage();
+              y = marginT;
+              y = drawTableHeader(y);
+              doc.setFont('times', 'normal');
+              doc.setFontSize(fontPt);
+              doc.setLineWidth(0.24);
+            }
+            doc.rect(xNo, y, colNo, row.rowH, 'S');
+            doc.rect(xName, y, colName, row.rowH, 'S');
+            doc.rect(xNpm, y, colNpm, row.rowH, 'S');
+
+            const centerY = y + row.rowH / 2;
+            doc.text(row.no, xNo + colNo / 2, centerY, { align: 'center', baseline: 'middle' });
+
+            const nameStartY = centerY - ((row.nameLines.length - 1) * lineH) / 2;
+            row.nameLines.forEach((ln, li) => {
+              doc.text(ln, xName + padH, nameStartY + li * lineH, { baseline: 'middle' });
+            });
+
+            const npmStartY = centerY - ((row.npmLines.length - 1) * lineH) / 2;
+            row.npmLines.forEach((ln, li) => {
+              if (ln) doc.text(ln, xNpm + colNpm / 2, npmStartY + li * lineH, { align: 'center', baseline: 'middle' });
+            });
+
+            y += row.rowH;
+          }
+          y += layout.groupGap;
+        }
+
+        // Nomor halaman hanya tampil pada mode multi-halaman
+        const totalPages = doc.getNumberOfPages();
+        if (!layout.singlePage && totalPages > 1) {
+          doc.setFont('times', 'normal');
+          doc.setFontSize(fontPt);
+          doc.setTextColor(0, 0, 0);
+          for (let p = 1; p <= totalPages; p++) {
+            doc.setPage(p);
+            doc.text(`Halaman ${p} dari ${totalPages}`, pageW / 2, pageH - 9, { align: 'center' });
+          }
+        }
+
+        const safeFileName = safeTitle
+          .replace(/[^a-zA-Z0-9\s-_]/g, '')
+          .trim()
+          .replace(/\s+/g, '_') || 'Data_Kelompok';
+        return { doc, fileName: `${safeFileName}.pdf` };
+      }
+
+      async function handlePdfAction(openInTab = false) {
+        if (!hasStarted()) return;
+        const prevText = dom.downloadPdfLabel.textContent;
+        dom.downloadPdfLabel.textContent = 'Menyiapkan...';
+        dom.downloadPdfBtn.disabled = true;
+        dom.previewDownloadPdfBtn.disabled = true;
+        try {
+          const { doc, fileName } = await generatePdfDocument();
+          const blob = doc.output('blob');
+          if (state.lastPdfBlobUrl) URL.revokeObjectURL(state.lastPdfBlobUrl);
+          const url = URL.createObjectURL(blob);
+          state.lastPdfBlobUrl = url;
+
+          if (openInTab) {
+            const win = window.open(url, '_blank', 'noopener');
+            if (!win) {
+              showToast('Pop-up diblokir browser. Coba klik "Unduh PDF" atau "Cetak / Save PDF".', 'warning');
+            }
+          } else {
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = fileName;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(() => link.remove(), 800);
+            showToast(`PDF "${fileName}" mulai diunduh.`, 'success');
+          }
+        } catch (_) {
+          showToast('Tidak dapat memuat pembuat PDF. Gunakan Pratinjau A4 → Cetak / Save PDF.', 'warning');
+          openPreviewModal();
+        } finally {
+          dom.downloadPdfLabel.textContent = prevText;
+          dom.downloadPdfBtn.disabled = !hasStarted() || state.isSpinning;
+          dom.previewDownloadPdfBtn.disabled = false;
+        }
+      }
+
+      function handlePrintFormal() {
+        if (!hasStarted()) return;
+        const built = buildFormalDocumentHtml();
+        dom.printArea.innerHTML = built.html;
+        // Ukur sementara di luar layar agar micro-fit tetap berlaku bila cetak dipanggil langsung
+        const prevDisplay = dom.printArea.style.display;
+        const prevPos = dom.printArea.style.position;
+        const prevLeft = dom.printArea.style.left;
+        dom.printArea.style.display = 'block';
+        dom.printArea.style.position = 'fixed';
+        dom.printArea.style.left = '-9999px';
+        tightenRenderedSinglePage(dom.printArea);
+        dom.printArea.style.display = prevDisplay;
+        dom.printArea.style.position = prevPos;
+        dom.printArea.style.left = prevLeft;
+        window.print();
+      }
+
+      // =========================================================================
+      // 12. SIMPAN OTOMATIS & MANAJEMEN PROJECT (localStorage + JSON BACKUP)
+      // =========================================================================
+      function safeStorageGet(key) {
+        try { return window.localStorage.getItem(key); } catch (_) { return null; }
+      }
+
+      function safeStorageSet(key, value) {
+        try { window.localStorage.setItem(key, value); return true; } catch (_) { return false; }
+      }
+
+      function generateProjectId() {
+        return `proj_${Date.now()}_${Math.floor(secureRandom() * 1e6)}`;
+      }
+
+      function sanitizeMember(item) {
+        if (!item || typeof item !== 'object') return null;
+        const name = String(item.name || '').trim();
+        if (!name) return null;
+        return { name, npm: String(item.npm || '').trim() };
+      }
+
+      function sanitizeMembersArray(arr) {
+        return Array.isArray(arr) ? arr.map(sanitizeMember).filter(Boolean) : [];
+      }
+
+      function sanitizeSnapshot(raw) {
+        if (!raw || typeof raw !== 'object') return null;
+        const mode = raw.mode === 'multi' ? 'multi' : 'single';
+        const rekapView = raw.rekapView === 'table' ? 'table' : 'cards';
+        const allNames = sanitizeMembersArray(raw.allNames);
+        const rawNamesText = typeof raw.rawNamesText === 'string'
+          ? raw.rawNamesText
+          : allNames.map(formatEntryForTextarea).join('\n');
+        const parsedCount = parseInt(raw.groupCount, 10);
+        const groupCount = Number.isFinite(parsedCount) && parsedCount >= 1 ? Math.min(50, parsedCount) : 5;
+        const formedGroups = Array.isArray(raw.formedGroups) ? raw.formedGroups.map(sanitizeMembersArray) : [];
+        const started = formedGroups.some(g => g.length > 0);
+        const remainingNames = started ? sanitizeMembersArray(raw.remainingNames) : allNames.slice();
+        const validSizes = Array.isArray(raw.groupSizes) && raw.groupSizes.length === groupCount &&
+          raw.groupSizes.every(n => Number.isInteger(n) && n >= 0);
+        const groupSizes = validSizes
+          ? raw.groupSizes.slice()
+          : (allNames.length >= groupCount ? computeGroupSizes(allNames.length, groupCount) : []);
+        const roundHistory = Array.isArray(raw.roundHistory)
+          ? raw.roundHistory
+              .filter(Array.isArray)
+              .map(r => r.map(e => {
+                const member = sanitizeMember(e && e.member);
+                const groupIndex = parseInt(e && e.groupIndex, 10);
+                return member && Number.isInteger(groupIndex) && groupIndex >= 0 ? { groupIndex, member } : null;
+              }).filter(Boolean))
+              .filter(r => r.length > 0)
+          : [];
+        const spinDuration = [2200, 4000, 6000].includes(raw.spinDuration) ? raw.spinDuration : 4000;
+
+        return {
+          version: 1,
+          mode,
+          rekapView,
+          rawNamesText,
+          allNames,
+          remainingNames,
+          groupCount,
+          groupSizes,
+          formedGroups: started ? formedGroups : [],
+          roundHistory: mode === 'multi' && started ? roundHistory : [],
+          pdfTitle: typeof raw.pdfTitle === 'string' ? raw.pdfTitle : 'Data Kelompok',
+          pdfClass: typeof raw.pdfClass === 'string' ? raw.pdfClass : '',
+          pdfCourse: typeof raw.pdfCourse === 'string' ? raw.pdfCourse : '',
+          spinDuration,
+          soundEnabled: raw.soundEnabled !== false
+        };
+      }
+
+      function formatSavedTime(iso) {
+        if (!iso) return 'Baru saja';
+        try {
+          const dt = new Date(iso);
+          if (Number.isNaN(dt.getTime())) return 'Baru saja';
+          return dt.toLocaleString('id-ID', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+        } catch (_) {
+          return 'Tersimpan';
+        }
+      }
+
+      function loadSavedProjectsFromStorage() {
+        const raw = safeStorageGet(PROJECTS_KEY);
+        if (!raw) return [];
+        try {
+          const parsed = JSON.parse(raw);
+          if (!Array.isArray(parsed)) return [];
+          return parsed.map(item => {
+            const data = sanitizeSnapshot(item && item.data);
+            const name = String((item && item.name) || '').trim();
+            const id = String((item && item.id) || '').trim();
+            return data && name && id ? { id, name, updatedAt: item.updatedAt || new Date().toISOString(), data } : null;
+          }).filter(Boolean);
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function persistSavedProjects() {
+        return safeStorageSet(PROJECTS_KEY, JSON.stringify(state.savedProjects));
+      }
+
+      function getActiveProject() {
+        return state.activeProjectId ? (state.savedProjects.find(p => p.id === state.activeProjectId) || null) : null;
+      }
+
+      function serializeCurrentState() {
+        return {
+          version: 1,
+          mode: state.mode,
+          rekapView: state.rekapView,
+          rawNamesText: dom.namesTextarea.value,
+          allNames: state.allNames.map(m => ({ name: m.name, npm: m.npm })),
+          remainingNames: state.remainingNames.map(m => ({ name: m.name, npm: m.npm })),
+          groupCount: state.groupCount,
+          groupSizes: state.groupSizes.slice(),
+          formedGroups: state.formedGroups.map(g => (g || []).map(m => ({ name: m.name, npm: m.npm }))),
+          roundHistory: state.roundHistory.map(r => r.map(e => ({ groupIndex: e.groupIndex, member: { name: e.member.name, npm: e.member.npm } }))),
+          pdfTitle: dom.pdfTitleInput.value,
+          pdfClass: dom.pdfClassInput.value,
+          pdfCourse: dom.pdfCourseInput.value,
+          spinDuration: state.spinDuration,
+          soundEnabled: state.soundEnabled
+        };
+      }
+
+      function updateProjectBanner(statusText) {
+        const active = getActiveProject();
+        const count = state.savedProjects.length;
+        dom.projectCountPill.textContent = String(count);
+        dom.projectCountPill.classList.toggle('hidden', count === 0);
+
+        if (active) {
+          dom.activeProjectNameLabel.textContent = `Project: ${active.name}`;
+          dom.autosaveStatusLabel.textContent = statusText || `Tersimpan otomatis • ${formatSavedTime(active.updatedAt)}`;
+        } else {
+          dom.activeProjectNameLabel.textContent = 'Sesi Draf (Belum disimpan)';
+          dom.autosaveStatusLabel.textContent = statusText || 'Simpan otomatis aktif di browser ini';
+        }
+      }
+
+      function persistAutoSaveNow() {
+        if (state.isHydrating) return;
+        clearTimeout(state.autosaveTimer);
+        const snapshot = serializeCurrentState();
+        const nowIso = new Date().toISOString();
+        const ok = safeStorageSet(AUTOSAVE_KEY, JSON.stringify({
+          activeProjectId: state.activeProjectId,
+          updatedAt: nowIso,
+          data: snapshot
+        }));
+        const active = getActiveProject();
+        if (active) {
+          active.data = snapshot;
+          active.updatedAt = nowIso;
+          persistSavedProjects();
+        }
+        updateProjectBanner(ok ? `Tersimpan otomatis • ${formatSavedTime(nowIso)}` : 'Penyimpanan browser terbatas');
+      }
+
+      function scheduleAutoSave() {
+        if (state.isHydrating) return;
+        clearTimeout(state.autosaveTimer);
+        state.autosaveTimer = setTimeout(persistAutoSaveNow, 300);
+      }
+
+      function applyDurationUI(duration) {
+        dom.durationBtns.forEach(b => {
+          const active = parseInt(b.getAttribute('data-duration'), 10) === duration;
+          b.className = active
+            ? 'duration-btn segmented-thumb-active px-3 py-1 rounded-[7px] font-label text-[11.5px] font-semibold transition-all cursor-pointer'
+            : 'duration-btn segmented-thumb-idle px-3 py-1 rounded-[7px] font-label text-[11.5px] font-semibold transition-all cursor-pointer';
+        });
+      }
+
+      function applySoundUI(enabled) {
+        dom.soundOnIcon.classList.toggle('hidden', !enabled);
+        dom.soundOffIcon.classList.toggle('hidden', enabled);
+        dom.soundLabel.textContent = enabled ? 'Suara Aktif' : 'Suara Mati';
+        dom.mobileSoundBadge.textContent = enabled ? 'Aktif' : 'Mati';
+        dom.mobileSoundBadge.className = enabled
+          ? 'px-2 py-0.5 rounded-full bg-success text-on-success text-[11px] font-semibold'
+          : 'px-2 py-0.5 rounded-full bg-slate-200 text-light-on-surface-variant text-[11px] font-semibold';
+      }
+
+      function applyLoadedSnapshot(rawSnapshot, projectId) {
+        const snap = sanitizeSnapshot(rawSnapshot);
+        if (!snap) return false;
+        state.isHydrating = true;
+        try {
+          state.activeProjectId = projectId && state.savedProjects.some(p => p.id === projectId) ? projectId : null;
+          state.mode = snap.mode;
+          state.rekapView = snap.rekapView;
+          dom.namesTextarea.value = snap.rawNamesText;
+          state.allNames = snap.allNames;
+          state.remainingNames = snap.remainingNames;
+          state.groupCount = snap.groupCount;
+          dom.groupCountInput.value = String(snap.groupCount);
+          state.groupSizes = snap.groupSizes;
+          state.formedGroups = snap.formedGroups;
+          state.roundHistory = snap.roundHistory;
+          dom.pdfTitleInput.value = snap.pdfTitle;
+          dom.pdfClassInput.value = snap.pdfClass;
+          dom.pdfCourseInput.value = snap.pdfCourse;
+          state.spinDuration = snap.spinDuration;
+          state.soundEnabled = snap.soundEnabled;
+
+          state.rotation = 0;
+          state.multiRotations = Array.from({ length: Math.max(1, state.groupCount) }, () => 0);
+          state.multiDisplayPool = null;
+          state.multiLastWinners = {};
+          if (state.mode === 'multi' && state.roundHistory.length > 0) {
+            for (const entry of state.roundHistory[state.roundHistory.length - 1]) {
+              state.multiLastWinners[entry.groupIndex] = entry.member;
+            }
+          }
+          state.multiRenderedCount = 0;
+          invalidateDiskCaches();
+
+          applyModeLayout(state.mode);
+          applyDurationUI(state.spinDuration);
+          applySoundUI(state.soundEnabled);
+          setRekapView(state.rekapView, true);
+
+          if (state.mode === 'single') {
+            dom.liveTickerName.textContent = isAllDone()
+              ? `Semua ${state.groupCount} kelompok sudah terbentuk!`
+              : 'Klik tombol SPIN untuk mengacak satu kelompok';
+          }
+
+          updateUI();
+          updateProjectBanner();
+          requestAnimationFrame(() => {
+            if (state.mode === 'single') drawSingleWheel();
+            else rebuildMultiWheelDOM();
+          });
+        } finally {
+          state.isHydrating = false;
+        }
+        return true;
+      }
+
+      function getSuggestedProjectName() {
+        const active = getActiveProject();
+        if (active) return active.name;
+        const title = dom.pdfTitleInput.value.trim();
+        const cls = dom.pdfClassInput.value.trim();
+        const course = dom.pdfCourseInput.value.trim();
+        if (cls && course) return `${cls} — ${course}`;
+        if (cls) return cls;
+        if (course) return course;
+        if (title && title.toLowerCase() !== 'data kelompok') return title;
+        return '';
+      }
+
+      function saveCurrentProject(forceAsNew = false) {
+        if (state.isSpinning) return;
+        let name = dom.projectNameInput.value.trim();
+        if (!name) {
+          showToast('Tulis nama project terlebih dahulu.', 'warning');
+          dom.projectNameInput.focus();
+          return;
+        }
+        const nowIso = new Date().toISOString();
+        const snapshot = serializeCurrentState();
+        const active = getActiveProject();
+
+        if (active && !forceAsNew) {
+          active.name = name;
+          active.updatedAt = nowIso;
+          active.data = snapshot;
+          if (!persistSavedProjects()) {
+            showToast('Gagal menyimpan ke penyimpanan browser.', 'error');
+            return;
+          }
+          persistAutoSaveNow();
+          renderSavedProjectsList();
+          syncProjectModalForm();
+          showToast(`Project "${name}" diperbarui.`, 'success');
+          return;
+        }
+
+        if (forceAsNew && active && name.toLowerCase() === active.name.toLowerCase()) {
+          name = `${name} (Salinan)`;
+        }
+        const newProj = { id: generateProjectId(), name, updatedAt: nowIso, data: snapshot };
+        state.savedProjects.unshift(newProj);
+        state.activeProjectId = newProj.id;
+        if (!persistSavedProjects()) {
+          state.savedProjects.shift();
+          state.activeProjectId = active ? active.id : null;
+          showToast('Memori browser penuh atau dibatasi.', 'error');
+          return;
+        }
+        persistAutoSaveNow();
+        renderSavedProjectsList();
+        syncProjectModalForm();
+        showToast(`Project "${name}" berhasil disimpan!`, 'success');
+      }
+
+      function openSavedProject(id) {
+        if (state.isSpinning) return;
+        const target = state.savedProjects.find(p => p.id === id);
+        if (!target) return;
+        const proceed = () => {
+          applyLoadedSnapshot(target.data, target.id);
+          persistAutoSaveNow();
+          closeProjectModal();
+          showToast(`Project "${target.name}" dibuka.`, 'success');
+        };
+        if (!state.activeProjectId && hasStarted()) {
+          openConfirm('Buka Project Lain?', 'Sesi draf saat ini belum disimpan dan hasil spinnya akan diganti.', proceed);
+        } else {
+          proceed();
+        }
+      }
+
+      function deleteSavedProject(id) {
+        const target = state.savedProjects.find(p => p.id === id);
+        if (!target) return;
+        openConfirm('Hapus Project?', `Project "${target.name}" akan dihapus permanen dari browser ini.`, () => {
+          state.savedProjects = state.savedProjects.filter(p => p.id !== id);
+          if (state.activeProjectId === id) state.activeProjectId = null;
+          persistSavedProjects();
+          persistAutoSaveNow();
+          renderSavedProjectsList();
+          syncProjectModalForm();
+          showToast(`Project "${target.name}" dihapus.`, 'info');
+        });
+      }
+
+      function startNewBlankSession() {
+        if (state.isSpinning) return;
+        const proceed = () => {
+          applyLoadedSnapshot({
+            mode: state.mode,
+            rekapView: 'cards',
+            rawNamesText: '',
+            allNames: [],
+            remainingNames: [],
+            groupCount: 5,
+            groupSizes: [],
+            formedGroups: [],
+            roundHistory: [],
+            pdfTitle: 'Data Kelompok',
+            pdfClass: '',
+            pdfCourse: '',
+            spinDuration: state.spinDuration,
+            soundEnabled: state.soundEnabled
+          }, null);
+          persistAutoSaveNow();
+          closeProjectModal();
+          dom.namesTextarea.focus();
+          showToast('Sesi kosong baru siap diisi.', 'info');
+        };
+        const unsavedCustom = !state.activeProjectId && (hasStarted() || (state.allNames.length > 0 && dom.namesTextarea.value.trim() !== SAMPLE_NAMES_39.join('\n').trim()));
+        if (unsavedCustom) {
+          openConfirm('Mulai Sesi Kosong Baru?', 'Data pada sesi draf saat ini belum disimpan dan akan dikosongkan.', proceed);
+        } else {
+          proceed();
+        }
+      }
+
+      function exportProjectsAsJson(payload, fileName, msg) {
+        try {
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = fileName;
+          a.style.display = 'none';
+          document.body.appendChild(a);
+          a.click();
+          setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 1000);
+          showToast(msg, 'success');
+        } catch (_) {
+          showToast('Gagal mengekspor file .json.', 'error');
+        }
+      }
+
+      function handleImportProjectsFile(file) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          try {
+            const parsed = JSON.parse(String(e.target.result || ''));
+            let rawList = [];
+            if (parsed && parsed.type === 'spinrekap-project' && parsed.project) rawList = [parsed.project];
+            else if (parsed && parsed.type === 'spinrekap-backup' && Array.isArray(parsed.projects)) rawList = parsed.projects;
+            else if (parsed && typeof parsed.name === 'string' && parsed.data) rawList = [parsed];
+
+            const imported = rawList.map(item => {
+              const data = sanitizeSnapshot(item && item.data);
+              const name = String((item && item.name) || '').trim();
+              return data && name ? { id: generateProjectId(), name, updatedAt: item.updatedAt || new Date().toISOString(), data } : null;
+            }).filter(Boolean);
+
+            if (!imported.length) {
+              showToast('Format file .json bukan project SpinRekap.', 'error');
+              return;
+            }
+            state.savedProjects = imported.concat(state.savedProjects);
+            persistSavedProjects();
+            if (imported.length === 1 && !state.isSpinning && (state.activeProjectId || !hasStarted())) {
+              applyLoadedSnapshot(imported[0].data, imported[0].id);
+              persistAutoSaveNow();
+              closeProjectModal();
+              showToast(`Project "${imported[0].name}" diimpor & dibuka.`, 'success');
+            } else {
+              renderSavedProjectsList();
+              syncProjectModalForm();
+              updateProjectBanner();
+              showToast(`${imported.length} project berhasil diimpor.`, 'success');
+            }
+          } catch (_) {
+            showToast('File .json rusak atau tidak valid.', 'error');
+          }
+        };
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      function syncProjectModalForm() {
+        const active = getActiveProject();
+        dom.projectNameInput.value = getSuggestedProjectName();
+        dom.saveProjectBtn.querySelector('span').textContent = active ? 'Simpan Perubahan' : 'Simpan Project';
+        dom.saveProjectAsNewBtn.classList.toggle('hidden', !active);
+        dom.exportAllProjectsBtn.disabled = state.savedProjects.length === 0;
+      }
+
+      function renderSavedProjectsList() {
+        const sorted = state.savedProjects.slice().sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
+        dom.projectListCount.textContent = `${sorted.length} project`;
+        dom.exportAllProjectsBtn.disabled = sorted.length === 0;
+
+        if (!sorted.length) {
+          dom.savedProjectsList.innerHTML = `
+            <div class="py-8 px-4 text-center rounded-xl border border-dashed border-mid-sky-blue bg-light-surface text-[13px] text-light-on-surface-variant">
+              Belum ada project tersimpan. Tulis nama di atas lalu klik <strong>Simpan Project</strong> agar mudah menyimpan banyak kelas atau kegiatan.
+            </div>`;
+          return;
+        }
+
+        dom.savedProjectsList.innerHTML = sorted.map(proj => {
+          const isActive = proj.id === state.activeProjectId;
+          const d = proj.data;
+          const total = d.allNames.length;
+          const assigned = d.formedGroups.reduce((s, g) => s + g.length, 0);
+          const status = assigned === 0
+            ? ['Belum diputar', 'bg-slate-100 text-light-on-surface-variant']
+            : assigned >= total && total > 0
+              ? ['Selesai', 'bg-success text-on-success']
+              : [`${assigned}/${total} terbagi`, 'bg-light-primary-container text-light-on-primary-container'];
+          const meta = [d.pdfClass, d.pdfCourse].filter(Boolean).join(' • ');
+          return `
+            <div class="rounded-xl border ${isActive ? 'border-2 border-light-primary bg-light-surface-container-low/80' : 'border-light-outline-variant bg-light-surface'} p-3.5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="min-w-0 space-y-0.5">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <h4 class="font-title text-[14px] font-bold text-light-on-surface break-words">${escapeHtml(proj.name)}</h4>
+                  ${isActive ? '<span class="font-label text-[10px] font-bold px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary">Aktif</span>' : ''}
+                  <span class="font-label text-[10px] font-semibold px-2 py-0.5 rounded-full ${status[1]}">${status[0]}</span>
+                </div>
+                ${meta ? `<p class="text-[12px] text-light-primary font-medium truncate">${escapeHtml(meta)}</p>` : ''}
+                <p class="text-[11px] text-light-on-surface-variant tabular-nums">${total} peserta &bull; ${d.groupCount} kelompok &bull; ${d.mode === 'multi' ? 'Multi-Roda' : '1 Roda'} &bull; ${formatSavedTime(proj.updatedAt)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${isActive ? '' : `<button type="button" data-proj-action="open" data-proj-id="${escapeHtml(proj.id)}" class="px-3 py-1.5 rounded-md bg-light-primary hover:bg-light-primary-hover text-light-on-primary font-label text-[12px] font-semibold cursor-pointer">Buka</button>`}
+                <button type="button" data-proj-action="export" data-proj-id="${escapeHtml(proj.id)}" title="Ekspor .json"
+                  class="px-2.5 py-1.5 rounded-md border border-light-outline-variant bg-light-surface hover:bg-light-surface-container-low font-label text-[11px] font-semibold text-light-on-surface-variant hover:text-light-primary cursor-pointer">
+                  Ekspor
+                </button>
+                <button type="button" data-proj-action="delete" data-proj-id="${escapeHtml(proj.id)}" title="Hapus project"
+                  class="px-2.5 py-1.5 rounded-md border border-light-outline-variant bg-light-surface hover:bg-red-50 font-label text-[11px] font-semibold text-light-on-surface-variant hover:text-error cursor-pointer">
+                  Hapus
+                </button>
+              </div>
+            </div>`;
+        }).join('');
+      }
+
+      function openProjectModal() {
+        if (state.isSpinning) return;
+        toggleModeMenu(false);
+        syncProjectModalForm();
+        renderSavedProjectsList();
+        dom.projectModal.classList.remove('hidden');
+        dom.projectModal.classList.add('flex');
+      }
+
+      function closeProjectModal() {
+        dom.projectModal.classList.add('hidden');
+        dom.projectModal.classList.remove('flex');
+      }
+
+      // =========================================================================
+      // 13. EVENT LISTENERS
+      // =========================================================================
+      function handleTextFileImport(file) {
+        if (!file || hasStarted() || state.isSpinning) return;
+        const reader = new FileReader();
+        reader.onload = e => {
+          const text = String(e.target.result || '');
+          const parsed = parseNamesFromText(text);
+          if (!parsed.length) {
+            showToast('Tidak ada nama yang terbaca dari file tersebut.', 'warning');
+            return;
+          }
+          dom.namesTextarea.value = text.trim();
+          syncFromInputs();
+          showToast(`${parsed.length} peserta berhasil dimuat dari file.`, 'success');
+        };
+        reader.onerror = () => showToast('Gagal membaca file.', 'error');
+        reader.readAsText(file, 'UTF-8');
+      }
+
+      function toggleSound() {
+        state.soundEnabled = !state.soundEnabled;
+        applySoundUI(state.soundEnabled);
+        persistAutoSaveNow();
+        showToast(state.soundEnabled ? 'Efek suara diaktifkan.' : 'Efek suara dimatikan.', 'info');
+      }
+
+      function requestReset() {
+        if (!hasStarted() || state.isSpinning) return;
+        toggleModeMenu(false);
+        openConfirm('Reset Semua Hasil?', 'Semua kelompok yang sudah terbentuk akan dikosongkan dan nama dikembalikan ke roda.', () => resetAllGroups());
+      }
+
+      function shuffleWheelPool() {
+        if (state.isSpinning || state.remainingNames.length < 2) return;
+        state.remainingNames = shuffleArray(state.remainingNames);
+        state.multiDisplayPool = null;
+        invalidateDiskCaches();
+        if (state.mode === 'single') drawSingleWheel();
+        else drawAllMultiWheels();
+        persistAutoSaveNow();
+        showToast('Urutan nama di roda telah diacak.', 'info');
+      }
+
+      dom.modeMenuBtn.addEventListener('click', e => {
+        e.stopPropagation();
+        toggleModeMenu();
+      });
+      document.addEventListener('click', e => {
+        if (!dom.modeMenuDropdown.hidden && !dom.modeMenuDropdown.contains(e.target) && !dom.modeMenuBtn.contains(e.target)) {
+          toggleModeMenu(false);
+        }
+      });
+      dom.selectSingleModeBtn.addEventListener('click', () => requestModeSwitch('single'));
+      dom.selectMultiModeBtn.addEventListener('click', () => requestModeSwitch('multi'));
+
+      dom.soundToggleBtn.addEventListener('click', toggleSound);
+      dom.mobileSoundToggleBtn.addEventListener('click', toggleSound);
+      dom.headerResetBtn.addEventListener('click', requestReset);
+      dom.mobileResetBtn.addEventListener('click', requestReset);
+      dom.resetBtn.addEventListener('click', requestReset);
+      dom.multiResetBtn.addEventListener('click', requestReset);
+      dom.unlockResetBtn.addEventListener('click', requestReset);
+
+      dom.spinBtn.addEventListener('click', spinSingleWheel);
+      dom.centerSpinBtn.addEventListener('click', spinSingleWheel);
+      dom.shuffleBtn.addEventListener('click', shuffleWheelPool);
+      dom.undoBtn.addEventListener('click', undoLastSpin);
+
+      dom.multiSpinBtn.addEventListener('click', spinMultiWheels);
+      dom.multiShuffleBtn.addEventListener('click', shuffleWheelPool);
+      dom.multiUndoBtn.addEventListener('click', undoLastSpin);
+
+      dom.durationBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.spinDuration = parseInt(btn.getAttribute('data-duration'), 10);
+          applyDurationUI(state.spinDuration);
+          persistAutoSaveNow();
+        });
+      });
+
+      dom.quickGroupGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-quick-group]');
+        if (!btn || btn.disabled) return;
+        dom.groupCountInput.value = btn.getAttribute('data-quick-group');
+        syncFromInputs();
+      });
+
+      dom.namesTextarea.addEventListener('input', syncFromInputs);
+      dom.groupCountInput.addEventListener('input', syncFromInputs);
+      dom.pdfTitleInput.addEventListener('input', scheduleAutoSave);
+      dom.pdfClassInput.addEventListener('input', scheduleAutoSave);
+      dom.pdfCourseInput.addEventListener('input', scheduleAutoSave);
+
+      dom.fileUploadInput.addEventListener('change', e => {
+        handleTextFileImport(e.target.files[0]);
+        e.target.value = '';
+      });
+      dom.namesDropZone.addEventListener('dragover', e => {
+        if (hasStarted() || state.isSpinning) return;
+        e.preventDefault();
+        dom.namesDropZone.classList.add('ring-2', 'ring-light-primary');
+      });
+      dom.namesDropZone.addEventListener('dragleave', () => {
+        dom.namesDropZone.classList.remove('ring-2', 'ring-light-primary');
+      });
+      dom.namesDropZone.addEventListener('drop', e => {
+        e.preventDefault();
+        dom.namesDropZone.classList.remove('ring-2', 'ring-light-primary');
+        handleTextFileImport(e.dataTransfer.files[0]);
+      });
+
+      dom.loadSampleBtn.addEventListener('click', () => {
+        if (hasStarted() || state.isSpinning) return;
+        dom.namesTextarea.value = SAMPLE_NAMES_39.join('\n');
+        dom.groupCountInput.value = '5';
+        syncFromInputs();
+        showToast('39 data contoh (Nama & NPM) dimuat.', 'info');
+      });
+
+      dom.clearNamesBtn.addEventListener('click', () => {
+        if (hasStarted() || state.isSpinning) return;
+        dom.namesTextarea.value = '';
+        syncFromInputs();
+        dom.namesTextarea.focus();
+      });
+
+      dom.viewTabBtns.forEach(btn => {
+        btn.addEventListener('click', () => setRekapView(btn.getAttribute('data-rekap-view')));
+      });
+      dom.tableGroupFilter.addEventListener('change', renderRekapTable);
+
+      dom.groupsGrid.addEventListener('click', e => {
+        const btn = e.target.closest('[data-copy-group]');
+        if (!btn) return;
+        const idx = parseInt(btn.getAttribute('data-copy-group'), 10);
+        const members = state.formedGroups[idx];
+        if (!members || !members.length) return;
+        copyTextToClipboard(formatGroupForWhatsApp(idx + 1, members), `Kelompok ${idx + 1} disalin untuk WhatsApp!`);
+      });
+
+      dom.copyAllWaBtn.addEventListener('click', copyAllGroups);
+      dom.previewPdfBtn.addEventListener('click', openPreviewModal);
+      dom.downloadPdfBtn.addEventListener('click', () => handlePdfAction(false));
+
+      dom.closeResultModalBtn.addEventListener('click', () => closeResultModal(false));
+      dom.resultPrimaryBtn.addEventListener('click', () => closeResultModal(true));
+      dom.resultModal.addEventListener('click', e => { if (e.target === dom.resultModal) closeResultModal(false); });
+      dom.resultCopyBtn.addEventListener('click', () => {
+        if (state.lastResultCopyText) copyTextToClipboard(state.lastResultCopyText, 'Hasil berhasil disalin untuk WhatsApp!');
+      });
+
+      dom.closePreviewModalBtn.addEventListener('click', closePreviewModal);
+      dom.toggleSinglePageBtn.addEventListener('click', () => {
+        state.pdfFitSinglePage = !state.pdfFitSinglePage;
+        renderPreviewDocument();
+      });
+      dom.togglePreviewZoomBtn.addEventListener('click', () => {
+        state.previewFitMode = !state.previewFitMode;
+        updatePreviewScale();
+      });
+      dom.openPdfTabBtn.addEventListener('click', () => handlePdfAction(true));
+      dom.printPdfBtn.addEventListener('click', handlePrintFormal);
+      dom.previewDownloadPdfBtn.addEventListener('click', () => handlePdfAction(false));
+
+      dom.confirmCancelBtn.addEventListener('click', closeConfirm);
+      dom.confirmModal.addEventListener('click', e => { if (e.target === dom.confirmModal) closeConfirm(); });
+      dom.confirmOkBtn.addEventListener('click', () => {
+        const cb = state.confirmCallback;
+        closeConfirm();
+        if (typeof cb === 'function') cb();
+      });
+
+      dom.openProjectsBtn.addEventListener('click', openProjectModal);
+      dom.kpiManageProjectBtn.addEventListener('click', openProjectModal);
+      dom.closeProjectModalBtn.addEventListener('click', closeProjectModal);
+      dom.projectModal.addEventListener('click', e => { if (e.target === dom.projectModal) closeProjectModal(); });
+      dom.saveProjectBtn.addEventListener('click', () => saveCurrentProject(false));
+      dom.saveProjectAsNewBtn.addEventListener('click', () => saveCurrentProject(true));
+      dom.newSessionBtn.addEventListener('click', startNewBlankSession);
+      dom.projectNameInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') { e.preventDefault(); saveCurrentProject(false); }
+      });
+      dom.savedProjectsList.addEventListener('click', e => {
+        const btn = e.target.closest('[data-proj-action]');
+        if (!btn) return;
+        const action = btn.getAttribute('data-proj-action');
+        const id = btn.getAttribute('data-proj-id');
+        if (action === 'open') openSavedProject(id);
+        else if (action === 'delete') deleteSavedProject(id);
+        else if (action === 'export') {
+          const target = state.savedProjects.find(p => p.id === id);
+          if (!target) return;
+          const safe = target.name.replace(/[^a-zA-Z0-9\s-_]/g, '').trim().replace(/\s+/g, '_') || 'project_spinrekap';
+          exportProjectsAsJson({ type: 'spinrekap-project', exportedAt: new Date().toISOString(), project: target }, `${safe}.json`, `Project "${target.name}" diekspor.`);
+        }
+      });
+      dom.exportAllProjectsBtn.addEventListener('click', () => {
+        if (!state.savedProjects.length) return;
+        const stamp = new Date().toISOString().slice(0, 10);
+        exportProjectsAsJson({ type: 'spinrekap-backup', exportedAt: new Date().toISOString(), projects: state.savedProjects }, `SpinRekap_Backup_${stamp}.json`, `${state.savedProjects.length} project berhasil di-backup.`);
+      });
+      dom.importProjectInput.addEventListener('change', e => {
+        handleImportProjectsFile(e.target.files[0]);
+        e.target.value = '';
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          toggleModeMenu(false);
+          closeResultModal(false);
+          closePreviewModal();
+          closeProjectModal();
+          closeConfirm();
+        }
+      });
+
+      let resizeTimer = null;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          if (state.mode === 'single') drawSingleWheel();
+          else drawAllMultiWheels();
+          updatePreviewScale();
+        }, 80);
+      });
+
+      // =========================================================================
+      // 14. INISIALISASI
+      // =========================================================================
+      function initApp() {
+        state.savedProjects = loadSavedProjectsFromStorage();
+        let restored = false;
+        const rawAuto = safeStorageGet(AUTOSAVE_KEY);
+        if (rawAuto) {
+          try {
+            const parsed = JSON.parse(rawAuto);
+            if (parsed && parsed.data) {
+              restored = applyLoadedSnapshot(parsed.data, parsed.activeProjectId);
+            }
+          } catch (_) {
+            restored = false;
+          }
+        }
+        if (!restored) {
+          dom.namesTextarea.value = SAMPLE_NAMES_39.join('\n');
+          dom.groupCountInput.value = '5';
+          dom.pdfTitleInput.value = 'Data Kelompok';
+          dom.pdfClassInput.value = '';
+          dom.pdfCourseInput.value = '';
+          state.allNames = parseNamesFromText(dom.namesTextarea.value);
+          state.remainingNames = state.allNames.slice();
+          state.groupCount = 5;
+          state.groupSizes = computeGroupSizes(state.allNames.length, state.groupCount);
+          applyDurationUI(state.spinDuration);
+          applySoundUI(state.soundEnabled);
+          applyMode('single');
+          updateProjectBanner();
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => {
+          try { initApp(); } catch (err) { console.error(err); showToast('Terjadi kesalahan saat memuat aplikasi.', 'error'); }
+        });
+      } else {
+        try { initApp(); } catch (err) { console.error(err); showToast('Terjadi kesalahan saat memuat aplikasi.', 'error'); }
+      }
+
+      // Pastikan canvas roda selalu tergambar ulang begitu ukuran kontainer siap (termasuk di HP)
+      if (typeof ResizeObserver !== 'undefined') {
+        const wheelObserver = new ResizeObserver(() => {
+          if (state.mode === 'single') drawSingleWheel();
+          else drawAllMultiWheels();
+        });
+        if (dom.singleWheelBox) wheelObserver.observe(dom.singleWheelBox);
+        if (dom.multiWheelsStage) wheelObserver.observe(dom.multiWheelsStage);
+      }
+
+      window.addEventListener('load', () => {
+        if (state.mode === 'single') drawSingleWheel();
+        else drawAllMultiWheels();
+      });
+    })();
+  </script>
+</body>
+</html>
